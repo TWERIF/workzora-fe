@@ -1,14 +1,13 @@
-import { useEffect } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
     confirmEscrow,
     createEscrow,
     getEscrow,
-    getInvoiceStatus,
     getProjectEscrow,
     openDispute,
     resolveDispute,
 } from "./api";
+import { projectQueries } from "@/features/projects/model/useProjects";
 import type {
     ConfirmEscrowPayload,
     CreateEscrowPayload,
@@ -24,12 +23,6 @@ export const escrowKeys = {
     ],
 };
 
-export const invoiceStatusKeys = {
-    one: (invoiceId: string) => [
-        "invoiceStatus",
-        invoiceId,
-    ],
-};
 
 
 export const useEscrow = (id?: string) => {
@@ -59,43 +52,6 @@ export const useCreateEscrow = () => {
             queryClient.setQueryData(escrowKeys.one(escrow.id), escrow);
         },
     });
-};
-
-
-export const useInvoiceStatus = (
-    invoiceId: string,
-    options: { enabled?: boolean; intervalMs?: number } = {},
-) => {
-    const { enabled = true, intervalMs = 3000 } = options;
-    const queryClient = useQueryClient();
-
-    const {
-        data,
-        isLoading: isLoadingInvoiceStatus,
-        error: invoiceStatusError,
-    } = useQuery({
-        queryFn: () => getInvoiceStatus(invoiceId),
-        queryKey: invoiceStatusKeys.one(invoiceId),
-        enabled: enabled && !!invoiceId,
-        refetchInterval: (query) => {
-            const status = query.state.data?.status;
-            if (status === "success" || status === "failure") return false;
-            return intervalMs;
-        },
-    });
-
-    useEffect(() => {
-        if (data?.status === "success" && data.escrow) {
-            queryClient.setQueryData(escrowKeys.one(data.escrow.id), data.escrow);
-        }
-    }, [data, queryClient]);
-
-    return {
-        status: data?.status,
-        escrow: data?.escrow,
-        isLoadingInvoiceStatus,
-        invoiceStatusError,
-    };
 };
 
 
@@ -144,3 +100,6 @@ export const useProjectDispute = (projectId: string) => {
         onSuccess: (escrow) => queryClient.setQueryData(escrowKeys.one(escrow.id), escrow),
     });
 };
+
+export const usePaymentProject = (projectId?: string) =>
+    useQuery({ ...projectQueries.one(projectId ?? ""), enabled: Boolean(projectId) });

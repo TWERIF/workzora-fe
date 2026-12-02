@@ -56,6 +56,38 @@
     "unknown": {
       "title": "Notification",
       "text": ""
+    },
+    "depositReceived": {
+      "title": "Balance topped up",
+      "text": "${{amount}} has been added to your balance."
+    },
+    "budgetReserved": {
+      "title": "Budget reserved",
+      "text": "${{amount}} is reserved from your balance. The freelancer can start working."
+    },
+    "fundsRefunded": {
+      "title": "Budget returned",
+      "text": "${{amount}} has been returned to your balance."
+    },
+    "balanceAdjusted": {
+      "title": "Balance updated",
+      "text": "Support changed your balance by ${{amount}}."
+    },
+    "bonusAdjusted": {
+      "title": "Bonuses updated",
+      "text": "Support changed your bonus balance by {{amount}}."
+    },
+    "affiliateReward": {
+      "title": "Affiliate reward",
+      "text": "You earned ${{amount}} from a project of the user you invited."
+    },
+    "achievementUnlocked": {
+      "title": "Achievement unlocked",
+      "text": "“{{title}}” is done. +{{reward}} bonuses."
+    },
+    "referralJoined": {
+      "title": "New referral",
+      "text": "Someone joined Workzora with your link."
     }
   }
 }

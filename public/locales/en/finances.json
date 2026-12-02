@@ -128,7 +128,19 @@
       "project_payout": "Project payment",
       "withdrawal": "Withdrawal to card",
       "withdrawal_refund": "Rejected withdrawal refund",
-      "bonus": "Bonuses"
+      "bonus": "Bonuses",
+      "deposit": "Balance top up",
+      "escrow_hold": "Project budget reserved",
+      "escrow_refund": "Project budget returned",
+      "affiliate_reward": "Affiliate reward",
+      "affiliate_transfer": "Transfer from affiliate balance",
+      "bonus_achievement": "Achievement",
+      "bonus_promo": "Promo code",
+      "bonus_referral": "Referral bonus",
+      "bonus_admin": "Correction by support",
+      "balance_admin": "Correction by support",
+      "shop_purchase": "Store purchase",
+      "shop_refund": "Store refund"
     },
     "error": "Failed to load history. Try refreshing the page.",
     "actions": {
@@ -166,5 +178,22 @@
     "roleClient": "client",
     "roleFreelancer": "freelancer",
     "projects": "Projects"
+  },
+  "topUp": {
+    "open": "Top up",
+    "title": "Top up balance",
+    "subtitle": "Pay by card through Monobank. The money is credited to your balance right after the payment.",
+    "amount": "Amount",
+    "notice": "You can use the balance to reserve project budgets or withdraw it back to your card.",
+    "submit": "Go to payment",
+    "submitting": "Opening payment…",
+    "pending": "Waiting for the payment confirmation…",
+    "success": "Balance topped up by {{amount}}",
+    "failed": "The payment did not go through",
+    "errors": {
+      "min": "The minimum amount is {{amount}}",
+      "max": "The maximum amount is {{amount}}",
+      "failed": "Could not create the payment. Try again."
+    }
   }
 }

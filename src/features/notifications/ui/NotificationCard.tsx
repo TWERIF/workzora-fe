@@ -14,6 +14,14 @@ const KNOWN_KEYS = new Set([
     "withdrawalCompleted",
     "withdrawalRejected",
     "reviewReceived",
+    "depositReceived",
+    "budgetReserved",
+    "fundsRefunded",
+    "balanceAdjusted",
+    "bonusAdjusted",
+    "affiliateReward",
+    "achievementUnlocked",
+    "referralJoined",
 ]);
 
 const TIME_STEPS: [Intl.RelativeTimeFormatUnit, number][] = [

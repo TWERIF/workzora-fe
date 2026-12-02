@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import { toLinkedCards } from "../model/MapPaymentData";
 import { useCards } from "../model/usePaymentData";
 import { useExchangeRate, useWalletSummary } from "../model/useWallet";
+import DepositStatusNotice from "./DepositStatusNotice";
 import WalletBalanceOverview from "./WalletBalanceOverview";
 import HistorySection from "./HistorySection";
 import LinkedCardsSection from "./LinkedCardsSection";
@@ -53,6 +54,8 @@ export const FinancesPage = ({ userId }: FinancesPageProps) => {
                                 {t("subtitle")}
                             </p>
                         </header>
+
+                        <DepositStatusNotice />
 
                         <WalletBalanceOverview />
 

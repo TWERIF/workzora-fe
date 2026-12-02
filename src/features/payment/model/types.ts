@@ -46,7 +46,8 @@ export interface ResolveDisputePayload {
     decision: WonDispute;
     note?: string;
 }
-export interface InvoiceStatusResponse {
-    status: "processing" | "success" | "failure";
-    escrow?: Escrow;
+
+export interface InsufficientBalanceError {
+    code: "INSUFFICIENT_BALANCE";
+    missing: number;
 }

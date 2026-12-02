@@ -80,7 +80,7 @@ export default function MyProfile({ user }: { user: User }) {
         <div className="flex min-w-0 flex-col gap-6">
           <ProfileHeaderCard user={user} />
 
-          <WalletBalanceOverview showMain={isFreelancer} />
+          <WalletBalanceOverview />
 
           <ProfileInfoCards />
 

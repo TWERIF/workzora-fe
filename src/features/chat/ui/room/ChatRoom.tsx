@@ -1,6 +1,6 @@
 import { useAuth } from "@/features/auth/model/useAuth";
 import { walletKeys } from "@/features/finances/model/useWallet";
-import { useCreateEscrow, useProjectDispute } from "@/features/payment/model/usePayment";
+import { useProjectDispute } from "@/features/payment/model/usePayment";
 import ProfileNavigation from "@/features/profile/ui/ProfileNavigation";
 import { Project, ProjectStatus } from "@/features/projects/model/types";
 import { projectKeys, useProjects } from "@/features/projects/model/useProjects";
@@ -34,7 +34,6 @@ export default function ChatRoom({ project }: { project: Project }) {
     const { user } = useAuth();
     const { chatId, messages: initialMessages } = useProjectChat(project.id);
     const uploadFile = useUploadChatFile();
-    const createEscrow = useCreateEscrow();
     const dispute = useProjectDispute(project.id);
     const contact = useContactForm();
     const { toCompletedMutation } = useProjects(project.id);
@@ -110,16 +109,7 @@ export default function ChatRoom({ project }: { project: Project }) {
         );
     };
 
-    const reserveFunds = () =>
-        createEscrow.mutate(
-            { projectId: project.id, description: project.title },
-            {
-                onSuccess: (escrow) => {
-                    if (escrow.pageUrl) window.location.href = escrow.pageUrl;
-                },
-                onError: () => toast.error(t("paymentError")),
-            },
-        );
+    const reserveFunds = () => void router.push(`/payment?projectId=${project.id}`);
 
     const complete = () =>
         toCompletedMutation.mutate(
@@ -208,8 +198,8 @@ export default function ChatRoom({ project }: { project: Project }) {
                     <DealTimingInfo project={project} />
                     <div className="flex flex-wrap gap-2.5">
                         {isClient && awaitingPayment && (
-                            <button type="button" onClick={reserveFunds} disabled={createEscrow.isPending} className={fillButton}>
-                                {createEscrow.isPending ? t("room.processing") : t("room.reserveFunds")}
+                            <button type="button" onClick={reserveFunds} className={fillButton}>
+                                {t("room.reserveFunds")}
                             </button>
                         )}
                         {isClient && inProgress && (
