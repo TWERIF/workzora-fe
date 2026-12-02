@@ -83,7 +83,7 @@
     },
     "achievementUnlocked": {
       "title": "Achievement unlocked",
-      "text": "“{{title}}” is done. +{{reward}} bonuses."
+      "text": "“$t(achievements:items.{{code}}.title)” is done. +{{reward}} bonuses."
     },
     "referralJoined": {
       "title": "New referral",

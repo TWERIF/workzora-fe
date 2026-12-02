@@ -24,6 +24,7 @@ export default function Footer() {
       `/about-us#vision`,
       `/about-us#contacts`,
       `/knowledgebase`,
+      `/affiliate`,
     ],
     terms: [
       `/privacy-policy`,

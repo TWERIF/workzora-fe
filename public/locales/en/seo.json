@@ -142,5 +142,17 @@
   "review": {
     "title": "Leave a review",
     "description": "Rate your work together on WorkZora."
+  },
+  "affiliate": {
+    "title": "Affiliate program",
+    "description": "Invite friends to WorkZora and get 2% of every project they complete."
+  },
+  "achievements": {
+    "title": "Achievements",
+    "description": "Your WorkZora achievements and bonuses."
+  },
+  "shop": {
+    "title": "Profile store",
+    "description": "Spend bonuses on profile frames, backgrounds and badges."
   }
 }

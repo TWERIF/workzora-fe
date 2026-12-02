@@ -83,7 +83,7 @@
     },
     "achievementUnlocked": {
       "title": "Досягнення виконано",
-      "text": "«{{title}}» виконано. +{{reward}} бонусів."
+      "text": "«$t(achievements:items.{{code}}.title)» виконано. +{{reward}} бонусів."
     },
     "referralJoined": {
       "title": "Новий реферал",

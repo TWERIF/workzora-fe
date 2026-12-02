@@ -1,3 +1,4 @@
+import ReferralCapture from '@/features/affiliate/ui/ReferralCapture';
 import Hotjar from '@/features/analytics/ui/Hotjar';
 import VisitTracker from '@/features/analytics/ui/VisitTracker';
 import Footer from '@/shared/components/ui/Footer/Footer';
@@ -75,6 +76,7 @@ function App({ Component, pageProps }: AppProps<AppPageProps>) {
               <Toaster position="top-right" richColors offset={112} style={{ zIndex: 10001 }} />
               <Hotjar />
               <VisitTracker />
+              <ReferralCapture />
             </Layout>
           </I18nextProvider>
         </ThemeProvider>

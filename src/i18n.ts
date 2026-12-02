@@ -71,6 +71,15 @@ import topClientsUk from "../public/locales/uk/topClients.json";
 import seoEn from "../public/locales/en/seo.json";
 import seoUk from "../public/locales/uk/seo.json";
 
+import affiliateEn from "../public/locales/en/affiliate.json";
+import affiliateUk from "../public/locales/uk/affiliate.json";
+
+import achievementsEn from "../public/locales/en/achievements.json";
+import achievementsUk from "../public/locales/uk/achievements.json";
+
+import shopEn from "../public/locales/en/shop.json";
+import shopUk from "../public/locales/uk/shop.json";
+
 const resources = {
     en: {
       common: commonEn,
@@ -97,6 +106,9 @@ const resources = {
       review: reviewEn,
       topClients: topClientsEn,
       seo: seoEn,
+      affiliate: affiliateEn,
+      achievements: achievementsEn,
+      shop: shopEn,
     },
     uk: {
       common: commonUk,
@@ -123,6 +135,9 @@ const resources = {
       review: reviewUk,
       topClients: topClientsUk,
       seo: seoUk,
+      affiliate: affiliateUk,
+      achievements: achievementsUk,
+      shop: shopUk,
     },
 };
 

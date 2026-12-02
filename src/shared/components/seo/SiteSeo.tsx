@@ -8,12 +8,15 @@ const OG_LOCALE: Record<string, string> = { en: "en_US", uk: "uk_UA" };
 const ROUTE_KEYS: Record<string, string> = {
     "/404": "notFound",
     "/activeProjects": "activeProjects",
+    "/affiliate": "affiliate",
     "/newsletter/unsubscribe": "unsubscribe",
     "/payment": "payment",
     "/payment-data": "finances",
     "/payments": "payments",
     "/profile": "profile",
+    "/profile/achievements": "achievements",
     "/profile/settings": "profileSettings",
+    "/profile/shop": "shop",
     "/review/[projectId]": "review",
 };
 

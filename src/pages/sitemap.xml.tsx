@@ -15,6 +15,7 @@ const STATIC_PATHS = [
     "/fees",
     "/contacts",
     "/pro",
+    "/affiliate",
     "/privacy-policy",
     "/terms-and-conditions",
     "/code-of-conduct",

@@ -1,0 +1,174 @@
+{
+  "title": "Achievements",
+  "subtitle": "Complete tasks, grow your profile and earn bonuses for your activity on WorkZora.",
+  "totals": {
+    "earned": "Total bonuses earned",
+    "available": "Available bonuses",
+    "unit": "bonuses",
+    "hint": "Spend bonuses in the profile store."
+  },
+  "categories": {
+    "all": "All",
+    "start": "Start and activity",
+    "projects": "Projects",
+    "reputation": "Reputation and quality",
+    "profile": "Profile growth",
+    "communication": "Communication"
+  },
+  "status": {
+    "completed": "Completed",
+    "in_progress": "In progress",
+    "locked": "Locked"
+  },
+  "promo": {
+    "title": "Promo code",
+    "description": "Have a promo code? Enter it to get bonuses.",
+    "placeholder": "Enter promo code",
+    "submit": "Apply",
+    "success": "+{{reward}} bonuses added",
+    "errors": {
+      "notFound": "Promo code not found",
+      "expired": "Promo code has expired",
+      "usedUp": "Promo code is no longer available",
+      "alreadyUsed": "You have already used this promo code",
+      "generic": "Could not apply the promo code"
+    }
+  },
+  "rules": {
+    "title": "How bonuses work",
+    "once": "Each achievement gives bonuses only once.",
+    "automatic": "Progress updates automatically after your actions on the platform.",
+    "notMoney": "Bonuses are not money. They cannot be withdrawn and are spent only in the profile store.",
+    "sources": "You also get bonuses for promo codes and 100 bonuses when a friend you invited completes the first project."
+  },
+  "items": {
+    "first_step": {
+      "title": "First step",
+      "description": "Add your name, photo and a short bio."
+    },
+    "profile_ready": {
+      "title": "Profile ready",
+      "description": "Fill in your profile to 100%."
+    },
+    "regular_member": {
+      "title": "Regular member",
+      "description": "Visit WorkZora {{target}} days in a row."
+    },
+    "active_week": {
+      "title": "Active week",
+      "description": "Be active on at least {{target}} days within one week."
+    },
+    "first_proposal": {
+      "title": "First proposal",
+      "description": "Send your first bid on a project."
+    },
+    "first_post": {
+      "title": "First project",
+      "description": "Publish your first project."
+    },
+    "first_topup": {
+      "title": "First top up",
+      "description": "Top up your balance for the first time."
+    },
+    "first_project": {
+      "title": "First project",
+      "description": "Successfully complete your first project."
+    },
+    "first_five": {
+      "title": "First five",
+      "description": "Complete {{target}} projects."
+    },
+    "skilled_specialist": {
+      "title": "Skilled specialist",
+      "description": "Complete {{target}} projects."
+    },
+    "big_deal": {
+      "title": "Big deal",
+      "description": "Complete a project worth $500 or more."
+    },
+    "marathon": {
+      "title": "Marathon",
+      "description": "Complete {{target}} projects."
+    },
+    "first_hire": {
+      "title": "First hire",
+      "description": "Reserve the budget for your first freelancer."
+    },
+    "first_completed": {
+      "title": "First result",
+      "description": "Get your first project completed."
+    },
+    "five_completed": {
+      "title": "Five done",
+      "description": "Get {{target}} projects completed."
+    },
+    "ten_completed": {
+      "title": "Ten done",
+      "description": "Get {{target}} projects completed."
+    },
+    "big_budget": {
+      "title": "Big budget",
+      "description": "Complete a project worth $500 or more."
+    },
+    "five_stars": {
+      "title": "Five stars",
+      "description": "Receive your first 5 out of 5 review."
+    },
+    "reliable": {
+      "title": "Reliable freelancer",
+      "description": "Receive {{target}} reviews rated 4 or higher."
+    },
+    "no_disputes": {
+      "title": "No disputes",
+      "description": "Complete {{target}} projects without a dispute."
+    },
+    "top_rated": {
+      "title": "Top rated",
+      "description": "Keep a rating of 4.8 or higher with at least 10 reviews."
+    },
+    "first_review": {
+      "title": "First review",
+      "description": "Leave your first review for a freelancer."
+    },
+    "fair_client": {
+      "title": "Fair client",
+      "description": "Leave {{target}} reviews."
+    },
+    "client_no_disputes": {
+      "title": "No disputes",
+      "description": "Complete {{target}} projects without a dispute."
+    },
+    "loyal_client": {
+      "title": "Loyal client",
+      "description": "Work with the same freelancer on {{target}} projects."
+    },
+    "top_client": {
+      "title": "Top client",
+      "description": "Spend ${{target}} on completed projects."
+    },
+    "portfolio_starter": {
+      "title": "Portfolio starter",
+      "description": "Add {{target}} works to your portfolio."
+    },
+    "skills_set": {
+      "title": "Skills set",
+      "description": "Add {{target}} skills to your profile."
+    },
+    "verified": {
+      "title": "Verified",
+      "description": "Pass identity verification."
+    },
+    "first_referral": {
+      "title": "First referral",
+      "description": "Invite a friend who signs up with your link."
+    },
+    "communicator": {
+      "title": "Communicator",
+      "description": "Send messages in {{target}} different chats."
+    },
+    "fast_responder": {
+      "title": "Fast responder",
+      "description": "Reply within an hour {{target}} times."
+    }
+  }
+}
