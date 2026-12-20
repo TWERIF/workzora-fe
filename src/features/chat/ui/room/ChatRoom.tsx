@@ -189,7 +189,7 @@ export default function ChatRoom({ project }: { project: Project }) {
 
                 <div ref={listRef} className="flex max-h-[640px] min-h-[320px] flex-col gap-3 overflow-y-auto rounded-20 bg-main-5 p-4 sm:p-5">
                     {visible.length ? (
-                        visible.map((message) => <MessageItem key={message.id} message={message} isMe={message.senderId === user?.id} cosmetics={message.senderId ? cosmetics?.[message.senderId] : undefined} />)
+                        visible.map((message) => <MessageItem key={message.id} message={message} isMe={message.senderId === user?.id} cosmetics={message.senderId ? cosmetics?.[message.senderId] : undefined} autoTranslate={Boolean(user?.autoTranslateChat)} />)
                     ) : (
                         <p className="m-auto max-w-sm text-center text-sm text-main-50">{t(search ? "room.notFound" : "room.empty")}</p>
                     )}

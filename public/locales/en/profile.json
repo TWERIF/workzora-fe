@@ -209,5 +209,11 @@
       "text": "To change the password we will send a code to your email.",
       "action": "Change password"
     }
+  },
+  "chatSettings": {
+    "title": "Messages",
+    "description": "How messages from clients and freelancers who write in another language are shown.",
+    "autoTranslate": "Translate incoming messages automatically",
+    "autoTranslateHint": "Messages in another language are shown in the site language. The original is one click away."
   }
 }

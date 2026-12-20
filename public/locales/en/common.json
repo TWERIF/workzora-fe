@@ -414,5 +414,11 @@
   "confirmModal": {
     "confirm": "Confirm",
     "cancel": "Cancel"
+  },
+  "translation": {
+    "translate": "Translate",
+    "showOriginal": "Show original",
+    "translating": "Translating…",
+    "failed": "Could not translate, try again"
   }
 }

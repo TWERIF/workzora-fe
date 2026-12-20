@@ -16,6 +16,7 @@ import PortfolioSettingsSection from "./settings/PortfolioSettingsSection";
 import SettingsTabs from "./settings/SettingsTabs";
 import SkillsSection from "./settings/SkillsSection";
 import type { SettingsFormValues } from "./settings/types";
+import ChatSettingsSection from "./settings/ChatSettingsSection";
 import WorkPreferencesSection from "./settings/WorkPreferencesSection";
 import "@/shared/i18n/profile";
 
@@ -91,6 +92,7 @@ export default function ProfileSettings({ user }: { user: User }) {
           { id: "work-preferences", label: t("nav.workPreferences") },
         ]
       : []),
+    { id: "chat-settings", label: t("chatSettings.title") },
   ];
 
   const save = handleSubmit((values) =>
@@ -120,6 +122,7 @@ export default function ProfileSettings({ user }: { user: User }) {
             <WorkPreferencesSection register={register} />
           </>
         )}
+        <ChatSettingsSection />
       </div>
 
       <aside className="flex flex-col gap-3 lg:sticky lg:top-[112px]">

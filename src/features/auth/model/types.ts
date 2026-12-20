@@ -107,6 +107,8 @@ export interface User {
   workFormat?: WorkFormat | null;
   preferredLocale?: "en" | "uk" | null;
 
+  autoTranslateChat?: boolean;
+
   avatarUrl?: string | null;
 
   bio?: string;

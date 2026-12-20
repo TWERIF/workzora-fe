@@ -5,12 +5,12 @@ import { BidList } from "@/features/bids/ui/BidList";
 import CategoryThumb from "@/features/categories/ui/CategoryThumb";
 import { Project } from "@/features/projects/model/types";
 import { projectQueries, useProjects } from "@/features/projects/model/useProjects";
+import ProjectTextBlock from "@/features/translation/ui/ProjectTextBlock";
 import { detectContentLocale, LOCALES } from "@/shared/components/seo/site";
 import Breadcrumbs, { BreadcrumbItem } from "@/shared/components/ui/BreadCrumbs";
 import Can from "@/shared/components/ui/Can";
 import Loader from "@/shared/components/ui/Loader";
 import { ClientSidebar } from "@/shared/components/ui/Project/ProjectClientSidebar";
-import { ProjectHeader } from "@/shared/components/ui/Project/ProjectHeader";
 import { ProjectMeta } from "@/shared/components/ui/Project/ProjectMeta";
 import { getRelativeTime, stripHtml } from "@/shared/utils";
 import { createServerQueryClient, loadOrNotFound, prefetch, type PrefetchedProps } from "@/shared/utils/prefetch";
@@ -144,12 +144,7 @@ export default function Discussion() {
                 <div className="flex flex-col lg:flex-row gap-8 mt-6">
                     <article className="flex-1 w-full overflow-hidden">
                         <section className="w-full">
-                            <ProjectHeader title={project.title} price={Number(project.price || 0)} />
-                            <ProjectMeta project={project} postedText={posted} />
-
-                            <div className="prose dark:prose-invert max-w-none text-text dark:text-text-dark text-[15px] leading-relaxed">
-                                <div dangerouslySetInnerHTML={{ __html: project.description }} />
-                            </div>
+                            <ProjectTextBlock project={project} meta={<ProjectMeta project={project} postedText={posted} />} />
                         </section>
 
                         <section className="flex flex-wrap gap-2 mt-8">

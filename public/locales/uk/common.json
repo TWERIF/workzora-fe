@@ -416,5 +416,11 @@
   "confirmModal": {
     "confirm": "Підтвердити",
     "cancel": "Скасувати"
+  },
+  "translation": {
+    "translate": "Перекласти",
+    "showOriginal": "Показати оригінал",
+    "translating": "Перекладаю…",
+    "failed": "Не вдалося перекласти, спробуйте ще"
   }
 }

@@ -4,6 +4,8 @@ import { IconUser } from "@/shared/components/svg/UiIcons";
 import { useTranslation } from "react-i18next";
 import type { ChatMessage } from "../../model/types";
 import RichText from "./RichText";
+import { useTranslate } from "@/features/translation/model/useTranslate";
+import TranslateToggle from "@/features/translation/ui/TranslateToggle";
 import "@/shared/i18n/chat";
 
 const IMAGE_EXT = ["jpg", "jpeg", "png", "gif", "webp", "svg", "bmp", "avif"];
@@ -62,8 +64,15 @@ const relative = (value: string, locale: string) => {
     return format.format(0, "second");
 };
 
-export default function MessageItem({ message, isMe, cosmetics }: { message: ChatMessage; isMe: boolean; cosmetics?: Cosmetics }) {
+export default function MessageItem({ message, isMe, cosmetics, autoTranslate = false }: { message: ChatMessage; isMe: boolean; cosmetics?: Cosmetics; autoTranslate?: boolean }) {
     const { t, i18n } = useTranslation("chat");
+    const translation = useTranslate({
+        entityType: "message",
+        entityId: message.id,
+        field: "content",
+        source: message.isSystemMessage || !message.senderId ? "" : message.content,
+        auto: autoTranslate && !isMe,
+    });
 
     if (message.isSystemMessage || !message.senderId) {
         return (
@@ -91,7 +100,17 @@ export default function MessageItem({ message, isMe, cosmetics }: { message: Cha
     const body = (
         <>
             {header}
-            {message.content && <RichText text={message.content} className={`mt-2.5 text-sm ${isMe ? "items-end text-right" : ""}`} />}
+            {message.content && <RichText text={translation.text} className={`mt-2.5 text-sm ${isMe ? "items-end text-right" : ""}`} />}
+            {translation.available && (
+                <div className={`mt-1.5 flex ${isMe ? "justify-end" : ""}`}>
+                    <TranslateToggle
+                        isTranslated={translation.isTranslated}
+                        isLoading={translation.isLoading}
+                        isError={translation.isError}
+                        onToggle={translation.toggle}
+                    />
+                </div>
+            )}
             {message.fileUrl && (
                 <div className={`mt-2.5 flex flex-wrap gap-2 ${isMe ? "justify-end" : ""}`}>
                     <Attachment url={message.fileUrl} />
