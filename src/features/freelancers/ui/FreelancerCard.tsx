@@ -1,5 +1,6 @@
 import UserCardHeader from "@/features/directory/ui/UserCardHeader";
 import type { FreelancerListItem } from "@/features/freelancers/model/types";
+import type { Cosmetics } from "@/features/shop/model/api";
 import { IconEye, IconImage } from "@/shared/components/svg/UiIcons";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -11,7 +12,7 @@ const formatDate = (value: string) => {
     return `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()}`;
 };
 
-export default function FreelancerCard({ freelancer }: { freelancer: FreelancerListItem }) {
+export default function FreelancerCard({ freelancer, cosmetics }: { freelancer: FreelancerListItem; cosmetics?: Cosmetics }) {
     const { t } = useTranslation("topFreelancers");
     const { locale = "en" } = useRouter();
     const name = [freelancer.firstName, freelancer.lastName].filter(Boolean).join(" ") || freelancer.username;
@@ -26,6 +27,7 @@ export default function FreelancerCard({ freelancer }: { freelancer: FreelancerL
                 about={freelancer.bio?.trim() || freelancer.position}
                 rating={Number(freelancer.ratings) || 0}
                 isVerified={freelancer.isVerified}
+                cosmetics={cosmetics}
             />
 
             {work && (

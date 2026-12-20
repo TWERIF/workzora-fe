@@ -1,3 +1,5 @@
+import type { Cosmetics } from "@/features/shop/model/api";
+import { AvatarFrame, StyledName } from "@/features/shop/ui/Cosmetics";
 import { IconUser } from "@/shared/components/svg/UiIcons";
 import { useTranslation } from "react-i18next";
 import type { ChatMessage } from "../../model/types";
@@ -59,7 +61,7 @@ const relative = (value: string, locale: string) => {
     return format.format(0, "second");
 };
 
-export default function MessageItem({ message, isMe }: { message: ChatMessage; isMe: boolean }) {
+export default function MessageItem({ message, isMe, cosmetics }: { message: ChatMessage; isMe: boolean; cosmetics?: Cosmetics }) {
     const { t, i18n } = useTranslation("chat");
 
     if (message.isSystemMessage || !message.senderId) {
@@ -73,10 +75,12 @@ export default function MessageItem({ message, isMe }: { message: ChatMessage; i
     const name = isMe ? t("room.you") : (message.senderName ?? t("room.counterpart"));
     const header = (
         <div className={`flex items-center gap-2.5 ${isMe ? "flex-row-reverse" : ""}`}>
-            <span className="flex h-[30px] w-[30px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-main-10 text-main-50">
-                {message.senderAvatar ? <img src={message.senderAvatar} alt="" className="h-full w-full object-cover" /> : <IconUser size={16} />}
-            </span>
-            <span className="text-sm font-medium text-primary">{name}</span>
+            <AvatarFrame frame={cosmetics?.frame} className="size-[30px] shrink-0">
+                <span className="flex size-full items-center justify-center overflow-hidden rounded-full bg-main-10 text-main-50">
+                    {message.senderAvatar ? <img src={message.senderAvatar} alt="" className="h-full w-full object-cover" /> : <IconUser size={16} />}
+                </span>
+            </AvatarFrame>
+            <StyledName cosmetics={cosmetics} className="text-sm font-medium text-primary">{name}</StyledName>
             <time dateTime={message.createdAt} className="text-xs text-main-50" suppressHydrationWarning>
                 {relative(message.createdAt, i18n.language)}
             </time>

@@ -105,6 +105,7 @@ export interface User {
   budgetRange?: BudgetRange | null;
 
   workFormat?: WorkFormat | null;
+  preferredLocale?: "en" | "uk" | null;
 
   avatarUrl?: string | null;
 

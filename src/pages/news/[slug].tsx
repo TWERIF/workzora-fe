@@ -6,11 +6,10 @@ import { PostDetailsCard } from "@/features/posts/ui/post/PostDetailsCard";
 import { PostHero } from "@/features/posts/ui/post/PostHero";
 import { RelatedPosts } from "@/features/posts/ui/post/RelatedPosts";
 import { SubscribeCard } from "@/features/posts/ui/SubscribeCard";
-import { Post } from "@/features/posts/model/types";
+import { Post, postLocale } from "@/features/posts/model/types";
 import { findPostForPage } from "@/features/posts/model/api";
 import type { GetServerSideProps } from "next";
 import Head from "next/head";
-import { detectContentLocale } from "@/shared/components/seo/site";
 import { stripHtml } from "@/shared/utils";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
@@ -29,7 +28,8 @@ const PostDetailPage = ({ initialPost }: PostDetailPageProps) => {
 
     const { post, isLoadingPost } = usePost(slug, initialPost ?? undefined);
     usePostView(post?.id);
-    const description = post ? stripHtml(post.teaser).slice(0, 160) : "";
+    const description = post ? post.metaDescription || stripHtml(post.teaser).slice(0, 160) : "";
+    const seoTitle = post?.metaTitle || post?.title;
 
     return (
         <div className="mx-auto w-full max-w-[1424px] px-4 pb-24 pt-28 text-main-100 sm:px-8 lg:pt-[130px]">
@@ -51,10 +51,10 @@ const PostDetailPage = ({ initialPost }: PostDetailPageProps) => {
             {!isLoadingPost && post && (
                 <div className="flex flex-col gap-12">
                     <Head>
-                        <title key="title">{`${post.title} | Workzora`}</title>
+                        <title key="title">{`${seoTitle} | Workzora`}</title>
                         <meta key="description" name="description" content={description} />
                         <meta key="og:type" property="og:type" content="article" />
-                        <meta key="og:title" property="og:title" content={post.title} />
+                        <meta key="og:title" property="og:title" content={seoTitle} />
                         <meta key="og:description" property="og:description" content={description} />
                         {post.imageUrl && <meta key="og:image" property="og:image" content={post.imageUrl} />}
                     </Head>
@@ -95,7 +95,7 @@ export const getServerSideProps: GetServerSideProps<PostDetailPageProps> = async
         return { redirect: { destination: `${prefix}/news/${post.slug}`, permanent: true } };
     }
 
-    return { props: { initialPost: post, seoLocales: [detectContentLocale(`${post.title} ${post.teaser}`)] } };
+    return { props: { initialPost: post, seoLocales: [postLocale(post)] } };
 };
 
 export default PostDetailPage;

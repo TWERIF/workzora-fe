@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useUsers } from "../model/useUsers";
 import UserCard from "./UserCard";
+import { useCosmetics } from "@/features/shop/model/useShop";
 import UsersCountCard from "./UsersCountCard";
 import { useRouter } from "next/router";
 import { TabButton } from "./HowItWorks";
@@ -20,6 +21,7 @@ export default function TrustedUsers() {
 
   const { topFreelancers, topClients } = useUsers();
   const items = tab === "freelancers" ? topFreelancers : topClients;
+  const { data: cosmetics } = useCosmetics(items?.slice(0, 3).map((user) => user.id) ?? []);
   const { data: stats } = useSiteStats();
   const total = tab === "freelancers" ? stats?.freelancers : stats?.clients;
   const router = useRouter();
@@ -53,7 +55,7 @@ export default function TrustedUsers() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {items?.slice(0, 3).map((user) => <UserCard key={user.id} user={user} />)}
+          {items?.slice(0, 3).map((user) => <UserCard key={user.id} user={user} cosmetics={cosmetics?.[user.id]} />)}
 
           <UsersCountCard
             count={total ?? items?.length ?? 0}

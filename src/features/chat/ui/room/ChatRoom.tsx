@@ -21,6 +21,7 @@ import type { ChatMessage } from "../../model/types";
 import { ChatReviewPrompt } from "../ChatReviewPrompt";
 import Composer from "./Composer";
 import MessageItem from "./MessageItem";
+import { useCosmetics } from "@/features/shop/model/useShop";
 
 const outlineButton = "h-[40px] rounded-full border border-primary px-5 text-sm text-primary transition-colors hover:bg-primary-10 disabled:opacity-50";
 const fillButton = "h-[40px] rounded-full bg-gradient px-5 text-sm text-white transition-opacity hover:opacity-90 disabled:opacity-50";
@@ -37,6 +38,7 @@ export default function ChatRoom({ project }: { project: Project }) {
     const dispute = useProjectDispute(project.id);
     const contact = useContactForm();
     const { toCompletedMutation } = useProjects(project.id);
+    const { data: cosmetics } = useCosmetics([project.client?.id ?? project.clientId ?? "", project.freelancerId ?? ""]);
 
     const [messages, setMessages] = useState<ChatMessage[]>([]);
     const [socket, setSocket] = useState<Socket | null>(null);
@@ -186,7 +188,7 @@ export default function ChatRoom({ project }: { project: Project }) {
 
                 <div ref={listRef} className="flex max-h-[640px] min-h-[320px] flex-col gap-3 overflow-y-auto rounded-20 bg-main-5 p-4 sm:p-5">
                     {visible.length ? (
-                        visible.map((message) => <MessageItem key={message.id} message={message} isMe={message.senderId === user?.id} />)
+                        visible.map((message) => <MessageItem key={message.id} message={message} isMe={message.senderId === user?.id} cosmetics={message.senderId ? cosmetics?.[message.senderId] : undefined} />)
                     ) : (
                         <p className="m-auto max-w-sm text-center text-sm text-main-50">{t(search ? "room.notFound" : "room.empty")}</p>
                     )}

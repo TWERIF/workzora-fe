@@ -6,7 +6,8 @@ import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { calcProfileCompletion } from "../model/completion";
+import { calcClientCompletion, calcProfileCompletion } from "../model/completion";
+import { useProfileCompletion } from "../model/useProfileCompletion";
 import ProfileCompletionCard from "./ProfileCompletionCard";
 import ProfileNavigation from "./ProfileNavigation";
 import BasicInfoSection from "./settings/BasicInfoSection";
@@ -68,13 +69,16 @@ export default function ProfileSettings({ user }: { user: User }) {
   const isFreelancer = user.role === "freelancer";
 
   const defaultValues = useMemo(() => toFormValues(user), [user]);
-  const { register, handleSubmit, setValue, watch } = useForm<SettingsFormValues>({ values: defaultValues });
+  const { register, handleSubmit, setValue, watch, formState } = useForm<SettingsFormValues>({ values: defaultValues });
 
   const skills = watch("skills");
   const specializations = watch("specializations");
   const rate = watch("rate");
   const rateNote = watch("rateNote");
-  const progress = calcProfileCompletion({ ...user, ...toPayload(watch(), isFreelancer) }, portfolios.length);
+  const { data: completion } = useProfileCompletion(portfolios.length);
+  const draft = { ...user, ...toPayload(watch(), isFreelancer) };
+  const draftProgress = isFreelancer ? calcProfileCompletion(draft, portfolios.length) : calcClientCompletion(draft);
+  const progress = formState.isDirty || !completion ? draftProgress : completion.completion;
 
   const tabs = [
     { id: "basic-info", label: t("nav.basicInfo") },
