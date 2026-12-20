@@ -5,9 +5,10 @@ import { useTranslation } from "react-i18next";
 import { Post, postPath } from "../model/types";
 import { PostCover } from "./PostCover";
 import { PostMeta } from "./PostMeta";
+import "@/shared/i18n/blog";
 
 export const FeaturedArticle = ({ post }: { post: Post }) => {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("blog");
 
     return (
         <article className="grid overflow-hidden rounded-22 bg-main-5 sm:grid-cols-[minmax(0,1fr)_363px]">

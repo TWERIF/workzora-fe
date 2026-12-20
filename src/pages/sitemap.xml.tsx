@@ -1,5 +1,6 @@
 import { API_URL } from "@/shared/components/http";
-import { DEFAULT_LOCALE, detectContentLocale, LOCALES, localizedUrl } from "@/shared/components/seo/site";
+import { postLocale } from "@/features/posts/model/types";
+import { DEFAULT_LOCALE, detectContentLocale, LOCALES, localizedUrl, type SiteLocale } from "@/shared/components/seo/site";
 import type { GetServerSideProps } from "next";
 
 const STATIC_PATHS = [
@@ -15,6 +16,7 @@ const STATIC_PATHS = [
     "/fees",
     "/contacts",
     "/pro",
+    "/affiliate",
     "/privacy-policy",
     "/terms-and-conditions",
     "/code-of-conduct",
@@ -62,10 +64,10 @@ const getAllPages = async <T,>(path: string, maxPages = 20): Promise<T[]> => {
 };
 
 const blogEntries = async (): Promise<Entry[]> => {
-    const posts = await getAllPages<{ id: string; slug?: string | null; title: string; teaser?: string; updatedAt: string }>("/posts");
+    const posts = await getAllPages<{ id: string; slug?: string | null; title: string; teaser: string; locale?: SiteLocale | null; updatedAt: string }>("/posts");
     return posts.map((post) => ({
         path: `/news/${post.slug || post.id}`,
-        locales: [detectContentLocale(`${post.title} ${post.teaser ?? ""}`)],
+        locales: [postLocale(post)],
         lastmod: post.updatedAt,
     }));
 };

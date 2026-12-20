@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { VerificationStatus } from "../model/types";
 import { useKyc } from "../model/useKyc";
+import "@/shared/i18n/profile";
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 

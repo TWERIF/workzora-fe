@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import "@/shared/i18n/discussion";
 
 interface BidWinnerModalProps {
     isOpen: boolean;

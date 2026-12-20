@@ -11,10 +11,12 @@ import { useTranslation } from "react-i18next";
 import { toLinkedCards } from "../model/MapPaymentData";
 import { useCards } from "../model/usePaymentData";
 import { useExchangeRate, useWalletSummary } from "../model/useWallet";
+import DepositStatusNotice from "./DepositStatusNotice";
 import WalletBalanceOverview from "./WalletBalanceOverview";
 import HistorySection from "./HistorySection";
 import LinkedCardsSection from "./LinkedCardsSection";
 import WithdrawFundsCard from "./WithdrawFundsCard";
+import "@/shared/i18n/finances";
 
 interface FinancesPageProps {
     userId: string;
@@ -53,6 +55,8 @@ export const FinancesPage = ({ userId }: FinancesPageProps) => {
                                 {t("subtitle")}
                             </p>
                         </header>
+
+                        <DepositStatusNotice />
 
                         <WalletBalanceOverview />
 

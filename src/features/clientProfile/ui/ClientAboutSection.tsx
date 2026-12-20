@@ -1,6 +1,7 @@
 import type { PublicProfile } from "@/features/auth/model/types";
 import { StatRing } from "@/features/freelancerProfile/ui/Statring";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/publicProfile";
 
 interface ClientAboutSectionProps {
     user: PublicProfile;
@@ -8,7 +9,7 @@ interface ClientAboutSectionProps {
 }
 
 export default function ClientAboutSection({ user, hiresFor }: ClientAboutSectionProps) {
-    const { t, i18n } = useTranslation("common");
+    const { t, i18n } = useTranslation("publicProfile");
     const posted = user.stats?.posted ?? 0;
     const completed = user.stats?.completedAsClient ?? 0;
     const spent = user.stats?.spent ?? 0;

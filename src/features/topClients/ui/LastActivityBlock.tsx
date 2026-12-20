@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { stripHtml } from "@/shared/utils";
 import type { TopClient } from "../model/types";
+import "@/shared/i18n/topClients";
 
 const formatDate = (date: Date | string) => {
     const d = new Date(date);

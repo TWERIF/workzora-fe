@@ -4,9 +4,10 @@ import { useTranslation } from "react-i18next";
 import { postPath } from "../model/types";
 import { usePopularPosts } from "../model/usePosts";
 import { PostCover } from "./PostCover";
+import "@/shared/i18n/blog";
 
 export const PopularSidebar = () => {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("blog");
     const { data: posts = [], isLoading } = usePopularPosts();
 
     if (!isLoading && posts.length === 0) return null;

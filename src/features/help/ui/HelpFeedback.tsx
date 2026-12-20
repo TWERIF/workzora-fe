@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { HelpReaction } from "../model/types";
 import { useHelpFeedback } from "../model/useHelp";
+import "@/shared/i18n/help";
 
 const OPTIONS: { reaction: HelpReaction; emoji: string }[] = [
     { reaction: "no", emoji: "🙁" },

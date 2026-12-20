@@ -5,9 +5,10 @@ import PageMeta from "@/shared/components/seo/PageMeta";
 import Link from "next/link";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/support";
 
 function SupportContent() {
-  const { t, i18n } = useTranslation("common");
+  const { t, i18n } = useTranslation("support");
   const { data: tickets, isLoading } = useMyTickets();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const activeId = selectedId ?? tickets?.[0]?.id ?? null;
@@ -17,18 +18,18 @@ function SupportContent() {
       <div className="mx-auto flex max-w-5xl flex-col gap-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold">{t("supportPage.title")}</h1>
-            <p className="mt-2 text-sm text-text-light">{t("supportPage.subtitle")}</p>
+            <h1 className="text-3xl font-bold">{t("title")}</h1>
+            <p className="mt-2 text-sm text-text-light">{t("subtitle")}</p>
           </div>
           <Link href={`/contacts`} className="rounded-20 bg-gradient px-15 py-13 text-sm font-semibold text-white">
-            {t("supportPage.newRequest")}
+            {t("newRequest")}
           </Link>
         </div>
 
         {isLoading ? (
           <div className="h-40 animate-pulse rounded-20 bg-input dark:bg-input-dark" />
         ) : !tickets?.length ? (
-          <p className="rounded-20 border border-dashed border-border p-6 text-center text-sm text-text-light">{t("supportPage.empty")}</p>
+          <p className="rounded-20 border border-dashed border-border p-6 text-center text-sm text-text-light">{t("empty")}</p>
         ) : (
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
             <ul className="flex flex-col gap-2">
@@ -43,13 +44,13 @@ function SupportContent() {
                   >
                     <span className="block font-medium">{new Date(ticket.createdAt).toLocaleDateString(i18n.language)}</span>
                     <span className="text-xs text-text-light">
-                      {ticket.status === "open" ? t("supportPage.open") : t("supportPage.closed")}
+                      {ticket.status === "open" ? t("open") : t("closed")}
                     </span>
                   </button>
                 </li>
               ))}
             </ul>
-            {activeId ? <SupportTicketView ticketId={activeId} /> : <p className="text-sm text-text-light">{t("supportPage.select")}</p>}
+            {activeId ? <SupportTicketView ticketId={activeId} /> : <p className="text-sm text-text-light">{t("select")}</p>}
           </div>
         )}
       </div>

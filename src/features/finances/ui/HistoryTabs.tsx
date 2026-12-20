@@ -2,6 +2,7 @@ import ScrollRow from "@/shared/components/ui/ScrollRow";
 import { useTranslation } from "react-i18next";
 import { HISTORY_TABS } from "../model/constants";
 import { HistoryTab } from "../model/types";
+import "@/shared/i18n/finances";
 
 
 interface HistoryTabsProps {

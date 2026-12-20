@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/publicProfile";
 
 export type ProfileTab = "about" | "portfolio" | "skills" | "reviews" | "active" | "completed";
 
@@ -12,7 +13,7 @@ interface ProfileTabsProps {
 const FREELANCER_TABS: ProfileTab[] = ["about", "portfolio", "skills", "reviews"];
 
 export const ProfileTabs = ({ active, onChange, counts, tabs = FREELANCER_TABS }: ProfileTabsProps) => {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("publicProfile");
 
     return (
         <nav className="grid grid-cols-2 gap-[15px] rounded-3xl bg-surface p-3 dark:bg-bg-modalDark sm:flex sm:rounded-full" role="tablist">

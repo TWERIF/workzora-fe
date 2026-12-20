@@ -1,6 +1,7 @@
 import ButtonGradient from "@/shared/components/ui/Button/ButtonGradient";
 import { useTranslation } from "react-i18next";
 import CheckIcon from "./icons/pro/CheckIcon";
+import "@/shared/i18n/pro";
 
 const BASE_INCLUDED = [
   "createProfile",

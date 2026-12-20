@@ -2,9 +2,10 @@ import { formatPostDate } from "@/utils/formatPostDate";
 import { CalendarDays, Clock, Eye } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { Post } from "../model/types";
+import "@/shared/i18n/blog";
 
 export const PostMeta = ({ post, withDate = false }: { post: Post; withDate?: boolean }) => {
-    const { t, i18n } = useTranslation("common");
+    const { t, i18n } = useTranslation("blog");
     return (
         <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-[11px] font-medium text-main-50">
             {withDate && (

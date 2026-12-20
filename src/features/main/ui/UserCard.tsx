@@ -1,15 +1,19 @@
 import { User } from "@/features/auth/model/types";
+import type { Cosmetics } from "@/features/shop/model/api";
+import { AvatarFrame, BadgeList, StyledName } from "@/features/shop/ui/Cosmetics";
 import { Avatar } from "@/features/users/ui/Avatar";
 import { useTheme } from "@/utils/useTheme";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/main";
 
 interface UserCardProps {
     user: User;
+    cosmetics?: Cosmetics;
 }
 
 const formatRate = (rate?: number) => (typeof rate === "number" ? `$${rate}/hr` : "—");
 
-export default function UserCard({ user }: UserCardProps) {
+export default function UserCard({ user, cosmetics }: UserCardProps) {
     const { t } = useTranslation("main");
     const { theme } = useTheme();
     const isDark = theme === "dark";
@@ -20,11 +24,14 @@ export default function UserCard({ user }: UserCardProps) {
             className={`rounded-20 p-6 flex flex-col items-center text-center gap-4 ${isDark ? "bg-bg-modalDark text-text-dark" : "bg-white shadow-input"
                 }`}
         >
-            <Avatar user={user} />
+            <AvatarFrame frame={cosmetics?.frame}>
+                <Avatar user={user} />
+            </AvatarFrame>
 
             <div className="flex flex-col gap-0.5">
                 <div className="flex items-center justify-center gap-1.5">
-                    <p className="font-semibold">{displayName}</p>
+                    <p className="font-semibold"><StyledName cosmetics={cosmetics}>{displayName}</StyledName></p>
+                    <BadgeList badges={cosmetics?.badges} size={18} />
                     {user.verification?.status === "verified" && (
                         <svg
                             className="w-4 h-4 text-success shrink-0"

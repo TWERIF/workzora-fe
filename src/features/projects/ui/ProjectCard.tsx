@@ -2,6 +2,7 @@ import { Eye, FileText, Flame, Star, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { Project } from "../model/types";
+import "@/shared/i18n/findWork";
 
 const formatDate = (date: Date | string) => {
     const d = new Date(date);

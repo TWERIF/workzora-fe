@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { NOTIFICATION_TYPES, type AppNotification, type NotificationFilter } from "../model/types";
 import { useNotificationActions, useNotifications, useUnreadNotifications } from "../model/useNotifications";
 import NotificationCard from "./NotificationCard";
+import "@/shared/i18n/notifications";
 
 const PAGE_SIZE = 10;
 const FILTERS: NotificationFilter[] = ["all", ...NOTIFICATION_TYPES];

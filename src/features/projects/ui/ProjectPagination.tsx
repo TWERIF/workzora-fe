@@ -2,6 +2,7 @@
 
 import IconArrowSmall from "@/shared/components/svg/IconArrowSmall";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/additions";
 
 interface ProjectsPaginationProps {
     currentPage: number;

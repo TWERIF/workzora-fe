@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RatingStars } from "./RatingStars";
+import "@/shared/i18n/publicProfile";
 
 export interface ReviewCriteria {
     quality: number;
@@ -45,7 +46,7 @@ const CLIENT_CRITERIA: { key: keyof ReviewCriteria; label: string }[] = [
 ];
 
 export const ReviewCard = ({ review, ownerName, canRespond, onRespond }: ReviewCardProps) => {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("publicProfile");
     const [isWriting, setIsWriting] = useState(false);
     const [draft, setDraft] = useState("");
     const [isSending, setIsSending] = useState(false);

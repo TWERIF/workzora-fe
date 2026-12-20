@@ -1,8 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { blogTagKey, Post } from "../../model/types";
+import "@/shared/i18n/blog";
 
 export const PostHero = ({ post }: { post: Post }) => {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("blog");
     const tagKey = blogTagKey(post.tag);
 
     return (

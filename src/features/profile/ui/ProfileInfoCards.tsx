@@ -7,6 +7,7 @@ import { Icon } from "@iconify/react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/profile";
 
 interface InfoCard {
     key: string;
@@ -15,12 +16,12 @@ interface InfoCard {
 }
 
 const cards: InfoCard[] = [
-    { key: "achievements", icon: <RocketIcon />, href: "/coming-soon" },
-    { key: "store", icon: <ShoppingBagIcon />, href: "/coming-soon" },
+    { key: "achievements", icon: <RocketIcon />, href: "/profile/achievements" },
+    { key: "store", icon: <ShoppingBagIcon />, href: "/profile/shop" },
     { key: "advertising", icon: <Icon icon="hugeicons:megaphone-01" width={24} height={24} className="text-white" />, href: "/coming-soon" },
     { key: "settings", icon: <SettingsIcon />, href: "/profile/settings" },
-    { key: "affiliate", icon: <Icon icon="ph:users-three" width={24} height={24} className="text-white" />, href: "/coming-soon" },
-    { key: "bonuses", icon: <GiftIcon />, href: "/payment-data" },
+    { key: "affiliate", icon: <Icon icon="ph:users-three" width={24} height={24} className="text-white" />, href: "/affiliate" },
+    { key: "bonuses", icon: <GiftIcon />, href: "/profile/achievements" },
 ];
 
 export const ProfileInfoCards = () => {

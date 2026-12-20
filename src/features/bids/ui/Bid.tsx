@@ -6,6 +6,9 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import placeHolderAvatar from "../../../../public/images/avatar_placeholder.png";
 import { Bid as BidType } from '../model/types';
+import { useTranslate } from '@/features/translation/model/useTranslate';
+import TranslateToggle from '@/features/translation/ui/TranslateToggle';
+import "@/shared/i18n/discussion";
 
 interface BidProps {
     bid: BidType;
@@ -17,6 +20,7 @@ interface BidProps {
 export const Bid: React.FC<BidProps> = ({ bid, onClick, isClickable, isInactive }) => {
     const { t } = useTranslation("discussion");
     const avatar = bid.user?.avatarUrl ?? placeHolderAvatar;
+    const description = useTranslate({ entityType: "bid", entityId: bid.id, field: "description", source: bid.description ?? "" });
 
     return (
         <div 
@@ -35,8 +39,17 @@ export const Bid: React.FC<BidProps> = ({ bid, onClick, isClickable, isInactive 
                     </h3>
                     <p className="text-text-muted text-sm mt-0.5">{bid.user.position}</p>
                     <div className="prose dark:prose-invert max-w-none text-text dark:text-text-dark text-[15px] leading-relaxed">
-                        <div dangerouslySetInnerHTML={{ __html: bid.description! }} />
+                        <div dangerouslySetInnerHTML={{ __html: description.text }} />
                     </div>
+                    {description.available && (
+                        <TranslateToggle
+                            className="mt-1 self-start"
+                            isTranslated={description.isTranslated}
+                            isLoading={description.isLoading}
+                            isError={description.isError}
+                            onToggle={description.toggle}
+                        />
+                    )}
                     <div className="flex items-center gap-1.5 mt-1.5 dark:text-white">
                         <LogoSmallBlack />
                         <Usdt />

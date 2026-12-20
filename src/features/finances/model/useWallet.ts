@@ -1,14 +1,15 @@
-import { useQuery } from "@tanstack/react-query";
-import { getExchangeRate, getTransactions, getWalletSummary, getWithdrawals } from "./api";
-import type { HistoryPeriod } from "./types";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { createDeposit, getDeposit, getExchangeRate, getTransactions, getWalletSummary, getWithdrawals } from "./api";
+import type { CreateDepositPayload, HistoryPeriod, TransactionKind } from "./types";
 
 export const walletKeys = {
     all: ["wallet"] as const,
     summary: () => ["wallet", "summary"] as const,
     rate: () => ["wallet", "rate"] as const,
     withdrawals: (period: HistoryPeriod) => ["wallet", "withdrawals", period] as const,
-    transactions: (kind: "balance" | "bonus", period: HistoryPeriod) =>
+    transactions: (kind: TransactionKind, period: HistoryPeriod) =>
         ["wallet", "transactions", kind, period] as const,
+    deposit: (id: string) => ["wallet", "deposit", id] as const,
 };
 
 const PERIOD_MONTHS: Record<HistoryPeriod, number> = { "1m": 1, "3m": 3, "6m": 6, "12m": 12 };
@@ -40,9 +41,28 @@ export const useWithdrawals = (period: HistoryPeriod, enabled = true) =>
         enabled,
     });
 
-export const useTransactions = (kind: "balance" | "bonus", period: HistoryPeriod, enabled = true) =>
+export const useTransactions = (kind: TransactionKind, period: HistoryPeriod, enabled = true) =>
     useQuery({
         queryKey: walletKeys.transactions(kind, period),
         queryFn: () => getTransactions(kind, periodStart(period)),
         enabled,
     });
+
+export const useCreateDeposit = () =>
+    useMutation({
+        mutationFn: (data: CreateDepositPayload) => createDeposit(data),
+    });
+
+export const useDepositStatus = (id: string | undefined) => {
+    const queryClient = useQueryClient();
+    return useQuery({
+        queryKey: walletKeys.deposit(id ?? ""),
+        queryFn: async () => {
+            const deposit = await getDeposit(id ?? "");
+            if (deposit.status === "success") await queryClient.invalidateQueries({ queryKey: walletKeys.summary() });
+            return deposit;
+        },
+        enabled: Boolean(id),
+        refetchInterval: (query) => (query.state.data?.status === "created" ? 3000 : false),
+    });
+};

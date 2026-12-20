@@ -4,6 +4,7 @@ import UsdtIcon from "@/shared/components/svg/UsdtIcon";
 import { IconEye } from "@/shared/components/svg/UiIcons";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/publicProfile";
 
 const formatDate = (value: string) => {
     const date = new Date(value);
@@ -19,7 +20,7 @@ const Price = ({ value }: { value: number }) => (
 );
 
 function ActiveProjectCard({ project }: { project: ClientProject }) {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("publicProfile");
     const tags = project.tags.length ? project.tags : project.categories.map((category) => category.title);
 
     return (
@@ -64,7 +65,7 @@ interface SectionProps {
 }
 
 export function ActiveProjectsSection({ data, page, onPageChange }: SectionProps) {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("publicProfile");
     return (
         <section className="flex flex-col gap-6">
             <h2 className="text-25 font-bold">{t("profile.client.activeTitle")}</h2>
@@ -85,7 +86,7 @@ export function ActiveProjectsSection({ data, page, onPageChange }: SectionProps
 }
 
 export function CompletedProjectsSection({ data, page, onPageChange }: SectionProps) {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("publicProfile");
     return (
         <section className="flex flex-col gap-6">
             <h2 className="text-25 font-bold">{t("profile.client.completedTitle")}</h2>

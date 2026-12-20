@@ -7,6 +7,7 @@ import { Bid as BidType } from '../model/types';
 import { useProjectBids } from '../model/useBids';
 import { Bid } from './Bid';
 import { BidWinnerModal } from './BidWinnerModal';
+import "@/shared/i18n/discussion";
 
 interface BidListProps {
     project: Project;

@@ -3,6 +3,7 @@ import { useEffect, useId } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { PortfolioItem } from "../model/types";
+import "@/shared/i18n/profile";
 
 interface PortfolioModalProps {
   isOpen: boolean;

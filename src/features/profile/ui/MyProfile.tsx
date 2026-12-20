@@ -17,9 +17,11 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { calcClientCompletion, calcProfileCompletion } from "../model/completion";
+import { useProfileCompletion } from "../model/useProfileCompletion";
 import ProfileCompletionCard from "./ProfileCompletionCard";
 import ProfileInfoCards from "./ProfileInfoCards";
 import ProfileNavigation from "./ProfileNavigation";
+import "@/shared/i18n/profile";
 
 const PORTFOLIO_PAGE_SIZE = 5;
 
@@ -47,7 +49,8 @@ export default function MyProfile({ user }: { user: User }) {
     portfolioPage * PORTFOLIO_PAGE_SIZE
   );
 
-  const progress = calcProfileCompletion(user, portfolios.length);
+  const { data: completion } = useProfileCompletion(portfolios.length);
+  const progress = completion?.completion ?? (isFreelancer ? calcProfileCompletion(user, portfolios.length) : calcClientCompletion(user));
 
   const handleTabChange = (tab: ProfileTab) => {
     setActiveTab(tab);
@@ -80,7 +83,7 @@ export default function MyProfile({ user }: { user: User }) {
         <div className="flex min-w-0 flex-col gap-6">
           <ProfileHeaderCard user={user} />
 
-          <WalletBalanceOverview showMain={isFreelancer} />
+          <WalletBalanceOverview />
 
           <ProfileInfoCards />
 
@@ -139,7 +142,7 @@ export default function MyProfile({ user }: { user: User }) {
         <aside className="flex flex-col gap-3">
           <ProfileNavigation activeHref="/profile" />
           <ProfileCompletionCard
-            progress={isFreelancer ? progress : calcClientCompletion(user)}
+            progress={progress}
             actionHref={`/profile/settings`}
             variant={isFreelancer ? "freelancer" : "client"}
           />

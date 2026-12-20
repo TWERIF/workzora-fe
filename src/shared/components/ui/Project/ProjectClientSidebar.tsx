@@ -7,6 +7,7 @@ import Link from "next/link";
 import placeHolderAvatar from "../../../../../public/images/avatar_placeholder.png";
 import Can from "../Can";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/discussion";
 
 export const ClientSidebar = ({ client }: { client: User }) => {
     const avatar = client.avatarUrl || placeHolderAvatar;

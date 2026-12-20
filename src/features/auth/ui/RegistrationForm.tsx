@@ -16,6 +16,7 @@ import AuthSubmit from "./AuthSubmit";
 import CodeStep from "./CodeStep";
 import PasswordRequirements from "./PasswordRequirements";
 import SocialSignIn from "./SocialSignIn";
+import "@/shared/i18n/auth";
 
 type Role = UserCreate["role"];
 

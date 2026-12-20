@@ -2,6 +2,7 @@ import { useMyProjectReview } from "@/features/reviews/model/useReviews";
 import ButtonGradient from "@/shared/components/ui/Button/ButtonGradient";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/chat";
 
 export const ChatReviewPrompt = ({ projectId }: { projectId: string }) => {
     const { t } = useTranslation("chat");

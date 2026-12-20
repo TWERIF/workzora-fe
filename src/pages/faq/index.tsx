@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import PageMeta from "@/shared/components/seo/PageMeta";
+import "@/shared/i18n/faq";
 
 const CATEGORIES = [
     { key: 'general', icon: 'ℹ️' },
@@ -49,7 +50,7 @@ const FaqItem = ({ question, answer }: { question: string; answer: string }) => 
 };
 
 export default function FAQPage() {
-    const { t } = useTranslation('common');
+    const { t } = useTranslation("faq");
 
     return (
         <main className="min-h-screen bg-bg dark:bg-bg-dark text-text dark:text-text-dark transition-colors duration-300 py-13 px-15 md:py-20">
@@ -58,22 +59,22 @@ export default function FAQPage() {
 
                 <div className="text-center space-y-4">
                     <h1 className="text-3xl md:text-4xl font-bold bg-gradient text-transparent bg-clip-text pb-1">
-                        {t('faqPage.title')}
+                        {t('title')}
                     </h1>
                     <p className="text-lg font-medium text-text dark:text-text-dark">
-                        {t('faqPage.subtitle')}
+                        {t('subtitle')}
                     </p>
                     <p className="text-text-muted">
-                        {t('faqPage.description')}
+                        {t('description')}
                     </p>
                     <div className="inline-block px-4 py-2 mt-4 bg-bg-header dark:bg-bg-modalDark border border-border rounded-20 shadow-input dark:shadow-input-dark text-sm font-medium text-text-muted">
-                        {t('faqPage.stats')}
+                        {t('stats')}
                     </div>
                 </div>
 
                 <div className="space-y-10">
                     {CATEGORIES.map((cat) => {
-                        const items = t(`faqPage.categories.${cat.key}.items`, { returnObjects: true });
+                        const items = t(`categories.${cat.key}.items`, { returnObjects: true });
 
                         if (!Array.isArray(items) || items.length === 0) return null;
 
@@ -81,7 +82,7 @@ export default function FAQPage() {
                             <section key={cat.key} className="space-y-4">
                                 <h2 className="text-xl md:text-2xl font-bold flex items-center gap-3 text-text dark:text-text-dark pl-2">
                                     <span className="select-none">{cat.icon}</span>
-                                    {t(`faqPage.categories.${cat.key}.title`)}
+                                    {t(`categories.${cat.key}.title`)}
                                 </h2>
                                 <div className="space-y-3">
                                     {items.map((item, idx) => (
@@ -99,21 +100,21 @@ export default function FAQPage() {
 
                 <section className="bg-bg-header dark:bg-bg-modalDark rounded-20 px-15 py-13 md:p-8 shadow-input dark:shadow-input-dark border border-border text-center mt-12">
                     <h2 className="text-2xl md:text-3xl font-bold mb-2 text-text dark:text-text-dark pb-1">
-                        {t('faqPage.contactBlock.title')}
+                        {t('contactBlock.title')}
                     </h2>
                     <p className="mb-6 text-text-muted leading-relaxed">
-                        {t('faqPage.contactBlock.subtitle')}
+                        {t('contactBlock.subtitle')}
                     </p>
 
                     <a
-                        href={`mailto:${t('faqPage.contactBlock.email')}`}
+                        href={`mailto:${t('contactBlock.email')}`}
                         className="inline-block bg-gradient text-white font-semibold px-8 py-3 rounded-20 shadow-input hover:opacity-90 transition-opacity duration-200"
                     >
-                        {t('faqPage.contactBlock.email')}
+                        {t('contactBlock.email')}
                     </a>
 
                     <div className="mt-8 pt-6 border-t border-border text-left text-xs text-text-muted leading-relaxed">
-                        {t('faqPage.contactBlock.legal')}
+                        {t('contactBlock.legal')}
                     </div>
                 </section>
 

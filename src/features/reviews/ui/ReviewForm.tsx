@@ -11,6 +11,7 @@ import { CLIENT_CRITERION_LABELS, CLIENT_REVIEW_CRITERIA, REVIEW_CRITERIA, Revie
 import { useCreateReview } from "../model/useReviews";
 import { ReviewCriterionRow } from "./ReviewCriterionRow";
 import { ReviewTextarea } from "./ReviewTextarea";
+import "@/shared/i18n/review";
 
 const CRITERIA_ICONS: Record<ReviewCriterion, ReactNode> = {
     quality: <VerifiedIcon w={28} h={28} />,

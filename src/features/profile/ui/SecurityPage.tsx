@@ -4,6 +4,7 @@ import { IconLockLine } from "@/shared/components/svg/AuthIcons";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import ProfileNavigation from "./ProfileNavigation";
+import "@/shared/i18n/profile";
 
 export default function SecurityPage({ user }: { user: User }) {
     const { t } = useTranslation("profile");

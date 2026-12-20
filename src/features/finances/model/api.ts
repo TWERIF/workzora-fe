@@ -1,8 +1,11 @@
 import { $api } from "@/shared/components/http";
 import type {
+    CreateDepositPayload,
+    Deposit,
     ExchangeRate,
     NewCardPayload,
     PaymentCard,
+    TransactionKind,
     WalletSummary,
     WalletTransaction,
     WithdrawalRecord,
@@ -44,7 +47,7 @@ export const getWithdrawals = async (from?: string): Promise<WithdrawalRecord[]>
 };
 
 export const getTransactions = async (
-    kind: "balance" | "bonus",
+    kind: TransactionKind,
     from?: string,
 ): Promise<WalletTransaction[]> => {
     const res = await $api.get("/wallet/transactions", { params: { kind, from } });
@@ -53,5 +56,15 @@ export const getTransactions = async (
 
 export const createWithdrawal = async ({ amount, cardId }: { amount: number; cardId?: string }): Promise<WithdrawalRecord> => {
     const res = await $api.post<WithdrawalRecord>("/wallet/withdrawals", { amount, cardId: cardId || undefined });
+    return res.data;
+};
+
+export const createDeposit = async (data: CreateDepositPayload): Promise<Deposit> => {
+    const res = await $api.post<Deposit>("/wallet/deposits", data);
+    return res.data;
+};
+
+export const getDeposit = async (id: string): Promise<Deposit> => {
+    const res = await $api.get<Deposit>(`/wallet/deposits/${id}`);
     return res.data;
 };

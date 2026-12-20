@@ -9,6 +9,7 @@ import AuthField from "./AuthField";
 import AuthLayout from "./AuthLayout";
 import AuthSubmit from "./AuthSubmit";
 import SocialSignIn from "./SocialSignIn";
+import "@/shared/i18n/auth";
 
 interface LoginErrors {
     email?: string;

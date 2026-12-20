@@ -1,4 +1,6 @@
 import { User } from "@/features/auth/model/types";
+import { useCosmetics } from "@/features/shop/model/useShop";
+import { AvatarFrame, BadgeList, ProfileCover, RoleTag, StyledName } from "@/features/shop/ui/Cosmetics";
 import { useAuth } from "@/features/auth/model/useAuth";
 import Top10BadgeIcon from "@/shared/components/svg/Profile/Top10BadgeIcon";
 import VerifiedBadgeIcon from "@/shared/components/svg/Profile/VerifiedBadgeIcon";
@@ -6,6 +8,7 @@ import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import placeHolderAvatar from "../../../../public/images/avatar_placeholder.png";
 import { RatingStars } from "./RatingStars";
+import "@/shared/i18n/publicProfile";
 
 interface ProfileHeaderCardProps {
     user: User | null | undefined;
@@ -16,7 +19,7 @@ interface ProfileHeaderCardProps {
 const ONLINE_WINDOW_MS = 5 * 60 * 1000;
 
 function OnlineStatus({ lastSeenAt, isSelf }: { lastSeenAt?: string | null; isSelf: boolean }) {
-    const { t, i18n } = useTranslation("common");
+    const { t, i18n } = useTranslation("publicProfile");
     if (!lastSeenAt && !isSelf) return null;
     const diff = lastSeenAt ? Date.now() - new Date(lastSeenAt).getTime() : 0;
     if (isSelf || diff < ONLINE_WINDOW_MS) {
@@ -39,8 +42,10 @@ function OnlineStatus({ lastSeenAt, isSelf }: { lastSeenAt?: string | null; isSe
 }
 
 export const ProfileHeaderCard = ({ user, isPro = false, isTop10 = false }: ProfileHeaderCardProps) => {
-    const { t, i18n } = useTranslation("common");
+    const { t, i18n } = useTranslation("publicProfile");
     const { user: viewer } = useAuth();
+    const { data: cosmeticsMap } = useCosmetics(user?.id ? [user.id] : []);
+    const cosmetics = user?.id ? cosmeticsMap?.[user.id] : undefined;
 
     const fullName =
         user?.firstName || user?.lastName
@@ -60,10 +65,17 @@ export const ProfileHeaderCard = ({ user, isPro = false, isTop10 = false }: Prof
         value.toLocaleString(i18n.language, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
     return (
-        <section className="flex flex-col gap-6 rounded-36 bg-surface p-6 dark:bg-bg-modalDark sm:flex-row sm:items-center sm:p-9">
-            <div className="relative size-[153px] shrink-0 overflow-hidden rounded-full">
-                <Image src={avatar} alt={fullName} fill sizes="153px" className="object-cover" />
-            </div>
+        <section
+            className={`relative flex flex-col gap-6 overflow-hidden rounded-36 bg-surface p-6 dark:bg-bg-modalDark sm:flex-row sm:items-center sm:p-9 ${
+                cosmetics?.background ? "pt-[136px] sm:pt-[136px]" : ""
+            }`}
+        >
+            {cosmetics?.background && <ProfileCover background={cosmetics.background} className="absolute inset-x-0 top-0 h-[112px]" />}
+            <AvatarFrame frame={cosmetics?.frame} className="size-[153px] shrink-0">
+                <div className="relative size-[153px] overflow-hidden rounded-full">
+                    <Image src={avatar} alt={fullName} fill sizes="153px" className="object-cover" />
+                </div>
+            </AvatarFrame>
 
             <div className="flex min-w-0 flex-1 flex-col gap-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -77,7 +89,7 @@ export const ProfileHeaderCard = ({ user, isPro = false, isTop10 = false }: Prof
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                         <h1 className="text-3xl font-bold leading-normal text-text dark:text-text-dark">
-                            {fullName}
+                            <StyledName cosmetics={cosmetics}>{fullName}</StyledName>
                         </h1>
                         <div className="flex items-center gap-[6px]">
                             {user?.verification && <VerifiedBadgeIcon />}
@@ -85,7 +97,7 @@ export const ProfileHeaderCard = ({ user, isPro = false, isTop10 = false }: Prof
                                 <span className="flex p-0.5">
                                     <span className="relative size-8 overflow-hidden">
                                         <img
-                                            src="/images/profile/wz-badge.png"
+                                            src="/images/profile/wz-badge.webp"
                                             alt=""
                                             className="absolute left-[-209.92%] top-[-181.43%] h-[510.21%] w-[519.84%] max-w-none"
                                         />
@@ -93,6 +105,8 @@ export const ProfileHeaderCard = ({ user, isPro = false, isTop10 = false }: Prof
                                 </span>
                             )}
                             {isTop10 && <Top10BadgeIcon />}
+                            <BadgeList badges={cosmetics?.badges} size={32} />
+                            <RoleTag role={cosmetics?.role} />
                         </div>
                     </div>
 

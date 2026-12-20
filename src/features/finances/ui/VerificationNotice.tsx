@@ -1,5 +1,6 @@
 import InfoIcon from "@/shared/components/svg/InfoIcon";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/finances";
 
 export const VerificationNotice = ({ isVerified }: { isVerified: boolean }) => {
     const { t } = useTranslation("finances");

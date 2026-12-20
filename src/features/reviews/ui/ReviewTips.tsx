@@ -1,5 +1,6 @@
 import InfoOutlineIcon from "@/shared/components/svg/Profile/InfoOutlineIcon";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/review";
 
 export const ReviewTips = () => {
     const { t } = useTranslation("review");

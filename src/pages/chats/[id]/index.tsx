@@ -5,6 +5,7 @@ import PageMeta from "@/shared/components/seo/PageMeta";
 import Loader from "@/shared/components/ui/Loader";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/chat";
 
 function ChatRoomPage() {
     const router = useRouter();

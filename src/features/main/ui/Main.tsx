@@ -13,6 +13,7 @@ import HowItWorks from "./HowItWorks";
 import LookingFor from "./LookingFor";
 import TrustedFreelancers from "./TrustedFreelancers";
 import TrustedUsers from "./TrustedUsers";
+import "@/shared/i18n/main";
 
 export default function Main() {
   const { t } = useTranslation("main");

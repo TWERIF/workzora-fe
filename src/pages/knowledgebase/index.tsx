@@ -10,6 +10,7 @@ import type { GetServerSideProps } from "next";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/help";
 
 export default function KnowledgeBasePage() {
     const { t } = useTranslation("help");

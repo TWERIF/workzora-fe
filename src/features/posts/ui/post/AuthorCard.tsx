@@ -1,8 +1,9 @@
 import WorkzoraMarkIcon from "@/shared/components/svg/WorkzoraMarkIcon";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/blog";
 
 export const AuthorCard = () => {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("blog");
 
     return (
         <section className="flex flex-col gap-3 rounded-[24px] bg-main-5 p-5">

@@ -11,6 +11,7 @@ import {
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
 import PageMeta from "@/shared/components/seo/PageMeta";
+import "@/shared/i18n/codeOfConduct";
 
 
 type SectionKey = "general" | "contacts" | "prohibited" | "sanctions" | "report" | "changes";

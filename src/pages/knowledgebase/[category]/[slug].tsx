@@ -13,6 +13,7 @@ import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/help";
 
 export default function HelpArticlePage() {
     const { t } = useTranslation("help");

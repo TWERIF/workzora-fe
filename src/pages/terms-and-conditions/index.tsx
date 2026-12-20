@@ -1,8 +1,9 @@
 import { useTranslation } from "react-i18next";
 import PageMeta from "@/shared/components/seo/PageMeta";
+import "@/shared/i18n/terms";
 
 export default function TermsPage() {
-    const { t } = useTranslation('common');
+    const { t } = useTranslation("terms");
 
     const sectionKeys = Array.from({ length: 16 }, (_, i) => String(i + 1));
 
@@ -13,10 +14,10 @@ export default function TermsPage() {
 
                 <div className="mb-10 text-center relative pb-6">
                     <h1 className="text-3xl font-extrabold sm:text-4xl tracking-tight">
-                        {t('terms.title')}
+                        {t('title')}
                     </h1>
                     <p className="mt-3 text-sm text-text-muted">
-                        {t('terms.lastUpdated')}
+                        {t('lastUpdated')}
                     </p>
                     <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient rounded-full" />
                 </div>
@@ -34,7 +35,7 @@ export default function TermsPage() {
                                     href={`#section-${key}`}
                                     className="block px-2 py-1.5 text-xs font-medium rounded-md hover:bg-bg dark:hover:bg-bg-dark hover:text-success transition-all border-l-2 border-transparent hover:border-success text-ellipsis overflow-hidden whitespace-nowrap"
                                 >
-                                    {t(`terms.sections.${key}.title`).split('. ')[1] || t(`terms.sections.${key}.title`)}
+                                    {t(`sections.${key}.title`).split('. ')[1] || t(`sections.${key}.title`)}
                                 </a>
                             ))}
                         </nav>
@@ -44,16 +45,16 @@ export default function TermsPage() {
 
                         <div className="bg-bg-header dark:bg-bg-modalDark shadow-input dark:shadow-input-dark rounded-20 p-6 sm:p-8 border border-border/10">
                             <div className="space-y-4 text-sm sm:text-base leading-relaxed">
-                                <p className="font-medium">{t('terms.intro1')}</p>
+                                <p className="font-medium">{t('intro1')}</p>
                                 <p className="text-text-muted dark:text-text-dark/80 bg-bg/50 dark:bg-bg-dark/40 rounded-lg p-4 border-l-4 border-success">
-                                    {t('terms.intro2')}
+                                    {t('intro2')}
                                 </p>
                             </div>
                         </div>
 
                         {sectionKeys.map((key) => {
-                            const title = t(`terms.sections.${key}.title`);
-                            const content = t(`terms.sections.${key}.content`);
+                            const title = t(`sections.${key}.title`);
+                            const content = t(`sections.${key}.content`);
 
                             const textLines = content.split('\n');
 

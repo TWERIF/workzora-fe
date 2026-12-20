@@ -1,6 +1,5 @@
 "use client";
 
-import { TrianglesBg } from "@/shared/components/svg/TrianglesBg";
 import { AddMemberIcon } from "@/shared/components/svg/AddMemberIcon";
 import { HandIcon } from "@/shared/components/svg/HandIcon";
 import { PostIcon } from "@/shared/components/svg/PostIcon";
@@ -8,6 +7,8 @@ import { WorkIcon } from "@/shared/components/svg/WorkIcon";
 import { useTheme } from "@/utils/useTheme";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/main";
+import DeferredImage from "@/shared/components/ui/DeferredImage";
 
 interface Step {
   number: string;
@@ -21,16 +22,16 @@ const STEP_ICONS = [PostIcon, HandIcon, AddMemberIcon, WorkIcon];
 
 const STEP_IMAGES: Record<Tab, string[]> = {
   clients: [
-    "/images/how-it-works/clients-1.png",
-    "/images/how-it-works/clients-2.png",
-    "/images/how-it-works/clients-3.png",
-    "/images/how-it-works/clients-4.png",
+    "/images/how-it-works/clients-1.webp",
+    "/images/how-it-works/clients-2.webp",
+    "/images/how-it-works/clients-3.webp",
+    "/images/how-it-works/clients-4.webp",
   ],
   freelancers: [
-    "/images/how-it-works/clients-1.png",
-    "/images/how-it-works/clients-2.png",
-    "/images/how-it-works/clients-3.png",
-    "/images/how-it-works/clients-4.png",
+    "/images/how-it-works/clients-1.webp",
+    "/images/how-it-works/clients-2.webp",
+    "/images/how-it-works/clients-3.webp",
+    "/images/how-it-works/clients-4.webp",
   ],
 };
 
@@ -140,7 +141,7 @@ function StepRow({ step, index, tab }: { step: Step; index: number; tab: Tab }) 
   );
 
   const image = (
-    <img
+    <DeferredImage
       src={STEP_IMAGES[tab][index]}
       alt={step.title}
       className="h-[230px] w-full rounded-20 object-cover"
@@ -215,7 +216,7 @@ export default function HowItWorks() {
         }`}
     >
       <div className="pointer-events-none absolute inset-0 opacity-40">
-        <TrianglesBg />
+        <DeferredImage src="/images/decor/triangles.svg" alt="" width={1919} height={1307} className="max-w-none" />
       </div>
 
       <div className="relative mx-auto max-w-5xl px-4">

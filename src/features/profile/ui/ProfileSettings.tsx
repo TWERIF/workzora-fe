@@ -6,7 +6,8 @@ import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { calcProfileCompletion } from "../model/completion";
+import { calcClientCompletion, calcProfileCompletion } from "../model/completion";
+import { useProfileCompletion } from "../model/useProfileCompletion";
 import ProfileCompletionCard from "./ProfileCompletionCard";
 import ProfileNavigation from "./ProfileNavigation";
 import BasicInfoSection from "./settings/BasicInfoSection";
@@ -15,7 +16,9 @@ import PortfolioSettingsSection from "./settings/PortfolioSettingsSection";
 import SettingsTabs from "./settings/SettingsTabs";
 import SkillsSection from "./settings/SkillsSection";
 import type { SettingsFormValues } from "./settings/types";
+import ChatSettingsSection from "./settings/ChatSettingsSection";
 import WorkPreferencesSection from "./settings/WorkPreferencesSection";
+import "@/shared/i18n/profile";
 
 const toFormValues = (user: User): SettingsFormValues => ({
   firstName: user.firstName ?? "",
@@ -68,13 +71,16 @@ export default function ProfileSettings({ user }: { user: User }) {
   const isFreelancer = user.role === "freelancer";
 
   const defaultValues = useMemo(() => toFormValues(user), [user]);
-  const { register, handleSubmit, setValue, watch } = useForm<SettingsFormValues>({ values: defaultValues });
+  const { register, handleSubmit, setValue, watch, formState } = useForm<SettingsFormValues>({ values: defaultValues });
 
   const skills = watch("skills");
   const specializations = watch("specializations");
   const rate = watch("rate");
   const rateNote = watch("rateNote");
-  const progress = calcProfileCompletion({ ...user, ...toPayload(watch(), isFreelancer) }, portfolios.length);
+  const { data: completion } = useProfileCompletion(portfolios.length);
+  const draft = { ...user, ...toPayload(watch(), isFreelancer) };
+  const draftProgress = isFreelancer ? calcProfileCompletion(draft, portfolios.length) : calcClientCompletion(draft);
+  const progress = formState.isDirty || !completion ? draftProgress : completion.completion;
 
   const tabs = [
     { id: "basic-info", label: t("nav.basicInfo") },
@@ -86,6 +92,7 @@ export default function ProfileSettings({ user }: { user: User }) {
           { id: "work-preferences", label: t("nav.workPreferences") },
         ]
       : []),
+    { id: "chat-settings", label: t("chatSettings.title") },
   ];
 
   const save = handleSubmit((values) =>
@@ -115,6 +122,7 @@ export default function ProfileSettings({ user }: { user: User }) {
             <WorkPreferencesSection register={register} />
           </>
         )}
+        <ChatSettingsSection />
       </div>
 
       <aside className="flex flex-col gap-3 lg:sticky lg:top-[112px]">

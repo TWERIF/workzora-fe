@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/finances";
 
 interface AddCardButtonProps {
     onClick: () => void;

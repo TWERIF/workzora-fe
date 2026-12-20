@@ -1,0 +1,172 @@
+{
+  "profile": {
+    "tabs": {
+      "about": "About",
+      "portfolio": "Portfolio",
+      "skills": "Skills",
+      "reviews": "Reviews",
+      "active": "Active projects",
+      "completed": "Completed projects"
+    },
+    "header": {
+      "quickActions": "Quick actions",
+      "offerJob": "Offer a job",
+      "message": "Message",
+      "block": "Block",
+      "report": "Report",
+      "memberSince": "Member since:",
+      "viewProjects": "View active projects",
+      "unblock": "Unblock",
+      "blockConfirm": "Block this user? They will not be able to message you or send proposals to your projects.",
+      "blocked": "User blocked",
+      "unblocked": "User unblocked",
+      "actionError": "Something went wrong, try again",
+      "messageUnavailable": "You can message after you work on a project together",
+      "onlineNow": "Online now",
+      "lastSeen": "Was online {{time}}"
+    },
+    "about": {
+      "title": "About freelancer",
+      "successfulProjects": "Successful projects",
+      "allTime": "All time",
+      "rating": "Rating",
+      "hourRate": "Hour rate",
+      "perHour": "Per hour",
+      "ratingPosition": "Position in general rating"
+    },
+    "portfolio": {
+      "title": "Portfolio",
+      "views_one": "{{count}} view",
+      "views_other": "{{count}} views",
+      "addTitle": "Add new project",
+      "addDescription": "Show your best work to help clients understand your style, experience, and the type of results you can deliver.",
+      "addAction": "Add portfolio project"
+    },
+    "skills": {
+      "title": "Skills"
+    },
+    "reviews": {
+      "title": "Reviews",
+      "responseToReview": "Response to review",
+      "criteria": {
+        "quality": "Quality",
+        "professionalism": "Professionalism",
+        "price": "Price",
+        "sociability": "Sociability",
+        "deadlines": "Deadlines",
+        "requirements": "Requirements",
+        "payment": "Payment"
+      },
+      "yourResponse": "Your response",
+      "authorResponse": "Response from {{name}}",
+      "responsePlaceholder": "Thank the client or clarify the details of the project",
+      "send": "Publish response",
+      "cancel": "Cancel",
+      "sent": "Response published",
+      "error": "Could not publish the response"
+    },
+    "pagination": {
+      "previous": "Previous page",
+      "next": "Next page"
+    },
+    "noData": {
+      "name": "Unnamed user",
+      "avatar": "No photo",
+      "memberSince": "Member since date is unavailable",
+      "onlineStatus": "Status unavailable",
+      "rating": "No rating yet",
+      "bio": "This user hasn't added a description yet.",
+      "successfulProjects": "No project data available",
+      "hourRate": "Hourly rate is not set",
+      "portfolio": "No portfolio items yet.",
+      "skills": "No skills added yet.",
+      "reviews": "No reviews yet.",
+      "notFound": "This profile does not exist or was removed."
+    },
+    "edit": {
+      "editBio": "Edit description",
+      "editSkills": "Edit skills",
+      "save": "Save",
+      "cancel": "Cancel",
+      "bioLabel": "Profile description",
+      "bioPlaceholder": "Tell clients about your experience, services, and how you work.",
+      "skillLabel": "Add a skill",
+      "skillPlaceholder": "Type a skill and press Enter",
+      "removeSkill": "Remove {{skill}}"
+    },
+    "client": {
+      "aboutTitle": "About client",
+      "posted": "Projects posted",
+      "completed": "Projects completed",
+      "spent": "Total spent",
+      "hiringPreferences": "Hiring preferences",
+      "usuallyHires": "Usually hires for",
+      "activeTitle": "Active projects",
+      "completedTitle": "Completed projects",
+      "statusActive": "Active",
+      "statusCompleted": "Completed",
+      "proposals_one": "{{count}} proposal",
+      "proposals_other": "{{count}} proposals",
+      "noActive": "No active projects right now.",
+      "noCompleted": "No completed projects yet."
+    }
+  },
+  "profilePage": {
+    "title": "My Account",
+    "logout": "Log out",
+    "messages": {
+      "saving": "Saving",
+      "success": "Saved successfully",
+      "error": "Error"
+    },
+    "form": {
+      "firstname": "Firstname",
+      "firstname_placeholder": "Enter firstname",
+      "lastname": "Lastname",
+      "lastname_placeholder": "Enter lastname",
+      "username": "username",
+      "username_placeholder": "Gromotey",
+      "email": "Email",
+      "email_placeholder": "example@mail.com",
+      "confirm_email": "Confirm email",
+      "security_code": "Enter security code from Email",
+      "security_code_placeholder": "Enter code...",
+      "save": "Save changes"
+    },
+    "verification": {
+      "title": "Verification Account",
+      "passport_label": "Upload your passport/ID card",
+      "selfie_label": "Make selfie with id's",
+      "select_file": "Select file",
+      "upload_btn": "Upload",
+      "make_photo_btn": "Make photo",
+      "info_text": "All data after verification is automatically transferred from our server."
+    },
+    "bank": {
+      "title": "Bank Verification",
+      "test_payment_title": "Make test payment",
+      "test_payment_btn": "Test Payment",
+      "use_api_title": "Use bank api",
+      "info_text_short": "All data after verification is automatically transferred from our server.",
+      "info_text_long": "All data after verification is automatically transferred from our server. This ensures the reliability and security of your transactions through our system."
+    },
+    "settings_menu": {
+      "title": "Account settings",
+      "cabinet": "Cabinet",
+      "correspondence": "Correspondence",
+      "bids": "Bids",
+      "competitions": "Competitions",
+      "reviews": "Reviews",
+      "finances": "Finances",
+      "portfolio": "Portfolio",
+      "statistics": "Statistics",
+      "profile_desc": "Profile Description",
+      "performer_profile": "Performer Profile",
+      "customer_profile": "Customer Profile",
+      "settings": "Settings",
+      "pro_account": "Pro Account",
+      "support": "Support",
+      "news": "News"
+    }
+  }
+}

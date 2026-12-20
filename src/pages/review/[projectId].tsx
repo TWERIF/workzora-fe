@@ -12,6 +12,7 @@ import Loader from "@/shared/components/ui/Loader";
 import { useRouter } from "next/router";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/review";
 
 const REVIEWABLE_STATUSES = [ProjectStatus.COMPLETED, ProjectStatus.CLOSED];
 

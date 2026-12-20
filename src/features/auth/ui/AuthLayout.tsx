@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/auth";
 
 export type AuthScene = "login" | "registration" | "recovery";
 

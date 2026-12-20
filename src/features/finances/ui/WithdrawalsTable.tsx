@@ -6,6 +6,7 @@ import ActionsMenu from "./ActionsMenu";
 import { formatDate, formatMoney } from "../model/format";
 import { WithdrawalRecord } from "../model/types";
 import HistoryEmpty from "./HistoryEmpty";
+import "@/shared/i18n/finances";
 
 export const WithdrawalsTable = ({ records }: { records: WithdrawalRecord[] }) => {
     const { t, i18n } = useTranslation("finances");

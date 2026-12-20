@@ -3,6 +3,7 @@ import { IconUser } from "@/shared/components/svg/UiIcons";
 import Loader from "@/shared/components/ui/Loader";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/chat";
 
 export default function BlockedList({ search }: { search: string }) {
     const { t, i18n } = useTranslation("chat");

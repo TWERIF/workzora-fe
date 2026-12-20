@@ -22,12 +22,30 @@ export interface WithdrawalRecord {
     processedAt: string | null;
 }
 
-export type TransactionType = "project_payout" | "withdrawal" | "withdrawal_refund" | "bonus";
+export type TransactionType =
+    | "project_payout"
+    | "withdrawal"
+    | "withdrawal_refund"
+    | "bonus"
+    | "deposit"
+    | "escrow_hold"
+    | "escrow_refund"
+    | "affiliate_reward"
+    | "affiliate_transfer"
+    | "bonus_achievement"
+    | "bonus_promo"
+    | "bonus_referral"
+    | "bonus_admin"
+    | "balance_admin"
+    | "shop_purchase"
+    | "shop_refund";
+
+export type TransactionKind = "balance" | "bonus" | "affiliate";
 
 export interface WalletTransaction {
     id: string;
     type: TransactionType;
-    kind: "balance" | "bonus";
+    kind: TransactionKind;
     amount: number;
     projectId: string | null;
     withdrawalId: string | null;
@@ -38,7 +56,26 @@ export interface WalletTransaction {
 export interface WalletSummary {
     balance: number;
     bonus: number;
+    affiliate: number;
     pendingWithdrawals: number;
+    totalBonusEarned: number;
+}
+
+export type DepositStatus = "created" | "success" | "failure" | "expired";
+
+export interface Deposit {
+    id: string;
+    amount: number;
+    status: DepositStatus;
+    projectId: string | null;
+    createdAt: string;
+    pageUrl?: string;
+}
+
+export interface CreateDepositPayload {
+    amount: number;
+    projectId?: string;
+    locale?: string;
 }
 
 export interface ExchangeRate {

@@ -1,6 +1,7 @@
 import ScrollRow from "@/shared/components/ui/ScrollRow";
 import { useTranslation } from "react-i18next";
 import { BLOG_TAGS } from "../model/types";
+import "@/shared/i18n/blog";
 
 interface CategoryTabsProps {
     value: string | null;
@@ -8,7 +9,7 @@ interface CategoryTabsProps {
 }
 
 export const CategoryTabs = ({ value, onChange }: CategoryTabsProps) => {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("blog");
     const items = [{ value: null, key: "all" }, ...BLOG_TAGS];
 
     return (

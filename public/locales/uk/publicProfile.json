@@ -1,0 +1,176 @@
+{
+  "profile": {
+    "tabs": {
+      "about": "Про фрилансера",
+      "portfolio": "Портфоліо",
+      "skills": "Навички",
+      "reviews": "Відгуки",
+      "active": "Активні проєкти",
+      "completed": "Завершені проєкти"
+    },
+    "header": {
+      "quickActions": "Швидкі дії",
+      "offerJob": "Запропонувати роботу",
+      "message": "Повідомлення",
+      "block": "Заблокувати",
+      "report": "Поскаржитись",
+      "memberSince": "На платформі з:",
+      "viewProjects": "Активні проєкти",
+      "unblock": "Розблокувати",
+      "blockConfirm": "Заблокувати користувача? Він не зможе писати вам і надсилати пропозиції до ваших проєктів.",
+      "blocked": "Користувача заблоковано",
+      "unblocked": "Користувача розблоковано",
+      "actionError": "Щось пішло не так, спробуйте ще раз",
+      "messageUnavailable": "Написати можна після спільного проєкту",
+      "onlineNow": "Онлайн",
+      "lastSeen": "Був(-ла) онлайн {{time}}"
+    },
+    "about": {
+      "title": "Про фрилансера",
+      "successfulProjects": "Успішні проєкти",
+      "allTime": "За весь час",
+      "rating": "Рейтинг",
+      "hourRate": "Погодинна ставка",
+      "perHour": "За годину",
+      "ratingPosition": "Позиція в загальному рейтингу"
+    },
+    "portfolio": {
+      "title": "Портфоліо",
+      "views_one": "{{count}} перегляд",
+      "views_few": "{{count}} перегляди",
+      "views_many": "{{count}} переглядів",
+      "views_other": "{{count}} переглядів",
+      "addTitle": "Додати новий проєкт",
+      "addDescription": "Покажіть свої найкращі роботи, щоб клієнти зрозуміли ваш стиль, досвід і результати, які ви можете забезпечити.",
+      "addAction": "Додати проєкт у портфоліо"
+    },
+    "skills": {
+      "title": "Навички"
+    },
+    "reviews": {
+      "title": "Відгуки",
+      "responseToReview": "Відповісти на відгук",
+      "criteria": {
+        "quality": "Якість",
+        "professionalism": "Професіоналізм",
+        "price": "Ціна",
+        "sociability": "Комунікабельність",
+        "deadlines": "Дедлайни",
+        "requirements": "Вимоги",
+        "payment": "Оплата"
+      },
+      "yourResponse": "Ваша відповідь",
+      "authorResponse": "Відповідь {{name}}",
+      "responsePlaceholder": "Подякуйте або уточніть деталі проєкту",
+      "send": "Опублікувати відповідь",
+      "cancel": "Скасувати",
+      "sent": "Відповідь опубліковано",
+      "error": "Не вдалося опублікувати відповідь"
+    },
+    "pagination": {
+      "previous": "Попередня сторінка",
+      "next": "Наступна сторінка"
+    },
+    "noData": {
+      "name": "Користувач без імені",
+      "avatar": "Немає фото",
+      "memberSince": "Дата реєстрації недоступна",
+      "onlineStatus": "Статус недоступний",
+      "rating": "Ще немає рейтингу",
+      "bio": "Користувач ще не додав опис.",
+      "successfulProjects": "Дані про проєкти відсутні",
+      "hourRate": "Погодинну ставку не вказано",
+      "portfolio": "Портфоліо поки що порожнє.",
+      "skills": "Навички ще не додано.",
+      "reviews": "Відгуків поки немає.",
+      "notFound": "Такого профілю немає або його видалено."
+    },
+    "edit": {
+      "editBio": "Редагувати опис",
+      "editSkills": "Редагувати навички",
+      "save": "Зберегти",
+      "cancel": "Скасувати",
+      "bioLabel": "Опис профілю",
+      "bioPlaceholder": "Розкажіть клієнтам про свій досвід, послуги та як ви працюєте.",
+      "skillLabel": "Додати навичку",
+      "skillPlaceholder": "Введіть навичку й натисніть Enter",
+      "removeSkill": "Видалити {{skill}}"
+    },
+    "client": {
+      "aboutTitle": "Про клієнта",
+      "posted": "Опубліковано проєктів",
+      "completed": "Завершено проєктів",
+      "spent": "Витрачено всього",
+      "hiringPreferences": "Кого наймає",
+      "usuallyHires": "Зазвичай шукає",
+      "activeTitle": "Активні проєкти",
+      "completedTitle": "Завершені проєкти",
+      "statusActive": "Активний",
+      "statusCompleted": "Завершено",
+      "proposals_one": "{{count}} пропозиція",
+      "proposals_few": "{{count}} пропозиції",
+      "proposals_many": "{{count}} пропозицій",
+      "proposals_other": "{{count}} пропозиції",
+      "noActive": "Зараз немає активних проєктів.",
+      "noCompleted": "Завершених проєктів поки немає."
+    }
+  },
+  "profilePage": {
+    "title": "Мій акаунт",
+    "logout": "вийти",
+    "messages": {
+      "saving": "Збереження",
+      "success": "Профіль оновлено!",
+      "error": "Помилка при збереженні."
+    },
+    "form": {
+      "firstname": "Ім'я",
+      "firstname_placeholder": "Введіть ім'я",
+      "lastname": "Прізвище",
+      "lastname_placeholder": "Введіть прізвище",
+      "username": "Нікнейм",
+      "username_placeholder": "Gromotey",
+      "email": "Email",
+      "email_placeholder": "example@mail.com",
+      "confirm_email": "Підтвердити email",
+      "security_code": "Введіть код безпеки з Email",
+      "security_code_placeholder": "Введіть код...",
+      "save": "Зберегти зміни"
+    },
+    "verification": {
+      "title": "Верифікація акаунта",
+      "passport_label": "Завантажте паспорт / ID-картку",
+      "selfie_label": "Зробіть селфі з документом",
+      "select_file": "Вибрати файл",
+      "upload_btn": "Завантажити",
+      "make_photo_btn": "Зробити фото",
+      "info_text": "Усі дані після верифікації автоматично переносяться з нашого сервера."
+    },
+    "bank": {
+      "title": "Банківська верифікація",
+      "test_payment_title": "Зробити тестовий платіж",
+      "test_payment_btn": "Тестовий платіж",
+      "use_api_title": "Використати банківський API",
+      "info_text_short": "Усі дані після верифікації автоматично переносяться з нашого сервера.",
+      "info_text_long": "Усі дані після верифікації автоматично переносяться з нашого сервера. Це забезпечує надійність і безпеку ваших транзакцій через нашу систему."
+    },
+    "settings_menu": {
+      "title": "Налаштування акаунта",
+      "cabinet": "Кабінет",
+      "correspondence": "Листування",
+      "bids": "Ставки",
+      "competitions": "Конкурси",
+      "reviews": "Відгуки",
+      "finances": "Фінанси",
+      "portfolio": "Портфоліо",
+      "statistics": "Статистика",
+      "profile_desc": "Опис профілю",
+      "performer_profile": "Профіль виконавця",
+      "customer_profile": "Профіль замовника",
+      "settings": "Налаштування",
+      "pro_account": "Pro Акаунт",
+      "support": "Підтримка",
+      "news": "Новини"
+    }
+  }
+}

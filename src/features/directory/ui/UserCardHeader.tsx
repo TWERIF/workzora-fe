@@ -1,4 +1,6 @@
 import { RatingStars } from "@/features/freelancerProfile/ui/RatingStars";
+import type { Cosmetics } from "@/features/shop/model/api";
+import { AvatarFrame, BadgeList, RoleTag, StyledName } from "@/features/shop/ui/Cosmetics";
 import VerifiedIcon from "@/shared/components/svg/VerifiedIcon";
 import WorkzoraMarkIcon from "@/shared/components/svg/WorkzoraMarkIcon";
 import Image from "next/image";
@@ -13,23 +15,26 @@ interface UserCardHeaderProps {
     about?: string;
     rating: number;
     isVerified: boolean;
+    cosmetics?: Cosmetics;
 }
 
-export default function UserCardHeader({ id, name, avatarUrl, about, rating, isVerified }: UserCardHeaderProps) {
+export default function UserCardHeader({ id, name, avatarUrl, about, rating, isVerified, cosmetics }: UserCardHeaderProps) {
     const { t } = useTranslation("common");
     const href = `/public-profile/${id}`;
 
     return (
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-            <div className="relative size-[88px] shrink-0 overflow-hidden rounded-full sm:size-[114px]">
-                <Image src={avatarUrl || placeholderAvatar} alt={name} fill sizes="114px" className="object-cover" />
-            </div>
+            <AvatarFrame frame={cosmetics?.frame} className="size-[88px] shrink-0 sm:size-[114px]">
+                <div className="relative size-full overflow-hidden rounded-full">
+                    <Image src={avatarUrl || placeholderAvatar} alt={name} fill sizes="114px" className="object-cover" />
+                </div>
+            </AvatarFrame>
 
             <div className="flex min-w-0 flex-1 flex-col gap-[6px]">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
                         <Link href={href} className="truncate text-2xl font-bold transition-colors hover:text-primary sm:text-[30px]">
-                            {name}
+                            <StyledName cosmetics={cosmetics}>{name}</StyledName>
                         </Link>
                         {isVerified && (
                             <div className="flex shrink-0 items-center gap-[6px]">
@@ -39,6 +44,8 @@ export default function UserCardHeader({ id, name, avatarUrl, about, rating, isV
                                 </div>
                             </div>
                         )}
+                        <BadgeList badges={cosmetics?.badges} size={28} />
+                        <RoleTag role={cosmetics?.role} />
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3">

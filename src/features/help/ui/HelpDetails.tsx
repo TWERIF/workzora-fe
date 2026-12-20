@@ -2,6 +2,7 @@ import { formatPostDate } from "@/utils/formatPostDate";
 import { CalendarDays, Clock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { HelpArticle } from "../model/types";
+import "@/shared/i18n/help";
 
 export default function HelpDetails({ article }: { article: HelpArticle }) {
     const { t, i18n } = useTranslation("help");

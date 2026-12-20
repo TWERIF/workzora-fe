@@ -5,11 +5,12 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { toReviewCard } from "../model/mapReview";
 import { useRespondToReview, useUserReviews } from "../model/useReviews";
+import "@/shared/i18n/publicProfile";
 
 const REVIEWS_PER_PAGE = 5;
 
 export const UserReviews = ({ userId, ownerName }: { userId?: string; ownerName?: string }) => {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("publicProfile");
     const [page, setPage] = useState(1);
     const { data } = useUserReviews(userId, page, REVIEWS_PER_PAGE);
     const { user } = useAuth();

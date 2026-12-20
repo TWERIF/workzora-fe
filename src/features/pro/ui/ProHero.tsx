@@ -1,6 +1,7 @@
 import ButtonGradient from "@/shared/components/ui/Button/ButtonGradient";
 import { useTranslation } from "react-i18next";
 import Image from "next/image";
+import "@/shared/i18n/pro";
 
 export default function ProHero() {
   const { t } = useTranslation("pro");
@@ -33,7 +34,7 @@ export default function ProHero() {
             </span>
 
             <Image
-              src="/images/pro/pro-freelancer.png"
+              src="/images/pro/pro-freelancer.webp"
               alt={t("hero.imageAlt")}
               fill
               priority

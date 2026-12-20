@@ -6,6 +6,7 @@ import type { UseFormRegister } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { RadioCard, SelectField, SettingsSection, TextField } from "./SettingsFields";
 import type { SettingsFormValues } from "./types";
+import "@/shared/i18n/profile";
 
 interface HourlyRateSectionProps {
     register: UseFormRegister<SettingsFormValues>;

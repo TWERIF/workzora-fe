@@ -3,6 +3,7 @@ import FilterChip from "@/features/categories/ui/FilterChip";
 import type { FreelancersQuery } from "@/features/freelancers/model/types";
 import { freelancerQueries, useFreelancerCategories, useFreelancers } from "@/features/freelancers/model/useFreelancers";
 import FreelancerCard from "@/features/freelancers/ui/FreelancerCard";
+import { useCosmetics } from "@/features/shop/model/useShop";
 import PageMeta from "@/shared/components/seo/PageMeta";
 import { IconSearch } from "@/shared/components/svg/UiIcons";
 import Breadcrumbs from "@/shared/components/ui/BreadCrumbs";
@@ -11,6 +12,7 @@ import { createServerQueryClient, prefetch, type PrefetchedProps } from "@/share
 import type { GetServerSideProps } from "next";
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/topFreelancers";
 
 const LIMIT = 6;
 const EMPTY: CategorySelection = { category: null, specializations: [] };
@@ -32,6 +34,7 @@ export default function TopFreelancers() {
     const { data: tree = [] } = useFreelancerCategories();
     const { data, isLoading, isFetching } = useFreelancers(freelancersQuery(page, search, selection));
     const freelancers = data?.data ?? [];
+    const { data: cosmetics } = useCosmetics(freelancers.map((freelancer) => freelancer.id));
     const chips = selectionChips(tree, selection);
 
     const select = (next: CategorySelection) => {
@@ -102,7 +105,7 @@ export default function TopFreelancers() {
                     <div className={`flex flex-col gap-3 transition-opacity ${isFetching && !isLoading ? "opacity-60" : ""}`}>
                         {isLoading
                             ? Array.from({ length: 3 }, (_, index) => <div key={index} className="h-[200px] animate-pulse rounded-36 bg-main-5" />)
-                            : freelancers.map((freelancer) => <FreelancerCard key={freelancer.id} freelancer={freelancer} />)}
+                            : freelancers.map((freelancer) => <FreelancerCard key={freelancer.id} freelancer={freelancer} cosmetics={cosmetics?.[freelancer.id]} />)}
                         {!isLoading && freelancers.length === 0 && <p className="py-10 text-center text-main-50">{t("empty")}</p>}
                     </div>
 

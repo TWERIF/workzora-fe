@@ -1,0 +1,97 @@
+{
+  "blog": {
+    "badge": "Blog WorkZora",
+    "title": {
+      "before": "Knowledge",
+      "highlight": "that works",
+      "after": "for you"
+    },
+    "subtitle": "Useful articles about freelancing, online work, marketing, AI tools, and remote collaboration from the WorkZora team.",
+    "searchPlaceholder": "Search articles in the blog…",
+    "searchButton": "Search",
+    "popularSearchesLabel": "Popular searches:",
+    "popularSearches": {
+      "freelance": "freelance",
+      "marketing": "marketing",
+      "ai": "AI",
+      "clients": "clients"
+    },
+    "categories": {
+      "all": "All articles",
+      "freelance": "Freelance",
+      "marketing": "Marketing",
+      "ai": "AI",
+      "telegram": "Telegram",
+      "caseStudies": "Case studies"
+    },
+    "featured": {
+      "label": "Featured article"
+    },
+    "authorName": "WorkZora Team",
+    "readMore": "Read more",
+    "minRead_one": "{{count}} min read",
+    "minRead_other": "{{count}} min read",
+    "popular": {
+      "title": "Popular now"
+    },
+    "subscribe": {
+      "title": "Subscribe to new articles",
+      "subtitle": "Get the most useful materials first. No spam, only practical tips and updates.",
+      "placeholder": "Your email",
+      "button": "Subscribe",
+      "success": "You are subscribed. New articles will come to your email.",
+      "error": "Could not subscribe. Check the email and try again."
+    },
+    "pagination": {
+      "label": "Blog pages",
+      "prev": "Previous page",
+      "next": "Next page"
+    },
+    "searchResultsFor": "Search results for \"{{term}}\"",
+    "searching": "Searching…",
+    "emptyState": "No articles found.",
+    "author": "Author:",
+    "unsubscribe": {
+      "pending": "Unsubscribing…",
+      "doneTitle": "You are unsubscribed",
+      "doneText": "We will not send you new articles anymore. You can subscribe again on the blog page.",
+      "errorTitle": "The link does not work",
+      "errorText": "The link is wrong or you have already unsubscribed.",
+      "back": "Go to the blog"
+    }
+  },
+  "post": {
+    "backToBlog": "Back to blog",
+    "categoryFallback": "Blog",
+    "authorRole": "AI and Telegram expert",
+    "missionText": "Our goal is to help users understand the online work market, make smarter decisions, and grow with confidence.",
+    "details": {
+      "title": "Details",
+      "readTime": "Time to read",
+      "postDate": "Post date",
+      "viewer": "Viewer"
+    },
+    "readAlso": "Read also",
+    "notFound": {
+      "title": "We couldn't find that article",
+      "subtitle": "It may have been moved or removed. Head back to the blog to keep browsing."
+    }
+  },
+  "posts": [
+    {
+      "title": "The ultimate guide to hiring a web developer in 2021",
+      "description": "If you want to stay competitive in 2021, you need a high quality website. Learn how to hire the best possible web developer for your business fast.",
+      "readTime": "11 min read"
+    },
+    {
+      "title": "The ultimate guide to hiring a web developer in 2021",
+      "description": "If you want to stay competitive in 2021, you need a high quality website. Learn how to hire the best possible web developer for your business fast.",
+      "readTime": "11 min read"
+    },
+    {
+      "title": "The ultimate guide to hiring a web developer in 2021",
+      "description": "If you want to stay competitive in 2021, you need a high quality website. Learn how to hire the best possible web developer for your business fast.",
+      "readTime": "11 min read"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { readReferral } from "@/features/affiliate/model/referral";
 import { $api } from "@/shared/components/http";
 import { LoginCredentials, User, UserCreate } from "./types";
 export const login = async (credentials: LoginCredentials) => {
@@ -6,7 +7,8 @@ export const login = async (credentials: LoginCredentials) => {
 };
 
 export const loginWithGoogle = async (idToken: string) => {
-  const res = await $api.post<{ success: boolean }>("/auth/google-callback", { idToken });
+  const ref = readReferral();
+  const res = await $api.post<{ success: boolean }>("/auth/google-callback", { idToken, ...(ref ? { ref } : {}) });
   return res.data;
 };
 
@@ -16,7 +18,8 @@ export const logout = async () => {
 };
 
 export const register = async ({ userName, ...data }: UserCreate) => {
-  const res = await $api.post("/auth/register", { ...data, username: userName });
+  const ref = readReferral();
+  const res = await $api.post("/auth/register", { ...data, username: userName, ...(ref ? { ref } : {}) });
   return res.data;
 };
 

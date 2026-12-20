@@ -8,6 +8,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { SettingsSection } from "./SettingsFields";
+import "@/shared/i18n/profile";
 
 export default function PortfolioSettingsSection() {
     const { t } = useTranslation("profile");

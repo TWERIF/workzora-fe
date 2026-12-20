@@ -1,0 +1,73 @@
+{
+  "title": "Customize your profile",
+  "subtitle": "Use bonuses to get unique profile items and stand out on WorkZora.",
+  "balance": "Bonus balance",
+  "preview": {
+    "title": "Live preview",
+    "description": "See how the items look on your profile.",
+    "sampleName": "Alex Johnson",
+    "sampleBio": "Your bio will appear here."
+  },
+  "slots": {
+    "all": {
+      "title": "All items",
+      "description": ""
+    },
+    "frame": {
+      "title": "Frames",
+      "description": "Add a unique frame to your avatar."
+    },
+    "background": {
+      "title": "Backgrounds",
+      "description": "Make your profile more expressive."
+    },
+    "role": {
+      "title": "Roles",
+      "description": "Show your special role on the platform."
+    },
+    "name_highlight": {
+      "title": "Name highlight",
+      "description": "Make your name stand out in listings and comments."
+    },
+    "name_glow": {
+      "title": "Name glow",
+      "description": "Add a glow effect to your name."
+    },
+    "badge": {
+      "title": "Badges",
+      "description": "Collect badges and show up to 3 next to your name."
+    }
+  },
+  "items": {
+    "wz_energy": "WorkZora Energy",
+    "royal": "Royal",
+    "your_power": "Your power",
+    "gold": "Gold",
+    "top_freelancer": "Top Freelancer",
+    "creative_expert": "Creative Expert",
+    "highlight_green": "Green highlight",
+    "highlight_purple": "Purple highlight",
+    "glow_purple": "Purple glow",
+    "glow_red": "Red glow",
+    "early_adopter": "Early Adopter",
+    "top_rated": "Top Rated"
+  },
+  "actions": {
+    "select": "Select",
+    "selected": "Selected",
+    "equip": "Turn on",
+    "unequip": "Turn off"
+  },
+  "cart": {
+    "title": "Selected items",
+    "empty": "Pick items to preview and buy them.",
+    "total": "Total",
+    "buy": "Buy now",
+    "success": "Items purchased and ready to use",
+    "errors": {
+      "insufficient": "Not enough bonuses",
+      "owned": "Some items are already yours",
+      "generic": "Something went wrong. Try again later."
+    }
+  }
+}

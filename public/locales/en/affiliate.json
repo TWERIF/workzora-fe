@@ -1,0 +1,70 @@
+{
+  "hero": {
+    "badge": "Affiliate program",
+    "title": "Invite friends. Earn from their completed projects.",
+    "description": "Share your referral link and get 2% of the project amount for every completed project of a friend you invited.",
+    "cta": "Copy referral link",
+    "tagBonuses": "Bonuses",
+    "tagTransfer": "Easy transfer",
+    "imageAlt": "Two smiling WorkZora users"
+  },
+  "how": {
+    "title": "How it works",
+    "steps": {
+      "invite": {
+        "title": "Invite a friend",
+        "description": "Share your personal referral link with freelancers or clients who may want to use WorkZora."
+      },
+      "join": {
+        "title": "Your friend joins WorkZora",
+        "description": "When your friend creates an account through your link, they are connected to your affiliate profile."
+      },
+      "complete": {
+        "title": "They complete projects",
+        "description": "You earn when your friend finishes paid projects on the platform, as a client or as a freelancer."
+      },
+      "receive": {
+        "title": "You receive 2%",
+        "description": "For every completed project you get 2% of the project amount on your affiliate balance during the first 12 months."
+      }
+    }
+  },
+  "dashboard": {
+    "copy": "Copy",
+    "copied": "Link copied",
+    "link": {
+      "title": "Your referral link",
+      "description": "Share this link and start earning"
+    },
+    "earnings": {
+      "title": "Your earnings",
+      "description": "Your affiliate balance and transfers",
+      "available": "Available to transfer",
+      "total": "Total earned",
+      "referrals": "Referrals"
+    },
+    "withdraw": {
+      "title": "Transfer to main balance",
+      "description": "Move affiliate earnings to your main balance. From there you can withdraw them to a card or pay for projects.",
+      "amount": "Amount in USD",
+      "cta": "Transfer",
+      "limitTitle": "Weekly transfer limit",
+      "regular": "Regular users",
+      "pro": "PRO users",
+      "remaining": "Left this week: {{amount}}",
+      "free": "Transfers are free. No commission."
+    },
+    "transferSuccess": "Funds moved to your main balance",
+    "errors": {
+      "weeklyLimit": "Weekly limit reached. Try again next week.",
+      "insufficient": "Not enough funds on the affiliate balance",
+      "generic": "Transfer failed. Try again later."
+    }
+  },
+  "guest": {
+    "title": "Get your referral link",
+    "description": "Create a free account to get a personal link and track your earnings.",
+    "cta": "Sign up",
+    "toast": "Sign in to get your referral link"
+  }
+}

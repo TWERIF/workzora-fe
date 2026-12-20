@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { ProIcon1, ProIcon2, ProIcon3, ProIcon4, ProIcon5, ProIcon6, ProIcon7, ProIcon8 } from "./icons/pro";
+import "@/shared/i18n/pro";
 
 
 const FEATURE_KEYS = [

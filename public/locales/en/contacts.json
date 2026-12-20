@@ -1,0 +1,27 @@
+{
+  "title": "Feedback & Contacts",
+  "subtitle": "Have questions, partnership proposals, or need support? Write to us directly.",
+  "emailCard": {
+    "title": "Email Address",
+    "description": "Write to us anytime. We reply quickly and in person."
+  },
+  "form": {
+    "title": "Send a Message",
+    "nameLabel": "Your Name",
+    "namePlaceholder": "John Doe",
+    "emailLabel": "Your Email",
+    "emailPlaceholder": "example@domain.com",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Describe your question or proposal...",
+    "submitBtn": "Send Message",
+    "successMessage": "Thank you! Your message has been successfully sent. We will get back to you shortly.",
+    "errorMessage": "Could not send the message, try again later.",
+    "accountHint": "You can follow the answer in the Support section of your account.",
+    "reportTemplate": "I want to report the user with ID {{id}}. Reason: ",
+    "withdrawalTemplate": "I have a question about withdrawal {{id}}: "
+  },
+  "legalCard": {
+    "title": "Legal Information",
+    "text": "Economic activity through the platform is carried out by FOP Bevza Nataliia Stepanivna. The project owner is Bankivskyi Vitalii Petrovych (individual)."
+  }
+}

@@ -2,9 +2,10 @@ import { formatPostDate } from "@/utils/formatPostDate";
 import { CalendarDays, Clock, Eye } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Post } from "../../model/types";
+import "@/shared/i18n/blog";
 
 export const PostDetailsCard = ({ post }: { post: Post }) => {
-    const { t, i18n } = useTranslation("common");
+    const { t, i18n } = useTranslation("blog");
     const rows = [
         { icon: Clock, label: t("post.details.readTime"), value: t("blog.minRead", { count: post.minutesToRead }) },
         { icon: CalendarDays, label: t("post.details.postDate"), value: formatPostDate(post.createdAt, i18n.language) },

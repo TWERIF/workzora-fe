@@ -1,6 +1,7 @@
 import ButtonPill from "@/shared/components/ui/Button/ButtonPill";
 import { KeyboardEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/publicProfile";
 
 interface SkillsSectionProps {
     skills?: string[];
@@ -12,7 +13,7 @@ const tagClasses =
     "rounded-full border border-border-light bg-bg-header px-8 py-4 text-base text-text dark:border-white/10 dark:bg-bg-modalDark dark:text-text-dark";
 
 export const SkillsSection = ({ skills = [], onSaveSkills, isSaving }: SkillsSectionProps) => {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("publicProfile");
 
     const [isEditing, setIsEditing] = useState(false);
     const [draft, setDraft] = useState<string[]>([]);

@@ -3,6 +3,7 @@ import type { RatingStars, TopClientsParams } from "@/features/topClients/model/
 import { topClientQueries, useTopClients } from "@/features/topClients/model/useTopClients";
 import { ClientCard } from "@/features/topClients/ui/ClientCard";
 import { ClientFilters } from "@/features/topClients/ui/ClientFilters";
+import { useCosmetics } from "@/features/shop/model/useShop";
 import SearchRoundedIcon from "@/shared/components/svg/SearchRoundedIcon";
 import Breadcrumbs from "@/shared/components/ui/BreadCrumbs";
 import ButtonGradient from "@/shared/components/ui/Button/ButtonGradient";
@@ -12,6 +13,7 @@ import type { GetServerSideProps } from "next";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import PageMeta from "@/shared/components/seo/PageMeta";
+import "@/shared/i18n/topClients";
 
 const ITEMS_PER_PAGE = 8;
 
@@ -31,6 +33,7 @@ export default function TopClients() {
     const [page, setPage] = useState(1);
 
     const { data, isLoading, isError } = useTopClients(clientsParams(page, search, ratings));
+    const { data: cosmetics } = useCosmetics(data?.data.map((client) => client.id) ?? []);
 
     const toggleRating = (stars: RatingStars) => {
         setRatings((prev) =>
@@ -102,7 +105,7 @@ export default function TopClients() {
                         ) : data && data.data.length > 0 ? (
                             <div className="flex flex-col gap-3">
                                 {data.data.map((client) => (
-                                    <ClientCard key={client.id} client={client} />
+                                    <ClientCard key={client.id} client={client} cosmetics={cosmetics?.[client.id]} />
                                 ))}
                             </div>
                         ) : (

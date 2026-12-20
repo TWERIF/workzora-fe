@@ -12,7 +12,9 @@ import { useTranslation } from "react-i18next";
 import { useChats } from "../../model/useChat";
 import BlockedList from "./BlockedList";
 import ChatRow from "./ChatRow";
+import { useCosmetics } from "@/features/shop/model/useShop";
 import DealCard from "./DealCard";
+import "@/shared/i18n/chat";
 
 const TABS = ["projects", "chats", "blocked"] as const;
 type HubTab = (typeof TABS)[number];
@@ -40,6 +42,7 @@ export default function ChatsHub() {
     const visibleChats = (chats.data?.data ?? []).filter(
         (chat) => !needle || [chat.userName, chat.projectTitle, chat.topic].some((value) => value?.toLowerCase().includes(needle)),
     );
+    const { data: cosmetics } = useCosmetics(visibleChats.map((chat) => chat.counterpartId ?? ""));
 
     const selectTab = (next: HubTab) => {
         void router.replace({ pathname: router.pathname, query: { ...router.query, tab: next } }, undefined, { shallow: true });
@@ -117,7 +120,7 @@ export default function ChatsHub() {
                         <>
                             <div className="flex flex-col gap-2.5">
                                 {visibleChats.map((chat) => (
-                                    <ChatRow key={chat.id} chat={chat} />
+                                    <ChatRow key={chat.id} chat={chat} cosmetics={chat.counterpartId ? cosmetics?.[chat.counterpartId] : undefined} />
                                 ))}
                             </div>
                             <Pagination

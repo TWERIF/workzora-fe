@@ -7,6 +7,7 @@ import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { BlockIcon, MessageIcon, ReportIcon } from "./icons";
+import "@/shared/i18n/publicProfile";
 
 interface QuickActionsCardProps {
     profileId: string;
@@ -43,7 +44,7 @@ function Tile({ label, icon, tone, href, onClick, disabled, title }: {
 }
 
 export const QuickActionsCard = ({ profileId, profileRole, primary }: QuickActionsCardProps) => {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("publicProfile");
     const { asPath } = useRouter();
     const { user, isAuthenticated } = useAuth();
     const { relation, toggleBlock, isToggling } = useUserRelation(profileId, isAuthenticated);

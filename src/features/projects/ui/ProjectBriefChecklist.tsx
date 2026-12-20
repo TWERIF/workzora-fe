@@ -2,6 +2,7 @@
 
 import ButtonGradient from "@/shared/components/ui/Button/ButtonGradient";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/createProject";
 
 
 const CHECKLIST_ITEMS = ["goal", "scope", "budget", "files"] as const;

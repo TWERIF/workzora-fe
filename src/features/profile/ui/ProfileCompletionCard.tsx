@@ -1,6 +1,7 @@
 import ButtonPill from "@/shared/components/ui/Button/ButtonPill";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/profile";
 
 interface ProfileCompletionCardProps {
     progress: number;

@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { formatDate, formatMoney, formatNumber } from "../model/format";
 import { WalletTransaction } from "../model/types";
 import HistoryEmpty from "./HistoryEmpty";
+import "@/shared/i18n/finances";
 
 interface TransactionsTableProps {
     records: WalletTransaction[];

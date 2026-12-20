@@ -3,6 +3,7 @@ import CategoryTreeFilter, { FilterGroup, selectionChips } from "@/features/cate
 import FilterChip from "@/features/categories/ui/FilterChip";
 import { useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/findWork";
 
 export interface ProjectFilterState {
     category: string | null;

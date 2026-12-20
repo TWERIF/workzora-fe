@@ -1,6 +1,7 @@
 import BonusIcon from "@/shared/components/svg/BonusIcon";
 import { useTranslation } from "react-i18next";
 import { formatNumber } from "../model/format";
+import "@/shared/i18n/finances";
 
 
 export const BonusBalanceCard = ({ bonuses }: { bonuses: number }) => {

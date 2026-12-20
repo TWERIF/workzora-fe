@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/blog";
 
 export default function UnsubscribePage() {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("blog");
     const { query, isReady } = useRouter();
     const token = typeof query.token === "string" ? query.token : "";
     const unsubscribe = useUnsubscribe();

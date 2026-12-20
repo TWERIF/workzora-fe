@@ -4,9 +4,10 @@ import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import PageMeta from "@/shared/components/seo/PageMeta";
+import "@/shared/i18n/contacts";
 
 export default function ContactsPage() {
-    const { t } = useTranslation('common');
+    const { t } = useTranslation("contacts");
 
     const [formData, setFormData] = useState({ name: '', email: '', message: '' });
     const [isSubmitted, setIsSubmitted] = useState(false);
@@ -23,9 +24,9 @@ export default function ContactsPage() {
             message:
                 current.message ||
                 (reportId
-                    ? t('contactsPage.form.reportTemplate', { id: reportId })
+                    ? t('form.reportTemplate', { id: reportId })
                     : withdrawalId
-                      ? t('contactsPage.form.withdrawalTemplate', { id: withdrawalId })
+                      ? t('form.withdrawalTemplate', { id: withdrawalId })
                       : ''),
         }));
     }, [isReady, reportId, withdrawalId, user, t]);
@@ -54,10 +55,10 @@ export default function ContactsPage() {
 
                 <div className="text-center max-w-2xl mx-auto space-y-4">
                     <h1 className="text-3xl md:text-4xl font-bold bg-gradient text-transparent bg-clip-text pb-1">
-                        {t('contactsPage.title')}
+                        {t('title')}
                     </h1>
                     <p className="text-text-muted text-base md:text-lg leading-relaxed">
-                        {t('contactsPage.subtitle')}
+                        {t('subtitle')}
                     </p>
                 </div>
 
@@ -69,11 +70,11 @@ export default function ContactsPage() {
                             <div className="flex items-center gap-3">
                                 <span className="text-2xl select-none">✉️</span>
                                 <h2 className="font-bold text-lg md:text-xl">
-                                    {t('contactsPage.emailCard.title')}
+                                    {t('emailCard.title')}
                                 </h2>
                             </div>
                             <p className="text-sm text-text-muted leading-relaxed">
-                                {t('contactsPage.emailCard.description')}
+                                {t('emailCard.description')}
                             </p>
                             <a
                                 href={`mailto:workzora.partners@gmail.com`}
@@ -87,11 +88,11 @@ export default function ContactsPage() {
                             <div className="flex items-center gap-3">
                                 <span className="text-2xl select-none">⚖️</span>
                                 <h2 className="font-bold text-lg md:text-xl">
-                                    {t('contactsPage.legalCard.title')}
+                                    {t('legalCard.title')}
                                 </h2>
                             </div>
                             <p className="text-xs md:text-sm text-text-muted leading-relaxed whitespace-pre-line">
-                                {t('contactsPage.legalCard.text')}
+                                {t('legalCard.text')}
                             </p>
                         </div>
 
@@ -100,7 +101,7 @@ export default function ContactsPage() {
                     <div className="lg:col-span-3 bg-bg-header dark:bg-bg-modalDark rounded-20 px-15 py-13 md:p-8 border border-border shadow-input dark:shadow-input-dark transition-all duration-300">
                         <h2 className="text-xl md:text-2xl font-bold mb-6 flex items-center gap-2">
                             <span className="select-none">✏️</span>
-                            {t('contactsPage.form.title')}
+                            {t('form.title')}
                         </h2>
 
                         {isSubmitted ? (
@@ -109,58 +110,58 @@ export default function ContactsPage() {
                                     ✓
                                 </div>
                                 <p className="text-sm md:text-base font-medium text-success">
-                                    {t('contactsPage.form.successMessage')}
+                                    {t('form.successMessage')}
                                 </p>
                                 {contactForm.data?.linkedToAccount && (
-                                    <p className="text-xs md:text-sm text-text-light">{t('contactsPage.form.accountHint')}</p>
+                                    <p className="text-xs md:text-sm text-text-light">{t('form.accountHint')}</p>
                                 )}
                             </div>
                         ) : (
                             <form onSubmit={handleSubmit} className="space-y-5">
                                 <div className="flex flex-col space-y-2">
                                     <label className="text-xs md:text-sm font-semibold text-text dark:text-text-dark">
-                                        {t('contactsPage.form.nameLabel')}
+                                        {t('form.nameLabel')}
                                     </label>
                                     <input
                                         type="text"
                                         required
                                         value={formData.name}
                                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                        placeholder={t('contactsPage.form.namePlaceholder')}
+                                        placeholder={t('form.namePlaceholder')}
                                         className="w-full px-15 py-13 rounded-20 text-sm bg-input dark:bg-input-dark text-text dark:text-text-dark border border-border focus:outline-none focus:ring-1 focus:ring-success transition-all duration-300"
                                     />
                                 </div>
 
                                 <div className="flex flex-col space-y-2">
                                     <label className="text-xs md:text-sm font-semibold text-text dark:text-text-dark">
-                                        {t('contactsPage.form.emailLabel')}
+                                        {t('form.emailLabel')}
                                     </label>
                                     <input
                                         type="email"
                                         required
                                         value={formData.email}
                                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                        placeholder={t('contactsPage.form.emailPlaceholder')}
+                                        placeholder={t('form.emailPlaceholder')}
                                         className="w-full px-15 py-13 rounded-20 text-sm bg-input dark:bg-input-dark text-text dark:text-text-dark border border-border focus:outline-none focus:ring-1 focus:ring-success transition-all duration-300"
                                     />
                                 </div>
 
                                 <div className="flex flex-col space-y-2">
                                     <label className="text-xs md:text-sm font-semibold text-text dark:text-text-dark">
-                                        {t('contactsPage.form.messageLabel')}
+                                        {t('form.messageLabel')}
                                     </label>
                                     <textarea
                                         rows={4}
                                         required
                                         value={formData.message}
                                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                        placeholder={t('contactsPage.form.messagePlaceholder')}
+                                        placeholder={t('form.messagePlaceholder')}
                                         className="w-full px-15 py-13 rounded-20 text-sm bg-input dark:bg-input-dark text-text dark:text-text-dark border border-border focus:outline-none focus:ring-1 focus:ring-success transition-all duration-300 resize-none"
                                     />
                                 </div>
 
                                 {sendError && (
-                                    <p className="text-sm text-red-500">{t('contactsPage.form.errorMessage')}</p>
+                                    <p className="text-sm text-red-500">{t('form.errorMessage')}</p>
                                 )}
                                 <div className="pt-2">
                                     <button
@@ -168,7 +169,7 @@ export default function ContactsPage() {
                                         disabled={contactForm.isPending}
                                         className="w-full bg-gradient text-white font-semibold px-15 py-13 rounded-20 shadow-input hover:opacity-90 transition-opacity duration-200 text-sm md:text-base"
                                     >
-                                        {t('contactsPage.form.submitBtn')}
+                                        {t('form.submitBtn')}
                                     </button>
                                 </div>
                             </form>

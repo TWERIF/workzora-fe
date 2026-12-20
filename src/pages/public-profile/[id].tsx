@@ -5,10 +5,11 @@ import { createServerQueryClient, loadOrNotFound, prefetch, type PrefetchedProps
 import type { GetServerSideProps } from "next";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/publicProfile";
 
 export default function PublicProfilePage() {
     const router = useRouter();
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("publicProfile");
     const id = router.isReady && typeof router.query.id === "string" ? router.query.id : undefined;
     const { data: user, isLoading, isError } = useUser(id);
 

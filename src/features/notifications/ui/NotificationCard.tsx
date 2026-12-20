@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 import type { AppNotification } from "../model/types";
+import "@/shared/i18n/notifications";
 
 const KNOWN_KEYS = new Set([
     "welcome",
@@ -14,6 +15,14 @@ const KNOWN_KEYS = new Set([
     "withdrawalCompleted",
     "withdrawalRejected",
     "reviewReceived",
+    "depositReceived",
+    "budgetReserved",
+    "fundsRefunded",
+    "balanceAdjusted",
+    "bonusAdjusted",
+    "affiliateReward",
+    "achievementUnlocked",
+    "referralJoined",
 ]);
 
 const TIME_STEPS: [Intl.RelativeTimeFormatUnit, number][] = [

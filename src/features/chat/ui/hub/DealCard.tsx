@@ -2,6 +2,7 @@ import { type Project, ProjectStatus } from "@/features/projects/model/types";
 import DealTimingInfo from "@/features/projects/ui/DealTimingInfo";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/chat";
 
 const STATUS_STYLES: Partial<Record<ProjectStatus, string>> = {
     [ProjectStatus.AWAITING_PAYMENT]: "border-[#F2A23A]/40 bg-[#F2A23A]/10 text-[#E08A1C]",

@@ -19,3 +19,7 @@ export const STATUS_STYLES: Record<WithdrawalStatus, string> = {
 export const MIN_WITHDRAW_AMOUNT = 10;
 
 export const WITHDRAW_PROCESSING_DAYS = "1–3";
+
+export const MIN_DEPOSIT_AMOUNT = 5;
+export const MAX_DEPOSIT_AMOUNT = 10_000;
+export const DEPOSIT_PRESETS = [20, 50, 100, 250] as const;
