@@ -3,6 +3,7 @@ import ProHero from "@/features/pro/ui/ProHero";
 import ProPricing from "@/features/pro/ui/ProPricing";
 import { useTranslation } from "react-i18next";
 import Head from "next/head";
+import "@/shared/i18n/pro";
 
 
 export default function ProPage() {

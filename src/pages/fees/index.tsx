@@ -3,6 +3,7 @@
 import { useMemo, useState, type ReactNode, type SVGProps } from 'react';
 import { useTranslation } from 'react-i18next';
 import PageMeta from "@/shared/components/seo/PageMeta";
+import "@/shared/i18n/fees";
 
 
 

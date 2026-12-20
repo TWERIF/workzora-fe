@@ -13,6 +13,7 @@ import { createServerQueryClient, prefetch, withTimeout, type PrefetchedProps } 
 import type { GetServerSideProps } from "next";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/blog";
 
 const POSTS_PER_PAGE = 9;
 
@@ -32,7 +33,7 @@ const PostGrid = ({ posts }: { posts: Post[] }) => (
 );
 
 export const BlogPage = () => {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("blog");
     const [page, setPage] = useState(1);
     const [tag, setTag] = useState<string | null>(null);
     const [searchTerm, setSearchTerm] = useState("");

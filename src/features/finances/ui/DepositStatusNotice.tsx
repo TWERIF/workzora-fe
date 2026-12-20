@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { formatMoney } from "../model/format";
 import { Deposit } from "../model/types";
 import { useDepositStatus } from "../model/useWallet";
+import "@/shared/i18n/finances";
 
 interface DepositStatusNoticeProps {
     onSuccess?: (deposit: Deposit) => void;

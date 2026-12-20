@@ -1,6 +1,7 @@
 import { formatMoney } from "@/features/finances/model/format";
 import { IconLock } from "@/shared/components/svg/IconLock";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/payment";
 
 interface OrderSummaryProps {
     projectBudget: number;

@@ -1,5 +1,6 @@
 import PaginationArrowIcon from "@/shared/components/svg/Profile/PaginationArrowIcon";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/publicProfile";
 
 interface PaginationProps {
     page: number;
@@ -15,7 +16,7 @@ const getPageItems = (page: number, pageCount: number): (number | "...")[] => {
 };
 
 export const Pagination = ({ page, pageCount, onPageChange }: PaginationProps) => {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("publicProfile");
 
     if (pageCount <= 1) return null;
 

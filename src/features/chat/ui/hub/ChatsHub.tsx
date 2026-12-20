@@ -14,6 +14,7 @@ import BlockedList from "./BlockedList";
 import ChatRow from "./ChatRow";
 import { useCosmetics } from "@/features/shop/model/useShop";
 import DealCard from "./DealCard";
+import "@/shared/i18n/chat";
 
 const TABS = ["projects", "chats", "blocked"] as const;
 type HubTab = (typeof TABS)[number];

@@ -8,6 +8,7 @@ import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import placeHolderAvatar from "../../../../public/images/avatar_placeholder.png";
 import { RatingStars } from "./RatingStars";
+import "@/shared/i18n/publicProfile";
 
 interface ProfileHeaderCardProps {
     user: User | null | undefined;
@@ -18,7 +19,7 @@ interface ProfileHeaderCardProps {
 const ONLINE_WINDOW_MS = 5 * 60 * 1000;
 
 function OnlineStatus({ lastSeenAt, isSelf }: { lastSeenAt?: string | null; isSelf: boolean }) {
-    const { t, i18n } = useTranslation("common");
+    const { t, i18n } = useTranslation("publicProfile");
     if (!lastSeenAt && !isSelf) return null;
     const diff = lastSeenAt ? Date.now() - new Date(lastSeenAt).getTime() : 0;
     if (isSelf || diff < ONLINE_WINDOW_MS) {
@@ -41,7 +42,7 @@ function OnlineStatus({ lastSeenAt, isSelf }: { lastSeenAt?: string | null; isSe
 }
 
 export const ProfileHeaderCard = ({ user, isPro = false, isTop10 = false }: ProfileHeaderCardProps) => {
-    const { t, i18n } = useTranslation("common");
+    const { t, i18n } = useTranslation("publicProfile");
     const { user: viewer } = useAuth();
     const { data: cosmeticsMap } = useCosmetics(user?.id ? [user.id] : []);
     const cosmetics = user?.id ? cosmeticsMap?.[user.id] : undefined;
@@ -96,7 +97,7 @@ export const ProfileHeaderCard = ({ user, isPro = false, isTop10 = false }: Prof
                                 <span className="flex p-0.5">
                                     <span className="relative size-8 overflow-hidden">
                                         <img
-                                            src="/images/profile/wz-badge.png"
+                                            src="/images/profile/wz-badge.webp"
                                             alt=""
                                             className="absolute left-[-209.92%] top-[-181.43%] h-[510.21%] w-[519.84%] max-w-none"
                                         />

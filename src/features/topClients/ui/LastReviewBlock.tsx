@@ -2,12 +2,14 @@ import { RatingStars } from "@/features/freelancerProfile/ui/RatingStars";
 import { toReviewCard } from "@/features/reviews/model/mapReview";
 import type { ProjectReview } from "@/features/reviews/model/types";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/publicProfile";
+import "@/shared/i18n/topClients";
 
 const CRITERIA = ["quality", "professionalism", "price", "sociability", "deadlines"] as const;
 
 export const LastReviewBlock = ({ review }: { review: ProjectReview }) => {
     const { t } = useTranslation("topClients");
-    const { t: tCommon } = useTranslation("common");
+    const { t: tProfile } = useTranslation("publicProfile");
     const card = toReviewCard(review);
     const criteria = CRITERIA.filter((key) => card.criteria[key] > 0);
 
@@ -32,7 +34,7 @@ export const LastReviewBlock = ({ review }: { review: ProjectReview }) => {
                                 }`}
                         >
                             <span className="min-w-0 truncate text-sm text-text dark:text-text-dark">
-                                {tCommon(`profile.reviews.criteria.${key}`)}
+                                {tProfile(`profile.reviews.criteria.${key}`)}
                             </span>
                             <span className="shrink-0">
                                 <RatingStars value={card.criteria[key]} size={15} />

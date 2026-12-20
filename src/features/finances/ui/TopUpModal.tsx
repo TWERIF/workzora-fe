@@ -7,6 +7,7 @@ import { DEPOSIT_PRESETS, MAX_DEPOSIT_AMOUNT, MIN_DEPOSIT_AMOUNT } from "../mode
 import { formatMoney, formatNumber } from "../model/format";
 import { useCreateDeposit, useExchangeRate } from "../model/useWallet";
 import Modal from "./Modal";
+import "@/shared/i18n/finances";
 
 interface TopUpModalProps {
     isOpen: boolean;

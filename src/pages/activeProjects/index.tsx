@@ -15,6 +15,7 @@ import ProjectStatusTabs from "@/features/projects/ui/ProjectStatusTabs";
 import Breadcrumbs from "@/shared/components/ui/BreadCrumbs";
 import Loader from "@/shared/components/ui/Loader";
 import UserNavigation from "@/shared/components/ui/UserNavigation";
+import "@/shared/i18n/additions";
 
 const ITEMS_PER_PAGE = 10;
 

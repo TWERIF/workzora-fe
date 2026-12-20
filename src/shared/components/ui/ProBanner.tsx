@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import InfoOutlineIcon from "../svg/Profile/InfoOutlineIcon";
 import ButtonPill from "./Button/ButtonPill";
+import "@/shared/i18n/finances";
 
 interface ProBannerProps {
     title?: string;

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import PageMeta from "@/shared/components/seo/PageMeta";
+import "@/shared/i18n/copyrightPolicy";
 
 
 const SUPPORT_EMAIL = "admin@workzora.com";

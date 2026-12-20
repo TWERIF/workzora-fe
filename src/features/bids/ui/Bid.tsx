@@ -6,6 +6,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import placeHolderAvatar from "../../../../public/images/avatar_placeholder.png";
 import { Bid as BidType } from '../model/types';
+import "@/shared/i18n/discussion";
 
 interface BidProps {
     bid: BidType;

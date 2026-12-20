@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import type { ShopItem, ShopSlot } from "../model/api";
 import { toCosmetics, useBuyItems, useEquipItem, useShop } from "../model/useShop";
 import { AvatarFrame, BadgeList, ProfileCover, RoleTag, StyledName } from "./Cosmetics";
+import "@/shared/i18n/shop";
 
 const SLOTS: ShopSlot[] = ["frame", "background", "role", "name_highlight", "name_glow", "badge"];
 const MAX_BADGES = 3;

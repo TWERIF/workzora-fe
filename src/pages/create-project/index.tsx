@@ -6,6 +6,7 @@ import { UserRole } from "@/features/auth/model/types";
 import CreateProjectForm from "@/features/projects/ui/CreateProjectForm";
 import ChevronDownIcon from "@/shared/components/svg/ChevronDownIcon";
 import PageMeta from "@/shared/components/seo/PageMeta";
+import "@/shared/i18n/createProject";
 
 
 export default function CreateProjectPage() {

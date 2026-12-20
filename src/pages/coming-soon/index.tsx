@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import PageMeta from "@/shared/components/seo/PageMeta";
+import "@/shared/i18n/comingSoon";
 
 export default function ComingSoonPage() {
     const { t } = useTranslation("comingSoon");

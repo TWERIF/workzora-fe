@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { Clock } from "@/shared/components/svg/Clock";
 import UsdtIcon from "@/shared/components/svg/UsdtIcon";
 import { Project, ProjectStatus } from "../model/types";
+import "@/shared/i18n/additions";
 
 interface ProjectListItemProps {
   project: Project;

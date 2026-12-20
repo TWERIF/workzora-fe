@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 import type { AppNotification } from "../model/types";
+import "@/shared/i18n/notifications";
 
 const KNOWN_KEYS = new Set([
     "welcome",

@@ -2,6 +2,7 @@ import Head from "next/head";
 import { useTranslation } from "react-i18next";
 import { useRouter } from "next/router";
 import { DEFAULT_LOCALE, isPrivatePath, LOCALES, localizedUrl, SITE_URL } from "./site";
+import "@/shared/i18n/seo";
 
 const OG_LOCALE: Record<string, string> = { en: "en_US", uk: "uk_UA" };
 

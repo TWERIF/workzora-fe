@@ -1,6 +1,7 @@
 import { Info } from "lucide-react";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/help";
 
 export default function NeedHelp() {
     const { t } = useTranslation("help");

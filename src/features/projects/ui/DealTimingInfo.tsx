@@ -3,6 +3,7 @@ import { IconCalendar, IconClock } from "@/shared/components/svg/UiIcons";
 import { useTranslation } from "react-i18next";
 import { dealTiming } from "../model/dealTiming";
 import type { Project } from "../model/types";
+import "@/shared/i18n/chat";
 
 export default function DealTimingInfo({ project }: { project: Project }) {
     const { t, i18n } = useTranslation("chat");

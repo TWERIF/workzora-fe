@@ -17,6 +17,7 @@ import SettingsTabs from "./settings/SettingsTabs";
 import SkillsSection from "./settings/SkillsSection";
 import type { SettingsFormValues } from "./settings/types";
 import WorkPreferencesSection from "./settings/WorkPreferencesSection";
+import "@/shared/i18n/profile";
 
 const toFormValues = (user: User): SettingsFormValues => ({
   firstName: user.firstName ?? "",

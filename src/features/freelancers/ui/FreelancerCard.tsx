@@ -5,6 +5,7 @@ import { IconEye, IconImage } from "@/shared/components/svg/UiIcons";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/topFreelancers";
 
 const formatDate = (value: string) => {
     const date = new Date(value);

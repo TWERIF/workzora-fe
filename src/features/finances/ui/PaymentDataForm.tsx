@@ -2,6 +2,7 @@ import { isAxiosError } from "axios";
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useCardActions } from "../model/usePaymentData";
+import "@/shared/i18n/payment-data";
 
 const passesLuhn = (digits: string) => {
     let sum = 0;

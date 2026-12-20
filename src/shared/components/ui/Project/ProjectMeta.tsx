@@ -1,5 +1,6 @@
 import { Project, ProjectStatus } from "@/features/projects/model/types";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/discussion";
 
 export const ProjectMeta = ({ project, postedText }: { project: Project; postedText: string }) => {
     const { t } = useTranslation("discussion");

@@ -11,6 +11,7 @@ import type { GetServerSideProps } from "next";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import PageMeta from "@/shared/components/seo/PageMeta";
+import "@/shared/i18n/findWork";
 
 
 const LIMIT = 10;

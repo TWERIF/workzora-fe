@@ -1,5 +1,6 @@
 import Head from "next/head";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/seo";
 
 interface PageMetaProps {
   page: string;

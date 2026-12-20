@@ -6,6 +6,7 @@ import { useTheme } from "@/utils/useTheme";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import ShowcaseItem from "./ShowcaseItem";
+import "@/shared/i18n/main";
 
 const AUTOPLAY_INTERVAL_MS = 4000;
 const CARD_WIDTH = 317;

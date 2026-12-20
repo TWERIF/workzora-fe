@@ -12,6 +12,7 @@ import { createServerQueryClient, prefetch, type PrefetchedProps } from "@/share
 import type { GetServerSideProps } from "next";
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/findWork";
 
 const LIMIT = 12;
 const EMPTY: CategorySelection = { category: null, specializations: [] };

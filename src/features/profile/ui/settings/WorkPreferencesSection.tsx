@@ -3,6 +3,7 @@ import type { UseFormRegister } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { RadioChoice, SettingsSection } from "./SettingsFields";
 import type { SettingsFormValues } from "./types";
+import "@/shared/i18n/profile";
 
 const AVAILABILITY_OPTIONS = [
     { value: Availability.AVAILABLE, key: "availableNow" },

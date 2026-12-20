@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import type { InsufficientBalanceError } from "../model/types";
 import { useCreateEscrow, usePaymentProject } from "../model/usePayment";
 import { OrderSummary } from "./OrderSummary";
+import "@/shared/i18n/payment";
 
 const isInsufficient = (data: unknown): data is InsufficientBalanceError =>
     typeof data === "object" && data !== null && "code" in data && data.code === "INSUFFICIENT_BALANCE";

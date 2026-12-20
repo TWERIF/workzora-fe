@@ -11,6 +11,7 @@ import LinkedCardRow from "./LinkedCardRow";
 import Modal from "./Modal";
 import PaymentDataForm from "./PaymentDataForm";
 import VerificationNotice from "./VerificationNotice";
+import "@/shared/i18n/finances";
 
 interface LinkedCardsSectionProps {
     cards: LinkedCard[];

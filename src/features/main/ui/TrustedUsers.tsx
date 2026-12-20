@@ -10,6 +10,7 @@ import { useRouter } from "next/router";
 import { TabButton } from "./HowItWorks";
 import { HandIcon } from "@/shared/components/svg/HandIcon";
 import { WorkIcon } from "@/shared/components/svg/WorkIcon";
+import "@/shared/i18n/main";
 
 type Tab = "freelancers" | "clients";
 

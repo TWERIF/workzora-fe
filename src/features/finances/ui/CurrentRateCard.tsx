@@ -1,6 +1,7 @@
 import UsdtIcon from "@/shared/components/svg/UsdtIcon";
 import { useTranslation } from "react-i18next";
 import { formatNumber } from "../model/format";
+import "@/shared/i18n/finances";
 
 
 export const CurrentRateCard = ({ rate }: { rate: number }) => {

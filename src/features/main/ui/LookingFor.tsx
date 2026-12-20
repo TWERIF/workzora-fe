@@ -4,6 +4,7 @@ import IconSearch from "@/shared/components/svg/IconSearch";
 import ButtonGradient from "@/shared/components/ui/Button/ButtonGradientSmall";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/main";
 
 export default function LookingFor() {
     const { t } = useTranslation("main");

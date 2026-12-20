@@ -2,6 +2,7 @@ import { IconClose, IconImage, IconUpload } from "@/shared/components/svg/UiIcon
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import "@/shared/i18n/chat";
 
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
 const MAX_FILES = 5;

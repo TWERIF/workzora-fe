@@ -4,6 +4,7 @@ import { IconClose } from "@/shared/components/svg/UiIcons";
 import { useId, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { SettingsSection } from "./SettingsFields";
+import "@/shared/i18n/profile";
 
 const SKILL_MAX_LENGTH = 60;
 const SPECIALIZATIONS_MAX = 5;

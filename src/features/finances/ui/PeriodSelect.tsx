@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { HISTORY_PERIODS } from "../model/constants";
 import { HistoryPeriod } from "../model/types";
+import "@/shared/i18n/finances";
 
 
 interface PeriodSelectProps {

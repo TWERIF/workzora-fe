@@ -1,6 +1,7 @@
 import CloseRoundedIcon from "@/shared/components/svg/CloseRoundedIcon";
 import { useTranslation } from "react-i18next";
 import type { RatingStars } from "../model/types";
+import "@/shared/i18n/topClients";
 
 const STAR_OPTIONS: RatingStars[] = [5, 4, 3, 2, 1];
 

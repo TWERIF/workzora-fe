@@ -21,6 +21,7 @@ import { useProfileCompletion } from "../model/useProfileCompletion";
 import ProfileCompletionCard from "./ProfileCompletionCard";
 import ProfileInfoCards from "./ProfileInfoCards";
 import ProfileNavigation from "./ProfileNavigation";
+import "@/shared/i18n/profile";
 
 const PORTFOLIO_PAGE_SIZE = 5;
 

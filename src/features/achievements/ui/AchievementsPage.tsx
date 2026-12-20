@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next";
 import type { Achievement, AchievementCategory } from "../model/api";
 import { useAchievements } from "../model/useAchievements";
 import PromoCodeForm from "./PromoCodeForm";
+import "@/shared/i18n/achievements";
 
 const CATEGORIES: AchievementCategory[] = ["start", "projects", "reputation", "profile", "communication"];
 

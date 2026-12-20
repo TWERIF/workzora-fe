@@ -12,6 +12,7 @@ import AuthLayout from "./AuthLayout";
 import AuthSubmit from "./AuthSubmit";
 import CodeStep from "./CodeStep";
 import PasswordRequirements from "./PasswordRequirements";
+import "@/shared/i18n/auth";
 
 type Step = "email" | "code" | "password" | "done";
 

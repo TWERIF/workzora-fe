@@ -9,16 +9,16 @@ import SiteSeo from '@/shared/components/seo/SiteSeo';
 import '@/styles/globals.css';
 import ReactQueryProvider from '@/utils/providers/QueryClientProvider';
 import { HydrationBoundary, type DehydratedState } from '@tanstack/react-query';
-import { appWithTranslation } from 'next-i18next';
 import { ThemeProvider } from 'next-themes';
 import type { AppProps } from 'next/app';
+import dynamic from 'next/dynamic';
 import { Manrope, Poppins } from "next/font/google";
 import { useRouter } from 'next/router';
 import { useEffect } from 'react';
 import { I18nextProvider } from 'react-i18next';
-import { Toaster } from 'sonner';
-import '../i18n';
 import i18n from '../i18n';
+
+const Toaster = dynamic(() => import('sonner').then((mod) => mod.Toaster), { ssr: false });
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -30,6 +30,7 @@ const poppins = Poppins({
 const manrope = Manrope({
   subsets: ["cyrillic"],
   variable: "--font-manrope",
+  preload: false,
   display: "swap",
 });
 
@@ -87,4 +88,4 @@ function App({ Component, pageProps }: AppProps<AppPageProps>) {
   );
 }
 
-export default appWithTranslation(App);
+export default App;

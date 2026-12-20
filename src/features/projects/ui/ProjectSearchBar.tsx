@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchProjects } from "../model/useProjects";
 import type { Project } from "../model/types";
+import "@/shared/i18n/additions";
 
 interface ProjectSearchBarProps {
   onResults: (results: Project[] | null) => void;

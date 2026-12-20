@@ -3,9 +3,10 @@ import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { useBlogSubscription } from "../model/usePosts";
+import "@/shared/i18n/blog";
 
 export const SubscribeCard = () => {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("blog");
     const { locale = "en" } = useRouter();
     const [email, setEmail] = useState("");
     const subscription = useBlogSubscription();
@@ -26,7 +27,7 @@ export const SubscribeCard = () => {
 
     return (
         <section className="relative mt-10 flex flex-col gap-4 rounded-22 bg-main-5 p-6">
-            <img src="/images/blog/subscribe.png" alt="" aria-hidden className="pointer-events-none absolute -top-10 right-4 h-[125px] w-[125px] object-contain" />
+            <img src="/images/blog/subscribe.webp" alt="" aria-hidden className="pointer-events-none absolute -top-10 right-4 h-[125px] w-[125px] object-contain" />
             <div className="flex flex-col gap-1.5">
                 <h3 className="max-w-[146px] text-lg font-semibold leading-[25px]">{t("blog.subscribe.title")}</h3>
                 <p className="text-sm leading-[26px]">{t("blog.subscribe.subtitle")}</p>

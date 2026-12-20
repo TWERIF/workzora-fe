@@ -4,6 +4,7 @@ import { AvatarFrame, BadgeList, StyledName } from "@/features/shop/ui/Cosmetics
 import { Avatar } from "@/features/users/ui/Avatar";
 import { useTheme } from "@/utils/useTheme";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/main";
 
 interface UserCardProps {
     user: User;

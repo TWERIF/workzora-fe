@@ -132,18 +132,18 @@ export default function Header() {
 
 
   const forClientsItems: NavDropdownLink[] = [
-    { label: t("profile.headers.topFreelancers"), href: `/freelancers` },
-    { label: t("profile.headers.postProject"), href: `/create-project` },
-    { label: t("profile.headers.contacts"), href: `/contacts` },
-    { label: t("profile.headers.news"), href: `/news` },
+    { label: t("siteHeader.topFreelancers"), href: `/freelancers` },
+    { label: t("siteHeader.postProject"), href: `/create-project` },
+    { label: t("siteHeader.contacts"), href: `/contacts` },
+    { label: t("siteHeader.news"), href: `/news` },
   ];
 
   const forFreelancersItems: NavDropdownLink[] = [
-    { label: t("profile.headers.topProjects"), href: `/top-projects` },
-    { label: t("profile.headers.topClients"), href: `/top-clients` },
-    { label: t("profile.headers.contests"), href: `/coming-soon` },
-    { label: t("profile.headers.contacts"), href: `/contacts` },
-    { label: t("profile.headers.news"), href: `/news` },
+    { label: t("siteHeader.topProjects"), href: `/top-projects` },
+    { label: t("siteHeader.topClients"), href: `/top-clients` },
+    { label: t("siteHeader.contests"), href: `/coming-soon` },
+    { label: t("siteHeader.contacts"), href: `/contacts` },
+    { label: t("siteHeader.news"), href: `/news` },
   ];
 
   const showFreelancerMenu = user?.role !== "client";
@@ -161,13 +161,13 @@ export default function Header() {
 
   const account = (
     <div className="flex gap-1.5 items-center">
-      <Link href={`/profile`} aria-label={t("profile.headers.profile")}>
+      <Link href={`/profile`} aria-label={t("siteHeader.profile")}>
         <span className="flex items-center gap-1.5">
           {user?.avatarUrl ? <img className="w-11 h-11 rounded-full object-cover" src={user.avatarUrl} alt="" /> : <UserIcon />}
         </span>
       </Link>
       <button type="button" className="text-text-light text-[16px] transition-all rounded-[8px]" onClick={() => void logout()}>
-        {t("profile.headers.logout")}
+        {t("siteHeader.logout")}
       </button>
     </div>
   );
@@ -178,17 +178,17 @@ export default function Header() {
         <div className="fixed inset-0 z-[9997] w-screen h-screen bg-white dark:bg-bg-dark overflow-y-auto min-[850px]:hidden">
           <div className="flex min-h-full flex-col items-center px-6 pt-[108px] pb-8">
             <nav className="flex flex-col items-center gap-5 text-center text-text dark:text-text-dark">
-              <MobileNavAccordionItem label={t("profile.headers.for_clients")} items={forClientsItems} />
+              <MobileNavAccordionItem label={t("siteHeader.for_clients")} items={forClientsItems} />
               {showFreelancerMenu && (
-                <MobileNavAccordionItem label={t("profile.headers.for_freelancers")} items={forFreelancersItems} />
+                <MobileNavAccordionItem label={t("siteHeader.for_freelancers")} items={forFreelancersItems} />
               )}
 
               {isAuthenticated ? (
                 account
               ) : (
                 <>
-                  <LinkHeader href={`/login`}>{t("profile.headers.login")}</LinkHeader>
-                  <LinkHeader href={`/registration`}>{t("profile.headers.signup")}</LinkHeader>
+                  <LinkHeader href={`/login`}>{t("siteHeader.login")}</LinkHeader>
+                  <LinkHeader href={`/registration`}>{t("siteHeader.signup")}</LinkHeader>
                 </>
               )}
             </nav>
@@ -226,7 +226,7 @@ export default function Header() {
 
               <Link
                 href={`/${isAuthenticated ? "profile" : "login"}`}
-                aria-label={t(isAuthenticated ? "profile.headers.profile" : "profile.headers.login")}
+                aria-label={t(isAuthenticated ? "siteHeader.profile" : "siteHeader.login")}
                 className="flex-shrink-0 text-success"
               >
                 <IconPerson />
@@ -237,9 +237,9 @@ export default function Header() {
               {logo}
 
               <nav className="flex items-center gap-6 text-text dark:text-white">
-                <NavDropdownItem label={t("profile.headers.for_clients")} items={forClientsItems} />
+                <NavDropdownItem label={t("siteHeader.for_clients")} items={forClientsItems} />
                 {showFreelancerMenu && (
-                  <NavDropdownItem label={t("profile.headers.for_freelancers")} items={forFreelancersItems} />
+                  <NavDropdownItem label={t("siteHeader.for_freelancers")} items={forFreelancersItems} />
                 )}
               </nav>
 
@@ -252,20 +252,20 @@ export default function Header() {
                         href={`/${user.role === "client" ? "create-project" : "categories"}`}
                         className="flex h-[42px] items-center rounded-full bg-gradient px-5 text-sm text-white transition-opacity hover:opacity-90"
                       >
-                        {t(user.role === "client" ? "profile.headers.postProject" : "profile.headers.findJob")}
+                        {t(user.role === "client" ? "siteHeader.postProject" : "siteHeader.findJob")}
                       </Link>
                     )}
                   </>
                 ) : (
                   <div className="flex items-center gap-4">
                     <LinkHeader hover={false} className="flex items-center gap-2 hover:fill-success hover:text-success" href={`/login`}>
-                      {t("profile.headers.login")}
+                      {t("siteHeader.login")}
                     </LinkHeader>
 
                     <div className="w-[1px] h-[10px] bg-[#E2E2E2] dark:bg-[#444444]" />
 
                     <LinkHeader hover={false} className="flex items-center gap-2 hover:fill-success hover:text-success" href={`/registration`}>
-                      {t("profile.headers.signup")}
+                      {t("siteHeader.signup")}
                     </LinkHeader>
                   </div>
                 )}

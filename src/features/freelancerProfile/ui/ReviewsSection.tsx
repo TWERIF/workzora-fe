@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Pagination } from "./Pagination";
 import { Review, ReviewCard } from "./ReviewCard";
+import "@/shared/i18n/publicProfile";
 
 
 interface ReviewsSectionProps {
@@ -22,7 +23,7 @@ export const ReviewsSection = ({
     canRespond,
     onRespond,
 }: ReviewsSectionProps) => {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("publicProfile");
 
     return (
         <section className="flex flex-col gap-6">

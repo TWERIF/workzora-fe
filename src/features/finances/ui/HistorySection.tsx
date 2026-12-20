@@ -8,6 +8,7 @@ import HistoryTabs from "./HistoryTabs";
 import PeriodSelect from "./PeriodSelect";
 import TransactionsTable from "./TransactionsTable";
 import WithdrawalsTable from "./WithdrawalsTable";
+import "@/shared/i18n/finances";
 
 export const HistorySection = () => {
     const { t } = useTranslation("finances");

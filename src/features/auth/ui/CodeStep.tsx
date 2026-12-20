@@ -1,6 +1,7 @@
 import InfoIcon from "@/shared/components/svg/InfoIcon";
 import { useTranslation } from "react-i18next";
 import AuthField from "./AuthField";
+import "@/shared/i18n/auth";
 
 interface CodeStepProps {
     length: number;

@@ -6,6 +6,7 @@ import { MIN_WITHDRAW_AMOUNT, WITHDRAW_PROCESSING_DAYS } from "../model/constant
 import { formatMoney, formatNumber, maskedCard } from "../model/format";
 import { LinkedCard } from "../model/types";
 import { useCreateWithdrawal } from "../model/useWithdraw";
+import "@/shared/i18n/finances";
 
 
 interface WithdrawFundsCardProps {

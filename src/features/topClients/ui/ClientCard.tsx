@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { TopClient } from "../model/types";
 import { LastActivityBlock } from "./LastActivityBlock";
 import { LastReviewBlock } from "./LastReviewBlock";
+import "@/shared/i18n/topClients";
 
 export const ClientCard = ({ client, cosmetics }: { client: TopClient; cosmetics?: Cosmetics }) => {
     const { t } = useTranslation("topClients");

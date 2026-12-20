@@ -1,5 +1,6 @@
 import { useFormatCount, useSiteStats } from "@/features/stats/model/useSiteStats";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/footer";
 
 export default function FooterMeta() {
   const { t } = useTranslation("footer");

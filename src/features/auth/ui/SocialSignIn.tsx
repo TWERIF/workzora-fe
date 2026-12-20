@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import GoogleSignIn, { isGoogleSignInEnabled } from "./GoogleSignIn";
+import "@/shared/i18n/auth";
 
 export default function SocialSignIn({ onSuccess }: { onSuccess: () => void }) {
     const { t } = useTranslation("auth");

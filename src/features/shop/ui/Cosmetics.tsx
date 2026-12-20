@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { Cosmetics, EquippedItem } from "../model/api";
+import "@/shared/i18n/shop";
 
 const ROLE_STYLES: Record<string, { className: string; icon: string }> = {
     top_freelancer: { className: "bg-[#FDECF1] text-[#D6336C] ring-[#F7C3D3]", icon: "❤" },

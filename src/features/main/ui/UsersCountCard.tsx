@@ -1,6 +1,7 @@
-import { Vector } from "@/shared/components/svg/Vector";
 import { useTheme } from "@/utils/useTheme";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/main";
+import DeferredImage from "@/shared/components/ui/DeferredImage";
 
 interface UsersCountCardProps {
     count: number;
@@ -19,10 +20,10 @@ export default function UsersCountCard({ count, labelKey, onClick }: UsersCountC
             className={`relative rounded-20 p-6 flex flex-col items-center justify-center gap-1 text-center transition-colors ${isDark ? "bg-bg-modalDark hover:bg-white/10" : "bg-bg hover:bg-white/60"
                 }`}
         >
-            <Vector
-            fill={isDark ? "#ffffff" : "#333333"}
-                className="absolute inset-0 w-full h-full pointer-events-none"
-                preserveAspectRatio="xMidYMid slice"
+            <DeferredImage
+                src={isDark ? "/images/decor/hero-lines-white.svg" : "/images/decor/hero-lines.svg"}
+                alt=""
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover"
             />
             <span className="text-3xl font-bold text-success">{count.toLocaleString()}</span>
             <span className="text-sm opacity-70">{t(labelKey)}</span>

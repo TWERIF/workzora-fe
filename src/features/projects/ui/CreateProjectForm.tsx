@@ -18,6 +18,7 @@ import ChevronDownIcon from "@/shared/components/svg/ChevronDownIcon";
 import UsFlagIcon from "@/shared/components/svg/UsFlagIcon";
 import { fieldClass, groupFieldClass, labelClass } from "../model/fieldStyles";
 import ProjectBriefChecklist from "./ProjectBriefChecklist";
+import "@/shared/i18n/createProject";
 
 interface Currency {
     code: string;

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import NavIcon, { NavIconName } from "../svg/NavIcon";
+import "@/shared/i18n/finances";
 
 interface NavItem {
     key: NavIconName;

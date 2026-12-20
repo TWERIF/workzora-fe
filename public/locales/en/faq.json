@@ -1,0 +1,131 @@
+{
+  "title": "FAQ · FREQUENTLY ASKED QUESTIONS",
+  "subtitle": "Answers to common questions",
+  "description": "If you couldn't find the answer, contact us at workzora.partners@gmail.com",
+  "stats": "28 questions · 7 categories · Updated: June 2026",
+  "categories": {
+    "general": {
+      "title": "General About the Platform",
+      "items": [
+        {
+          "question": "What is WorkZora?",
+          "answer": "WorkZora is a Ukrainian freelance platform that connects clients and freelancers. All transactions are made in US dollars, while funds for each deal are held in an escrow vault, a secure platform account, until the work result is confirmed. Currently, the platform serves users from Ukraine. Expanding to other regions is the next step."
+        },
+        {
+          "question": "How is WorkZora different from other freelance marketplaces?",
+          "answer": "The key difference is payments in USD and escrow protection by default. The platform uses escrow protection for every deal. WorkZora builds an infrastructure where both parties receive additional protection: the client does not pay for unfinished work, and the freelancer does not start without payment confirmation. WorkZora is currently in the MVP phase. We openly communicate this and continue to develop new features."
+        },
+        {
+          "question": "Is registration on the platform free?",
+          "answer": "Yes. Registration is free for both parties. A commission is charged only for successfully completed deals. See the \"Payments and Fees\" section for details."
+        },
+        {
+          "question": "Is WorkZora available outside Ukraine?",
+          "answer": "At the moment, the platform is focused on users from Ukraine. We plan to gradually expand the platform's geography. There are no specific dates yet."
+        }
+      ]
+    },
+    "gettingStarted": {
+      "title": "Getting Started",
+      "items": [
+        {
+          "question": "How do I register on the platform?",
+          "answer": "Go to workzora.com, click \"Sign Up\", and fill in your details: name, email, and password. After confirming your email, you will gain access to your personal dashboard. To publish projects, top up your balance and withdraw funds, verify your account."
+        },
+        {
+          "question": "What is required for verification?",
+          "answer": "WorkZora performs KYC (Know Your Customer) verification: identity confirmation using official documents. This is a standard procedure for platforms that handle financial transactions. Verification reduces the risk of fraud and increases trust between users."
+        },
+        {
+          "question": "How can a client post their first project?",
+          "answer": "After registration and verification, go to the \"Projects\" section → \"New Project\". Describe the task, specify the budget in dollars, and indicate the desired deadlines. Publishing a project is free."
+        },
+        {
+          "question": "How can a freelancer find projects?",
+          "answer": "Complete your profile: skills, description, portfolio, and rate. Browse the list of active projects and apply to those that match your specialization. Clients can view your profile and invite you to work."
+        }
+      ]
+    },
+    "escrow": {
+      "title": "Escrow and Deal Security",
+      "items": [
+        {
+          "question": "What is escrow and how does it work on WorkZora?",
+          "answer": "Escrow is a secure platform account where the client's funds are held while the deal is being completed. 1. The client confirms the deal and the funds are locked in the vault. 2. The freelancer sees that the money is reserved and starts working. 3. The client accepts the result and the funds are transferred to the freelancer's balance. Neither party can access the funds without fulfilling the deal terms."
+        },
+        {
+          "question": "What happens if the client does not confirm the result?",
+          "answer": "If the client does not respond within the established period after the work is submitted, the deal may automatically be considered completed, or the freelancer may initiate a dispute. Specific deadlines are outlined in the Platform Rules."
+        },
+        {
+          "question": "Can a freelancer withdraw from a deal after work has started?",
+          "answer": "Yes, but the procedure depends on the terms of the specific deal. If the work has not yet started or there are valid reasons, the deal may be canceled by mutual agreement. If a conflict arises, a dispute is opened."
+        },
+        {
+          "question": "Is it safe to keep funds on my WorkZora balance?",
+          "answer": "We apply technical security measures and verify platform users. However, we recommend withdrawing earned funds in a timely manner: the platform balance is not a bank deposit."
+        }
+      ]
+    },
+    "payments": {
+      "title": "Payments, Balance, and Fees",
+      "items": [
+        {
+          "question": "What currency is used for payments?",
+          "answer": "All deals, balances, and payouts are made in US dollars (USD). This helps avoid dependence on the hryvnia exchange rate and simplifies payments for both parties."
+        },
+        {
+          "question": "What is the platform fee?",
+          "answer": "For clients: 0% fee for publishing a project. For freelancers: a commission is charged from the amount of a successfully completed deal. The rate depends on the profile rating and the order amount. No hidden fees. Current rates are always available in the \"Pricing\" section of your personal dashboard."
+        },
+        {
+          "question": "How do I top up my balance?",
+          "answer": "Go to the \"Finance\" section in your personal dashboard and choose a top-up method. Available payment methods are displayed in your profile."
+        },
+        {
+          "question": "How do I withdraw funds?",
+          "answer": "In the \"Finance\" section, select \"Withdraw Funds\". You can transfer funds to a bank card or a wallet of a supported payment system. In most cases, processing takes a few hours."
+        },
+        {
+          "question": "Is there a minimum withdrawal amount?",
+          "answer": "You can find the latest information about the minimum withdrawal amount in the \"Finance\" section or contact support."
+        }
+      ]
+    },
+    "disputes": {
+      "title": "Disputes and Arbitration",
+      "items": [
+        {
+          "question": "What should I do if I have a misunderstanding with the other party?",
+          "answer": "First, try to resolve the issue directly in the chat. Most misunderstandings are settled at this stage. If you cannot reach an agreement, you can open a dispute through your personal dashboard."
+        },
+        {
+          "question": "How do I open a dispute?",
+          "answer": "Go to the relevant deal and click \"Open Dispute\". Describe the situation and attach supporting materials: messages, files, screenshots, and project requirements. The more details you provide, the faster the team can review the case."
+        },
+        {
+          "question": "Who resolves disputes and how?",
+          "answer": "The WorkZora team reviews the situation according to the platform rules: analyzing communication, the progress of the work, and whether the result meets the project requirements. The goal is to help both parties reach a fair solution. Conclusions are based on the provided materials and the circumstances of the specific case."
+        },
+        {
+          "question": "How long does dispute resolution take?",
+          "answer": "The timeframe depends on the complexity of the case and the completeness of the provided materials. You can track the status of the case in your personal dashboard."
+        }
+      ]
+    },
+    "account": {
+      "title": "Account and Profile",
+      "items": []
+    },
+    "about": {
+      "title": "About the Platform",
+      "items": []
+    }
+  },
+  "contactBlock": {
+    "title": "COULDN'T FIND AN ANSWER?",
+    "subtitle": "Contact us directly and we'll reply in person, not with a template.",
+    "email": "workzora.partners@gmail.com",
+    "legal": "Business activities through the platform are carried out by Sole Proprietor Natalia Bevza. The project owner is Vitalii Bankivskyi (individual)."
+  }
+}

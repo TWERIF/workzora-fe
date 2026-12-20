@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { Showcase } from "../model/types";
 import { Avatar } from "@/features/users/ui/Avatar";
+import "@/shared/i18n/main";
 
 export default function ShowcaseItem(props: Showcase) {
     const { t } = useTranslation("main");

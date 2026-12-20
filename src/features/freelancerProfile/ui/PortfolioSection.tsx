@@ -4,6 +4,7 @@ import ButtonPill from "@/shared/components/ui/Button/ButtonPill";
 import { useTranslation } from "react-i18next";
 import { Pagination } from "./Pagination";
 import { PortfolioCard } from "./PortfolioCard";
+import "@/shared/i18n/publicProfile";
 
 interface PortfolioSectionProps {
     items?: PortfolioItem[];
@@ -22,7 +23,7 @@ export const PortfolioSection = ({
     onAddProject,
     onOpen,
 }: PortfolioSectionProps) => {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("publicProfile");
 
     return (
         <section className="flex flex-col gap-6">

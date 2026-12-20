@@ -4,6 +4,7 @@ import { IconCheck, IconChecks, IconUser } from "@/shared/components/svg/UiIcons
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import type { ChatListItem } from "../../model/types";
+import "@/shared/i18n/chat";
 
 const ONLINE_WINDOW_MS = 5 * 60 * 1000;
 

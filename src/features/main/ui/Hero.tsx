@@ -1,9 +1,10 @@
 import { Fade } from "@/shared/components/svg/Fade";
-import { Vector } from "@/shared/components/svg/Vector";
 import ButtonGradient from "@/shared/components/ui/Button/ButtonGradient";
 import { useFormatCount, useSiteStats } from "@/features/stats/model/useSiteStats";
 import { useTheme } from "@/utils/useTheme";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/main";
+import DeferredImage from "@/shared/components/ui/DeferredImage";
 
 interface HeroProps {
   handleReg: () => void;
@@ -27,7 +28,13 @@ export default function Hero({ handleReg }: HeroProps) {
   return (
     <section className="relative text-text bg-bg dark:text-text-dark dark:bg-bg-dark overflow-hidden pt-24 md:pt-28">
       <div className="absolute top-0">
-        {isDark ? <Vector fill="#ffffff" /> : <Vector />}
+        <DeferredImage
+          src={isDark ? "/images/decor/hero-lines-white.svg" : "/images/decor/hero-lines.svg"}
+          alt=""
+          width={1920}
+          height={1080}
+          className="max-w-none"
+        />
         <Fade />
       </div>
 
@@ -49,7 +56,9 @@ export default function Hero({ handleReg }: HeroProps) {
           <div className="relative w-full md:w-1/2 flex justify-center md:justify-end">
             <div className="relative">
               <img
-                src="/images/main/hero-woman.png"
+                src="/images/main/hero-woman.webp"
+                width={529}
+                height={472}
                 alt=""
                 className="relative z-10 w-[260px] md:w-[340px] h-auto"
               />

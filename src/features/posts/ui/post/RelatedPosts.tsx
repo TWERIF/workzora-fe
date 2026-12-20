@@ -3,9 +3,10 @@ import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { usePostList } from "../../model/usePosts";
 import { PostCard } from "../PostCard";
+import "@/shared/i18n/blog";
 
 export const RelatedPosts = ({ currentPostId }: { currentPostId: string }) => {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("blog");
     const track = useRef<HTMLDivElement>(null);
     const { data } = usePostList({ page: 1, limit: 8, exclude: currentPostId });
     const posts = data?.data ?? [];

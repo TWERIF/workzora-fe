@@ -3,6 +3,7 @@ import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { LogoGreen } from "../../svg/LogoGreen";
 import FooterMeta from "./FooterMeta";
+import "@/shared/i18n/footer";
 
 type ColumnKey = "freelancer" | "about" | "terms";
 

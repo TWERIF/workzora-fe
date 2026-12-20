@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { formatNumber } from "../model/format";
 import { Balance } from "../model/types";
 import TopUpModal from "./TopUpModal";
+import "@/shared/i18n/finances";
 
 
 export const MainBalanceCard = ({ balance }: { balance: Balance }) => {

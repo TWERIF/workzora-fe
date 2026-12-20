@@ -16,6 +16,7 @@ import WalletBalanceOverview from "./WalletBalanceOverview";
 import HistorySection from "./HistorySection";
 import LinkedCardsSection from "./LinkedCardsSection";
 import WithdrawFundsCard from "./WithdrawFundsCard";
+import "@/shared/i18n/finances";
 
 interface FinancesPageProps {
     userId: string;

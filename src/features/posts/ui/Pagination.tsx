@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import "@/shared/i18n/blog";
 
 interface PaginationProps {
     page: number;
@@ -24,7 +25,7 @@ const getVisiblePages = (page: number, totalPages: number) => {
 };
 
 export const Pagination = ({ page, totalPages, onPageChange }: PaginationProps) => {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("blog");
 
     if (totalPages <= 1) return null;
 

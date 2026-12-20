@@ -22,6 +22,7 @@ import { ChatReviewPrompt } from "../ChatReviewPrompt";
 import Composer from "./Composer";
 import MessageItem from "./MessageItem";
 import { useCosmetics } from "@/features/shop/model/useShop";
+import "@/shared/i18n/chat";
 
 const outlineButton = "h-[40px] rounded-full border border-primary px-5 text-sm text-primary transition-colors hover:bg-primary-10 disabled:opacity-50";
 const fillButton = "h-[40px] rounded-full bg-gradient px-5 text-sm text-white transition-opacity hover:opacity-90 disabled:opacity-50";

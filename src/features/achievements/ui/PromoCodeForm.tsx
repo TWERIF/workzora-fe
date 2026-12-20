@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { useRedeemPromo } from "../model/useAchievements";
+import "@/shared/i18n/achievements";
 
 const ERROR_KEYS: Record<string, string> = {
     PROMO_NOT_FOUND: "promo.errors.notFound",

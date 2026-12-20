@@ -1,6 +1,7 @@
 import { IconCheckSmall } from "@/shared/components/svg/AuthIcons";
 import { useTranslation } from "react-i18next";
 import { PASSWORD_RULES } from "../model/validation";
+import "@/shared/i18n/auth";
 
 export default function PasswordRequirements({ password }: { password: string }) {
     const { t } = useTranslation("auth");

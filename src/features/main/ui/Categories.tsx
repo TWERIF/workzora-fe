@@ -3,6 +3,7 @@ import { useFormatCount, useSiteStats } from "@/features/stats/model/useSiteStat
 import { BgPolygonGreen } from "@/shared/components/svg/BgDecor";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/main";
 
 const VISIBLE_CATEGORIES = 20;
 

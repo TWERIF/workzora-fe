@@ -5,9 +5,10 @@ import { useTranslation } from "react-i18next";
 import { blogTagKey, Post, postPath } from "../model/types";
 import { PostCover } from "./PostCover";
 import { PostMeta } from "./PostMeta";
+import "@/shared/i18n/blog";
 
 export const PostCard = ({ post }: { post: Post }) => {
-    const { t, i18n } = useTranslation("common");
+    const { t, i18n } = useTranslation("blog");
     const tagKey = blogTagKey(post.tag);
 
     return (

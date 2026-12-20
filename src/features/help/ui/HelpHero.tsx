@@ -2,6 +2,7 @@ import IconSearch from "@/shared/components/svg/IconSearch";
 import { useRouter } from "next/router";
 import { useEffect, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/help";
 
 const POPULAR = ["payments", "profile", "project", "arbitration", "proposals"] as const;
 

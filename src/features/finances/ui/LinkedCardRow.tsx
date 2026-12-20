@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { maskedCard } from "../model/format";
 import { LinkedCard } from "../model/types";
 import ActionsMenu from "./ActionsMenu";
+import "@/shared/i18n/finances";
 
 interface LinkedCardRowProps {
     card: LinkedCard;

@@ -10,12 +10,13 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { referralLink } from "../model/referral";
 import { useAffiliate, useAffiliateTransfer } from "../model/useAffiliate";
+import "@/shared/i18n/affiliate";
 
 const STEPS = [
-    { key: "invite", icon: "ph:link-simple", image: "/affiliate/step-1.jpg" },
-    { key: "join", icon: "ph:users-three", image: "/affiliate/step-2.jpg" },
-    { key: "complete", icon: "ph:briefcase", image: "/affiliate/step-3.jpg" },
-    { key: "receive", icon: "ph:money", image: "/affiliate/step-4.jpg" },
+    { key: "invite", icon: "ph:link-simple", image: "/affiliate/step-1.webp" },
+    { key: "join", icon: "ph:users-three", image: "/affiliate/step-2.webp" },
+    { key: "complete", icon: "ph:briefcase", image: "/affiliate/step-3.webp" },
+    { key: "receive", icon: "ph:money", image: "/affiliate/step-4.webp" },
 ] as const;
 
 const usd = (value: number) => `$${value.toFixed(2)}`;
@@ -41,7 +42,7 @@ const Hero = ({ onCopy }: { onCopy: () => void }) => {
                 <span className="absolute bottom-6 left-0 z-20 rounded-[10px] rounded-tr-none bg-[#2FB08A] px-4 py-2 text-xs font-medium text-white shadow-md">
                     {t("hero.tagTransfer")}
                 </span>
-                <Image src="/affiliate/hero.png" alt={t("hero.imageAlt")} fill priority sizes="(max-width: 768px) 90vw, 440px" className="object-contain" />
+                <Image src="/affiliate/hero.webp" alt={t("hero.imageAlt")} fill priority sizes="(max-width: 768px) 90vw, 440px" className="object-contain" />
             </div>
         </section>
     );

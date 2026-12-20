@@ -1,6 +1,7 @@
 import { IconEyeOffLine, IconLockLine, IconUserRound } from "@/shared/components/svg/AuthIcons";
 import { useId, useState, type InputHTMLAttributes } from "react";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/auth";
 
 interface AuthFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "value"> {
     label: string;

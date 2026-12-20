@@ -2,6 +2,7 @@ import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../model/useAuth";
+import "@/shared/i18n/auth";
 
 interface GoogleCredentialResponse {
     credential: string;

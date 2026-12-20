@@ -4,6 +4,8 @@ import { Clock } from "@/shared/components/svg/Clock";
 import { Setting } from "@/shared/components/svg/Setting";
 import { useTheme } from "@/utils/useTheme";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/main";
+import DeferredImage from "@/shared/components/ui/DeferredImage";
 
 function cx(...classes: Array<string | false | undefined>) {
     return classes.filter(Boolean).join(" ");
@@ -41,9 +43,9 @@ export function QualityWorkCard() {
             </div>
 
             <div className="absolute -top-6 right-2 h-16 w-16 sm:h-20 sm:w-20">
-                <img
+                <DeferredImage
                     alt=""
-                    src="/images/main/Check.png"
+                    src="/images/main/Check.webp"
                     className="h-full w-full object-contain drop-shadow-[0_12px_16px_rgba(0,0,0,0.25)]"
                 />
             </div>
@@ -163,7 +165,7 @@ export function BestTalentCard() {
             </div>
 
             {AVATARS.map((avatar, i) => (
-                <img
+                <DeferredImage
                     key={i}
                     src={avatar.src}
                     alt=""
@@ -212,8 +214,8 @@ export function WorkZoraBanner() {
                 </button>
             </div>
 
-            <img
-                src="/images/main/PhoneMain.png"
+            <DeferredImage
+                src="/images/main/PhoneMain.webp"
                 alt=""
                 className="pointer-events-none absolute right-2 -top-8 z-10 w-32 h-[120%] sm:right-4 sm:-top-10 sm:w-44"
             />

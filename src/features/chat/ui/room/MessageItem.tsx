@@ -4,6 +4,7 @@ import { IconUser } from "@/shared/components/svg/UiIcons";
 import { useTranslation } from "react-i18next";
 import type { ChatMessage } from "../../model/types";
 import RichText from "./RichText";
+import "@/shared/i18n/chat";
 
 const IMAGE_EXT = ["jpg", "jpeg", "png", "gif", "webp", "svg", "bmp", "avif"];
 

@@ -1,6 +1,7 @@
 import { Search } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/blog";
 
 const POPULAR_SEARCH_KEYS = [
     "blog.popularSearches.freelance",
@@ -10,7 +11,7 @@ const POPULAR_SEARCH_KEYS = [
 ] as const;
 
 export const BlogHero = ({ onSearch }: { onSearch: (term: string) => void }) => {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("blog");
     const [term, setTerm] = useState("");
 
     const submit = (event: FormEvent<HTMLFormElement>) => {

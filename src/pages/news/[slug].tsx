@@ -13,6 +13,7 @@ import Head from "next/head";
 import { stripHtml } from "@/shared/utils";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/blog";
 
 
 interface PostDetailPageProps {
@@ -22,7 +23,7 @@ interface PostDetailPageProps {
 
 
 const PostDetailPage = ({ initialPost }: PostDetailPageProps) => {
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("blog");
     const router = useRouter();
     const slug = typeof router.query.slug === "string" ? router.query.slug : undefined;
 

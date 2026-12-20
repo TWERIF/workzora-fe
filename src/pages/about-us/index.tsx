@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import PageMeta from "@/shared/components/seo/PageMeta";
+import "@/shared/i18n/about";
 
 export default function AboutUsPage() {
-    const { t } = useTranslation('common');
+    const { t } = useTranslation("about");
 
     useEffect(() => {
         if (!window.location.hash) return;
@@ -25,35 +26,35 @@ export default function AboutUsPage() {
 
                 <section className="bg-bg-header dark:bg-bg-modalDark rounded-20 px-15 py-13 shadow-input dark:shadow-input-dark border border-border">
                     <h1 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient text-transparent bg-clip-text leading-tight">
-                        {t('About.heroTitle')}
+                        {t('heroTitle')}
                     </h1>
                     <p className="leading-relaxed mb-6 text-text dark:text-text-dark">
-                        {t('About.heroDescription')}
+                        {t('heroDescription')}
                     </p>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-border">
                         <div className="p-4 bg-bg dark:bg-bg-dark rounded-20 text-center">
                             <span className="block text-2xl font-bold text-success mb-1">
-                                {t('About.heroCardUsdTitle')}
+                                {t('heroCardUsdTitle')}
                             </span>
                             <span className="text-sm text-text-muted">
-                                {t('About.heroCardUsdText')}
+                                {t('heroCardUsdText')}
                             </span>
                         </div>
                         <div className="p-4 bg-bg dark:bg-bg-dark rounded-20 text-center">
                             <span className="block text-2xl font-bold text-success mb-1">
-                                {t('About.heroCardFeeTitle')}
+                                {t('heroCardFeeTitle')}
                             </span>
                             <span className="text-sm text-text-muted">
-                                {t('About.heroCardFeeText')}
+                                {t('heroCardFeeText')}
                             </span>
                         </div>
                         <div className="p-4 bg-bg dark:bg-bg-dark rounded-20 text-center">
                             <span className="block text-2xl font-bold text-success mb-1">
-                                {t('About.heroCardEscrowTitle')}
+                                {t('heroCardEscrowTitle')}
                             </span>
                             <span className="text-sm text-text-muted">
-                                {t('About.heroCardEscrowText')}
+                                {t('heroCardEscrowText')}
                             </span>
                         </div>
                     </div>
@@ -61,57 +62,57 @@ export default function AboutUsPage() {
 
                 <section className="bg-bg-header dark:bg-bg-modalDark rounded-20 px-15 py-13 shadow-input dark:shadow-input-dark border border-border">
                     <h2 className="text-2xl md:text-3xl font-bold mb-4 text-text dark:text-text-dark">
-                        {t('About.whyTitle')}
+                        {t('whyTitle')}
                     </h2>
                     <div className="space-y-4 leading-relaxed text-text dark:text-text-dark">
-                        <p>{t('About.whyP1')}</p>
-                        <p>{t('About.whyP2')}</p>
-                        <p className="font-semibold text-success">{t('About.whyP3')}</p>
+                        <p>{t('whyP1')}</p>
+                        <p>{t('whyP2')}</p>
+                        <p className="font-semibold text-success">{t('whyP3')}</p>
                     </div>
                 </section>
 
                 <section id="how-it-works" className="bg-bg-header dark:bg-bg-modalDark rounded-20 px-15 py-13 shadow-input dark:shadow-input-dark border border-border">
                     <h2 className="text-2xl md:text-3xl font-bold mb-6 bg-gradient text-transparent bg-clip-text">
-                        {t('About.howTitle')}
+                        {t('howTitle')}
                     </h2>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div>
                             <h3 className="text-xl font-bold mb-4 text-success border-b border-border pb-2">
-                                {t('About.clientTitle')}
+                                {t('clientTitle')}
                             </h3>
                             <ol className="space-y-4">
                                 <li className="bg-bg dark:bg-bg-dark p-4 rounded-20">
-                                    <span className="font-bold block text-text dark:text-text-dark mb-1">1. {t('About.clientStep1Title')}</span>
-                                    <p className="text-sm text-text-muted">{t('About.clientStep1Text')}</p>
+                                    <span className="font-bold block text-text dark:text-text-dark mb-1">1. {t('clientStep1Title')}</span>
+                                    <p className="text-sm text-text-muted">{t('clientStep1Text')}</p>
                                 </li>
                                 <li className="bg-bg dark:bg-bg-dark p-4 rounded-20">
-                                    <span className="font-bold block text-text dark:text-text-dark mb-1">2. {t('About.clientStep2Title')}</span>
-                                    <p className="text-sm text-text-muted">{t('About.clientStep2Text')}</p>
+                                    <span className="font-bold block text-text dark:text-text-dark mb-1">2. {t('clientStep2Title')}</span>
+                                    <p className="text-sm text-text-muted">{t('clientStep2Text')}</p>
                                 </li>
                                 <li className="bg-bg dark:bg-bg-dark p-4 rounded-20">
-                                    <span className="font-bold block text-text dark:text-text-dark mb-1">3. {t('About.clientStep3Title')}</span>
-                                    <p className="text-sm text-text-muted">{t('About.clientStep3Text')}</p>
+                                    <span className="font-bold block text-text dark:text-text-dark mb-1">3. {t('clientStep3Title')}</span>
+                                    <p className="text-sm text-text-muted">{t('clientStep3Text')}</p>
                                 </li>
                             </ol>
                         </div>
 
                         <div>
                             <h3 className="text-xl font-bold mb-4 text-success border-b border-border pb-2">
-                                {t('About.freelancerTitle')}
+                                {t('freelancerTitle')}
                             </h3>
                             <ol className="space-y-4">
                                 <li className="bg-bg dark:bg-bg-dark p-4 rounded-20">
-                                    <span className="font-bold block text-text dark:text-text-dark mb-1">1. {t('About.freelancerStep1Title')}</span>
-                                    <p className="text-sm text-text-muted">{t('About.freelancerStep1Text')}</p>
+                                    <span className="font-bold block text-text dark:text-text-dark mb-1">1. {t('freelancerStep1Title')}</span>
+                                    <p className="text-sm text-text-muted">{t('freelancerStep1Text')}</p>
                                 </li>
                                 <li className="bg-bg dark:bg-bg-dark p-4 rounded-20">
-                                    <span className="font-bold block text-text dark:text-text-dark mb-1">2. {t('About.freelancerStep2Title')}</span>
-                                    <p className="text-sm text-text-muted">{t('About.freelancerStep2Text')}</p>
+                                    <span className="font-bold block text-text dark:text-text-dark mb-1">2. {t('freelancerStep2Title')}</span>
+                                    <p className="text-sm text-text-muted">{t('freelancerStep2Text')}</p>
                                 </li>
                                 <li className="bg-bg dark:bg-bg-dark p-4 rounded-20">
-                                    <span className="font-bold block text-text dark:text-text-dark mb-1">3. {t('About.freelancerStep3Title')}</span>
-                                    <p className="text-sm text-text-muted">{t('About.freelancerStep3Text')}</p>
+                                    <span className="font-bold block text-text dark:text-text-dark mb-1">3. {t('freelancerStep3Title')}</span>
+                                    <p className="text-sm text-text-muted">{t('freelancerStep3Text')}</p>
                                 </li>
                             </ol>
                         </div>
@@ -120,7 +121,7 @@ export default function AboutUsPage() {
 
                 <section id="benefits" className="bg-bg-header dark:bg-bg-modalDark rounded-20 px-15 py-13 shadow-input dark:shadow-input-dark border border-border">
                     <h2 className="text-2xl md:text-3xl font-bold mb-6 text-text dark:text-text-dark">
-                        {t('About.benefitsTitle')}
+                        {t('benefitsTitle')}
                     </h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         {[
@@ -135,10 +136,10 @@ export default function AboutUsPage() {
                                 <span className="text-2xl shrink-0 select-none">{benefit.icon}</span>
                                 <div>
                                     <h4 className="font-bold text-text dark:text-text-dark mb-1">
-                                        {t(`About.benefit${benefit.id}Title`)}
+                                        {t(`benefit${benefit.id}Title`)}
                                     </h4>
                                     <p className="text-sm text-text-muted leading-relaxed">
-                                        {t(`About.benefit${benefit.id}Text`)}
+                                        {t(`benefit${benefit.id}Text`)}
                                     </p>
                                 </div>
                             </div>
@@ -148,48 +149,48 @@ export default function AboutUsPage() {
 
                 <section id="team" className="bg-bg-header dark:bg-bg-modalDark rounded-20 px-15 py-13 shadow-input dark:shadow-input-dark border border-border">
                     <h2 className="text-2xl md:text-3xl font-bold mb-6 text-text dark:text-text-dark">
-                        {t('About.teamTitle')}
+                        {t('teamTitle')}
                     </h2>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                         <div className="p-4 border border-border rounded-20 bg-bg dark:bg-bg-dark">
-                            <h3 className="font-bold text-lg text-text dark:text-text-dark">{t('About.founderName')}</h3>
-                            <span className="text-sm text-success font-medium block mb-2">{t('About.founderRole')}</span>
-                            <p className="text-sm text-text-muted leading-relaxed">{t('About.founderDescription')}</p>
+                            <h3 className="font-bold text-lg text-text dark:text-text-dark">{t('founderName')}</h3>
+                            <span className="text-sm text-success font-medium block mb-2">{t('founderRole')}</span>
+                            <p className="text-sm text-text-muted leading-relaxed">{t('founderDescription')}</p>
                         </div>
                         <div className="p-4 border border-border rounded-20 bg-bg dark:bg-bg-dark">
-                            <h3 className="font-bold text-lg text-text dark:text-text-dark">{t('About.developerName')}</h3>
-                            <span className="text-sm text-success font-medium block mb-2">{t('About.developerRole')}</span>
-                            <p className="text-sm text-text-muted leading-relaxed">{t('About.developerDescription')}</p>
+                            <h3 className="font-bold text-lg text-text dark:text-text-dark">{t('developerName')}</h3>
+                            <span className="text-sm text-success font-medium block mb-2">{t('developerRole')}</span>
+                            <p className="text-sm text-text-muted leading-relaxed">{t('developerDescription')}</p>
                         </div>
                     </div>
 
                     <div className="space-y-3 text-text dark:text-text-dark leading-relaxed border-t border-border pt-4">
-                        <p>{t('About.teamP1')}</p>
-                        <p className="font-semibold text-success">{t('About.teamP2')}</p>
-                        <p>{t('About.teamP3')}</p>
+                        <p>{t('teamP1')}</p>
+                        <p className="font-semibold text-success">{t('teamP2')}</p>
+                        <p>{t('teamP3')}</p>
                     </div>
                 </section>
 
                 <section id="vision" className="bg-bg-header dark:bg-bg-modalDark rounded-20 px-15 py-13 shadow-input dark:shadow-input-dark border border-border">
                     <h2 className="text-2xl md:text-3xl font-bold mb-6 bg-gradient text-transparent bg-clip-text">
-                        {t('About.visionTitle')}
+                        {t('visionTitle')}
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="p-4 bg-bg dark:bg-bg-dark rounded-20 border border-border">
                             <h3 className="font-bold text-lg text-success mb-2">
-                                {t('About.missionTitle')}
+                                {t('missionTitle')}
                             </h3>
                             <p className="text-sm leading-relaxed text-text dark:text-text-dark">
-                                {t('About.missionText')}
+                                {t('missionText')}
                             </p>
                         </div>
                         <div className="p-4 bg-bg dark:bg-bg-dark rounded-20 border border-border">
                             <h3 className="font-bold text-lg text-success mb-2">
-                                {t('About.visionPeriod')}
+                                {t('visionPeriod')}
                             </h3>
                             <p className="text-sm leading-relaxed text-text dark:text-text-dark">
-                                {t('About.visionText')}
+                                {t('visionText')}
                             </p>
                         </div>
                     </div>
@@ -197,21 +198,21 @@ export default function AboutUsPage() {
 
                 <section id="contacts" className="bg-bg-header dark:bg-bg-modalDark rounded-20 px-15 py-13 shadow-input dark:shadow-input-dark border border-border text-center">
                     <h2 className="text-2xl md:text-3xl font-bold mb-2 text-text dark:text-text-dark">
-                        {t('About.ctaTitle')}
+                        {t('ctaTitle')}
                     </h2>
                     <p className="mb-6 text-text-muted leading-relaxed max-w-xl mx-auto">
-                        {t('About.ctaText')}
+                        {t('ctaText')}
                     </p>
 
                     <a
-                        href={`mailto:${t('About.email')}`}
+                        href={`mailto:${t('email')}`}
                         className="inline-block bg-gradient text-white font-semibold px-8 py-3 rounded-20 shadow-input hover:opacity-90 transition-opacity duration-200"
                     >
-                        {t('About.email')}
+                        {t('email')}
                     </a>
 
                     <div className="mt-8 pt-6 border-t border-border text-left text-xs text-text-muted leading-relaxed">
-                        {t('About.legal')}
+                        {t('legal')}
                     </div>
                 </section>
 

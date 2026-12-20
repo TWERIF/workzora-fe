@@ -2,6 +2,8 @@ import ButtonGradient from "@/shared/components/ui/Button/ButtonGradient";
 import { useTheme } from "@/utils/useTheme";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/main";
+import DeferredImage from "@/shared/components/ui/DeferredImage";
 
 interface TrustedFreelancersProps {
     handleReg?: () => void;
@@ -26,27 +28,27 @@ export default function TrustedFreelancers({ handleReg }: TrustedFreelancersProp
             <div className="container mx-auto px-4">
                 <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
                     <div className="relative w-[260px] h-[260px] md:w-[320px] md:h-[320px] shrink-0 mx-auto">
-                        <img
-                            src="/images/main/trusted/freelancer-1.png"
+                        <DeferredImage
+                            src="/images/main/trusted/freelancer-1.webp"
                             alt=""
                             className="absolute top-0 left-0 w-[45%] h-[45%] rounded-full object-cover"
                         />
-                        <img
-                            src="/images/main/trusted/freelancer-2.png"
+                        <DeferredImage
+                            src="/images/main/trusted/freelancer-2.webp"
                             alt=""
                             className="absolute top-0 right-0 w-[45%] h-[45%] rounded-full object-cover"
                         />
-                        <img
-                            src="/images/main/trusted/freelancer-3.png"
+                        <DeferredImage
+                            src="/images/main/trusted/freelancer-3.webp"
                             alt=""
                             className="absolute bottom-0 left-0 w-[45%] h-[45%] rounded-full object-cover"
                         />
-                        <img
-                            src="/images/main/trusted/freelancer-4.png"
+                        <DeferredImage
+                            src="/images/main/trusted/freelancer-4.webp"
                             alt=""
                             className="absolute bottom-0 right-0 w-[45%] h-[45%] rounded-full object-cover"
                         />
-                        <img
+                        <DeferredImage
                             src="/images/main/trusted/star.png"
                             alt=""
                             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[26%] h-[26%]"

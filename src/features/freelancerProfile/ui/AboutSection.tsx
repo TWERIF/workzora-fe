@@ -3,6 +3,7 @@ import ButtonPill from "@/shared/components/ui/Button/ButtonPill";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StatRing } from "./Statring";
+import "@/shared/i18n/publicProfile";
 
 
 interface AboutSectionProps {
@@ -15,7 +16,7 @@ interface AboutSectionProps {
 }
 
 export const AboutSection = ({ user, stats, showRatingPosition = true, ratingPosition, onSaveBio, isSaving }: AboutSectionProps) => {
-    const { t, i18n } = useTranslation("common");
+    const { t, i18n } = useTranslation("publicProfile");
 
     const [isEditing, setIsEditing] = useState(false);
     const [draft, setDraft] = useState("");

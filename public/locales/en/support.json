@@ -1,0 +1,14 @@
+{
+  "title": "Support",
+  "subtitle": "Your requests to the Workzora team and our answers.",
+  "empty": "You have no requests yet.",
+  "newRequest": "Write to support",
+  "open": "Open",
+  "closed": "Closed",
+  "you": "You",
+  "team": "Workzora support",
+  "replyPlaceholder": "Your message",
+  "send": "Send",
+  "select": "Select a request",
+  "sendError": "Could not send the message"
+}

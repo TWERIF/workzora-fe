@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { FAQItem } from "./FAQitem";
 import { useTranslation } from "react-i18next";
-import { Blocks } from "@/shared/components/svg/Blocks";
 import ButtonGradient from "@/shared/components/ui/Button/ButtonGradientSmall";
+import "@/shared/i18n/main";
+import DeferredImage from "@/shared/components/ui/DeferredImage";
 
 export const FAQSection = () => {
     const [openId, setOpenId] = useState<number | null>(null);
@@ -24,10 +25,10 @@ export const FAQSection = () => {
     return (
         <section id="faq" className="bg-bg dark:bg-bg-dark py-16 px-6 relative">
             <div className="absolute top-0 left-0 -z-1">
-                <Blocks />
+                <DeferredImage src="/images/decor/blocks.svg" alt="" width={480} height={554} />
             </div>
             <div className="absolute bottom-0 right-0 -z-1 rotate-180">
-                <Blocks />
+                <DeferredImage src="/images/decor/blocks.svg" alt="" width={480} height={554} />
             </div>
             <div className="max-w-4xl mx-auto">
                 <h2 className="text-3xl md:text-4xl font-bold mb-12 uppercase text-center md:text-left">

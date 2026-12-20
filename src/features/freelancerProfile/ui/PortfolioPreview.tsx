@@ -2,6 +2,7 @@ import type { PortfolioItem } from "@/features/portfolio/model/types";
 import { IconClose } from "@/shared/components/svg/UiIcons";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import "@/shared/i18n/profile";
 
 export default function PortfolioPreview({ item, onClose }: { item: PortfolioItem; onClose: () => void }) {
     const { t } = useTranslation("profile");
