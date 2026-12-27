@@ -97,5 +97,9 @@
       "title": "New referral",
       "text": "Someone joined Workzora with your link."
     }
+  },
+  "announcement": {
+    "close": "Close",
+    "open": "Learn more"
   }
 }
