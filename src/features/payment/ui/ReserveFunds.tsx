@@ -67,7 +67,8 @@ export const ReserveFunds = ({ projectId }: { projectId: string }) => {
 
     if (isProjectLoading || isWalletLoading) return <Loader />;
 
-    const canPay = project && user && project.clientId === user.id && project.status === ProjectStatus.AWAITING_PAYMENT;
+    const ownerId = project?.client?.id ?? project?.clientId;
+    const canPay = project && user && ownerId === user.id && project.status === ProjectStatus.AWAITING_PAYMENT;
 
     if (!canPay) {
         return (
