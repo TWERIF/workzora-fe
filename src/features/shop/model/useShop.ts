@@ -13,8 +13,8 @@ export const useBuyItems = () => {
     const queryClient = useQueryClient();
     return useMutation({
         mutationFn: buyItems,
-        onSuccess: (items) => {
-            queryClient.setQueryData(shopKeys.catalog, items);
+        onSuccess: (result) => {
+            queryClient.setQueryData(shopKeys.catalog, result.items);
             queryClient.invalidateQueries({ queryKey: walletKeys.all });
             queryClient.invalidateQueries({ queryKey: ["shop", "cosmetics"] });
         },
