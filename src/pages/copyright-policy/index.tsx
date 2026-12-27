@@ -59,7 +59,7 @@ export default function CopyrightPolicyPage() {
     return (
         <main className="min-h-screen bg-bg text-text dark:bg-bg-dark dark:text-text-dark">
             <PageMeta page="copyrightPolicy" />
-            <div className="mx-auto max-w-5xl px-6 py-16 md:py-24">
+            <div className="mx-auto max-w-5xl px-6 pb-16 pt-32 md:pb-24 lg:pt-[140px]">
                 <header className="mb-14 max-w-2xl">
                     <div className="mb-4 flex items-center gap-3">
                         <span className="h-[3px] w-10 rounded-full bg-gradient" />
@@ -77,7 +77,7 @@ export default function CopyrightPolicyPage() {
 
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-[220px_1fr]">
                     <aside className="order-first lg:order-none">
-                        <nav className="lg:sticky lg:top-24">
+                        <nav className="lg:sticky lg:top-[128px]">
                             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.1em] text-muted dark:text-text-dark/50">
                                 {t("toc.heading")}
                             </p>

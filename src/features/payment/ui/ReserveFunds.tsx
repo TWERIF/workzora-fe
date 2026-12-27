@@ -72,7 +72,7 @@ export const ReserveFunds = ({ projectId }: { projectId: string }) => {
 
     if (!canPay) {
         return (
-            <section className="mx-auto flex w-full max-w-[1280px] flex-col items-start gap-4 px-4 py-24 sm:px-6">
+            <section className="mx-auto flex w-full max-w-[1280px] flex-col items-start gap-4 px-4 pt-32 pb-24 sm:px-6">
                 <h1 className="text-[25px] font-bold text-text dark:text-text-dark">{t("reserve.unavailableTitle")}</h1>
                 <p className="text-text-muted">{t("reserve.unavailable")}</p>
                 {project && (
@@ -85,7 +85,7 @@ export const ReserveFunds = ({ projectId }: { projectId: string }) => {
     }
 
     return (
-        <section className="mx-auto flex w-full max-w-[1280px] flex-col items-center justify-between gap-8 px-4 py-24 sm:px-6 lg:flex-row lg:items-start">
+        <section className="mx-auto flex w-full max-w-[1280px] flex-col items-center justify-between gap-8 px-4 pt-32 pb-24 sm:px-6 lg:flex-row lg:items-start">
             <div className="flex w-full flex-1 flex-col gap-6">
                 <div>
                     <h1 className="text-[25px] font-bold text-text dark:text-text-dark">{t("title")}</h1>

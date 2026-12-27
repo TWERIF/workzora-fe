@@ -10,7 +10,7 @@ export const update = async (id: string, body: Partial<Project>) => {
   return res.data;
 };
 export const create = async (body: CreateProjectDto) => {
-  const res = await $api.post("/projects", body);
+  const res = await $api.post<Project>("/projects", body);
   return res.data;
 };
 export const deleteProject = async (id: string) => {
@@ -36,6 +36,11 @@ export const toAwaitingPayment = async (data: { id: string; freelancerId: string
   });
   return res.data;
 };
+export const closeProject = async (id: string) => {
+  const res = await $api.patch(`/projects/${id}/closed`);
+  return res.data;
+};
+
 export const toCompleted = async (data: { id: string; }) => {
   const res = await $api.patch(`/projects/${data.id}/completed`);
   return res.data;

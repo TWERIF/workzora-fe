@@ -34,6 +34,12 @@
   },
   "toast": {
     "success_created": "Project posted successfully",
-    "error_creating": "Could not post the project. Please try again."
+    "error_creating": "Could not post the project. Please try again.",
+    "success_offer": "The offer was sent to the freelancer"
+  },
+  "offer": {
+    "banner": "Private offer for",
+    "hint": "The project will not appear in the public search; only this freelancer can see and accept it.",
+    "makePublic": "Publish for everyone"
   }
 }

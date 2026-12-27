@@ -49,7 +49,7 @@ export default function TopFreelancers() {
     };
 
     return (
-        <div className="mx-auto w-full max-w-[1424px] px-4 pb-24 pt-24 text-main-100 sm:px-8">
+        <div className="mx-auto w-full max-w-[1424px] px-4 pb-24 pt-32 text-main-100 sm:px-8">
             <PageMeta page="freelancers" />
             <Breadcrumbs />
 

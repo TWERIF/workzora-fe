@@ -90,7 +90,7 @@ function Section({ id, icon: Icon, title, children }: SectionProps) {
     return (
         <section
             id={id}
-            className="scroll-mt-24 rounded-20 border border-border bg-bg-header p-15 py-13 shadow-input dark:border-border dark:bg-bg-modalDark dark:shadow-input-dark"
+            className="scroll-mt-[136px] rounded-20 border border-border bg-bg-header p-15 py-13 shadow-input dark:border-border dark:bg-bg-modalDark dark:shadow-input-dark"
         >
             <div className="flex items-start gap-4">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient text-white">
@@ -152,7 +152,7 @@ export default function FeesPage() {
     return (
         <div className="min-h-screen bg-bg dark:bg-bg-dark">
             <PageMeta page="fees" />
-            <div className="mx-auto max-w-5xl px-6 py-16 md:px-10">
+            <div className="mx-auto max-w-5xl px-6 pb-16 pt-32 md:px-10 lg:pt-[140px]">
                 <header className="mb-10">
                     <p className="text-xs font-semibold uppercase tracking-widest text-success">
                         {t('fees.hero.eyebrow')}
@@ -204,7 +204,7 @@ export default function FeesPage() {
 
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-[200px_1fr]">
                     <nav className="hidden lg:block">
-                        <ul className="sticky top-8 space-y-1 border-l border-border pl-4 text-sm dark:border-border">
+                        <ul className="sticky top-[128px] space-y-1 border-l border-border pl-4 text-sm dark:border-border">
                             {navItems.map((item) => (
                                 <li key={item.id}>
                                     <a

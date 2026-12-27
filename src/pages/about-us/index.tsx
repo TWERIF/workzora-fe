@@ -20,7 +20,7 @@ export default function AboutUsPage() {
     }, []);
 
     return (
-        <main id="about-us" className="min-h-screen bg-bg dark:bg-bg-dark text-text dark:text-text-dark transition-colors duration-300 py-13 px-15 md:py-20">
+        <main id="about-us" className="min-h-screen bg-bg dark:bg-bg-dark text-text dark:text-text-dark transition-colors duration-300 pt-32 pb-13 px-15 md:pb-20 lg:pt-[140px]">
             <PageMeta page="aboutUs" />
             <div className="max-w-4xl mx-auto space-y-8">
 
@@ -71,7 +71,7 @@ export default function AboutUsPage() {
                     </div>
                 </section>
 
-                <section id="how-it-works" className="bg-bg-header dark:bg-bg-modalDark rounded-20 px-15 py-13 shadow-input dark:shadow-input-dark border border-border">
+                <section id="how-it-works" className="scroll-mt-[136px] bg-bg-header dark:bg-bg-modalDark rounded-20 px-15 py-13 shadow-input dark:shadow-input-dark border border-border">
                     <h2 className="text-2xl md:text-3xl font-bold mb-6 bg-gradient text-transparent bg-clip-text">
                         {t('howTitle')}
                     </h2>

@@ -8,7 +8,7 @@ export default function TermsPage() {
     const sectionKeys = Array.from({ length: 16 }, (_, i) => String(i + 1));
 
     return (
-        <main className="min-h-screen bg-bg dark:bg-bg-dark text-text dark:text-text-dark transition-colors duration-200 ease-in-out py-12 px-4 sm:px-6 lg:px-8">
+        <main className="min-h-screen bg-bg dark:bg-bg-dark text-text dark:text-text-dark transition-colors duration-200 ease-in-out pt-32 pb-12 lg:pt-[140px] px-4 sm:px-6 lg:px-8">
             <PageMeta page="terms" />
             <div className="max-w-6xl mx-auto">
 
@@ -24,7 +24,7 @@ export default function TermsPage() {
 
                 <div className="lg:grid lg:grid-cols-4 lg:gap-8 items-start">
 
-                    <aside className="hidden lg:block lg:col-span-1 sticky top-6 bg-bg-header dark:bg-bg-modalDark shadow-input dark:shadow-input-dark rounded-20 p-5 border border-border/20">
+                    <aside className="hidden lg:block lg:col-span-1 sticky top-[128px] bg-bg-header dark:bg-bg-modalDark shadow-input dark:shadow-input-dark rounded-20 p-5 border border-border/20">
                         <h2 className="text-xs font-bold uppercase tracking-wider text-text-muted mb-4 px-2">
                             Зміст документа
                         </h2>

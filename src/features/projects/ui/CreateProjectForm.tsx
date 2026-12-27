@@ -1,12 +1,15 @@
 "use client";
 
 import { useForm } from "@tanstack/react-form";
+import Link from "next/link";
+import { useRouter } from "next/router";
 import type { ComponentType, SVGProps } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { useAuth } from "@/features/auth/model/useAuth";
+import { useUser } from "@/features/users/model/useUsers";
 
 import TipTapEditor from "@/shared/components/ui/TipTapEditor";
 
@@ -29,6 +32,8 @@ interface Currency {
 const USD: Currency = { code: "USD", symbol: "$", Flag: UsFlagIcon };
 const CURRENCIES: Currency[] = [USD];
 
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 function FieldError({ message }: { message?: string }) {
     if (!message) return null;
     return (
@@ -45,6 +50,11 @@ export default function CreateProjectForm() {
 
     const { createMutation } = useProjects();
     const { user } = useAuth();
+    const router = useRouter();
+    const freelancerParam = typeof router.query.freelancerId === "string" ? router.query.freelancerId : undefined;
+    const invitedId = freelancerParam && UUID_PATTERN.test(freelancerParam) ? freelancerParam : undefined;
+    const { data: invited } = useUser(invitedId);
+    const invitedName = invited ? `${invited.firstName ?? ""} ${invited.lastName ?? ""}`.trim() || invited.username : "";
 
     const [currencyCode, setCurrencyCode] = useState(USD.code);
     const currency = CURRENCIES.find((item) => item.code === currencyCode) ?? USD;
@@ -69,11 +79,12 @@ export default function CreateProjectForm() {
             }
 
             try {
-                await createMutation.mutateAsync(result.data);
+                const created = await createMutation.mutateAsync({ ...result.data, invitedFreelancerId: invited ? invitedId : undefined });
 
-                toast.success(t("toast.success_created"));
+                toast.success(t(invited ? "toast.success_offer" : "toast.success_created"));
 
                 form.reset();
+                if (invited && created?.id) void router.push(`/activeProjects/discussion/${created.id}`);
             } catch {
                 toast.error(t("toast.error_creating"));
             }
@@ -93,6 +104,21 @@ export default function CreateProjectForm() {
                 <h1 className="mb-8 text-3xl font-bold text-text dark:text-text-dark sm:text-[40px] sm:leading-tight">
                     {t("form.heading")}
                 </h1>
+
+                {invited && (
+                    <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-20 border border-success/40 bg-success/10 px-5 py-4 text-sm text-text dark:text-text-dark">
+                        <span>
+                            {t("offer.banner")}{" "}
+                            <Link href={`/public-profile/${invited.id}`} className="font-semibold text-success hover:underline">
+                                {invitedName}
+                            </Link>
+                            . {t("offer.hint")}
+                        </span>
+                        <Link href="/create-project" className="text-xs text-text-muted underline hover:text-success">
+                            {t("offer.makePublic")}
+                        </Link>
+                    </div>
+                )}
 
                 <div className="space-y-6">
                     <form.Field

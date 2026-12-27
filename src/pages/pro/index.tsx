@@ -16,7 +16,7 @@ export default function ProPage() {
         <meta name="description" content={t("hero.description")} />
       </Head>
 
-      <div className="py-16 min-h-screen bg-white dark:bg-bg-dark">
+      <div className="pt-32 pb-16 lg:pt-[140px] min-h-screen bg-white dark:bg-bg-dark">
         <ProHero />
         <ProFeatures />
         <ProPricing />

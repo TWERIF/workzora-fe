@@ -57,7 +57,7 @@ export const QuickActionsCard = ({ profileId, profileRole, primary }: QuickActio
     const chatHref = relation?.sharedProjectId ? `/chats/${relation.sharedProjectId}` : undefined;
     const defaultPrimary =
         profileRole === "freelancer"
-            ? { label: t("profile.header.offerJob"), href: `/create-project` }
+            ? { label: t("profile.header.offerJob"), href: `/create-project?freelancerId=${profileId}` }
             : { label: t("profile.header.viewProjects"), href: "#profile-active" };
     const action = primary === null ? null : primary ?? defaultPrimary;
     const canUsePrimary = profileRole !== "freelancer" || !user || user.role === "client";

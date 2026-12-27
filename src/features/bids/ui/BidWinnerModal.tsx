@@ -7,13 +7,17 @@ interface BidWinnerModalProps {
     onClose: () => void;
     onConfirm: () => void;
     isLoading?: boolean;
+    freelancerName?: string;
+    freelancerUsername?: string;
 }
 
 export const BidWinnerModal: React.FC<BidWinnerModalProps> = ({
     isOpen,
     onClose,
     onConfirm,
-    isLoading
+    isLoading,
+    freelancerName,
+    freelancerUsername
 }) => {
     const { t } = useTranslation("discussion");
     if (!isOpen) return null;
@@ -21,9 +25,11 @@ export const BidWinnerModal: React.FC<BidWinnerModalProps> = ({
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
             <div className="bg-white dark:bg-bg-modalDark rounded-20 p-6 shadow-input dark:shadow-input-dark max-w-md w-full border border-border dark:border-gray-700">
-                <h2 className="text-xl font-bold text-text dark:text-text-dark mb-6 text-center">
-                    {t("winnerModal.title")}
+                <h2 className="text-xl font-bold text-text dark:text-text-dark mb-2 text-center">
+                    {freelancerName ? t("winnerModal.titleWithName", { name: freelancerName }) : t("winnerModal.title")}
                 </h2>
+                {freelancerUsername && <p className="mb-2 text-center text-sm text-success">@{freelancerUsername}</p>}
+                <p className="mb-6 text-center text-sm text-text-muted">{t("winnerModal.hint")}</p>
                 <div className="flex gap-4 justify-center">
                     <button
                         onClick={onClose}

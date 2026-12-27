@@ -23,6 +23,8 @@ const KNOWN_KEYS = new Set([
     "affiliateReward",
     "achievementUnlocked",
     "referralJoined",
+    "newPost",
+    "projectInvitation",
 ]);
 
 const TIME_STEPS: [Intl.RelativeTimeFormatUnit, number][] = [

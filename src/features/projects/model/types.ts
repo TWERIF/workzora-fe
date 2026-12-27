@@ -27,6 +27,7 @@ export interface Project {
   completedAt?: string | null;
   isUrgent?: boolean;
   isFeatured?: boolean;
+  invitedFreelancerId?: string | null;
 }
 
 export interface MyProjectsPage {
@@ -49,6 +50,7 @@ export interface CreateProjectDto {
   tags?: string[];
   price: number;
   isUrgent?: boolean;
+  invitedFreelancerId?: string;
 }
 
 export interface FindProjectsParams {

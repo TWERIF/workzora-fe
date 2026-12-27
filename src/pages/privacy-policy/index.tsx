@@ -8,7 +8,7 @@ export default function PrivacyPolicyPage() {
     const { t } = useTranslation("privacy"); 
 
     return (
-        <main className="min-h-screen bg-bg dark:bg-bg-dark py-10 px-15 sm:px-6 lg:px-8 transition-colors duration-300">
+        <main className="min-h-screen bg-bg dark:bg-bg-dark pt-32 pb-10 lg:pt-[140px] px-15 sm:px-6 lg:px-8 transition-colors duration-300">
             <PageMeta page="privacyPolicy" />
             <div className="max-w-4xl mx-auto bg-bg-header dark:bg-bg-modalDark rounded-20 p-5 sm:p-12 shadow-input dark:shadow-input-dark transition-all duration-300">
 

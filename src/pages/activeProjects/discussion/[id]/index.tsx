@@ -4,7 +4,10 @@ import BidForm from "@/features/bids/ui/BidForm";
 import { BidList } from "@/features/bids/ui/BidList";
 import CategoryThumb from "@/features/categories/ui/CategoryThumb";
 import { Project, ProjectStatus } from "@/features/projects/model/types";
-import { projectQueries, useProjects } from "@/features/projects/model/useProjects";
+import { projectKeys, projectQueries, useProjects } from "@/features/projects/model/useProjects";
+import ConfirmModal from "@/shared/components/ui/ConfirmModal";
+import { useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 import ProjectTextBlock from "@/features/translation/ui/ProjectTextBlock";
 import { detectContentLocale, LOCALES } from "@/shared/components/seo/site";
 import Breadcrumbs, { BreadcrumbItem } from "@/shared/components/ui/BreadCrumbs";
@@ -104,7 +107,9 @@ export default function Discussion() {
 
     const { t } = useTranslation("common");
     const { user, isLoading: isAuthLoading } = useAuth();
-    const { project, isLoadingProjectData } = useProjects(id);
+    const { project, isLoadingProjectData, closeMutation } = useProjects(id);
+    const queryClient = useQueryClient();
+    const [isCloseConfirmOpen, setIsCloseConfirmOpen] = useState(false);
     const isGuest = !isAuthLoading && !user;
     const { t: tDiscussion } = useTranslation("discussion");
 
@@ -128,6 +133,17 @@ export default function Discussion() {
 
     const description = stripHtml(project.description).slice(0, 160);
     const isOpen = project.status === ProjectStatus.OPEN;
+    const isOwner = Boolean(user && user.id === (project.client?.id ?? project.clientId));
+    const canClose = isOwner && (project.status === ProjectStatus.OPEN || project.status === ProjectStatus.AWAITING_PAYMENT);
+    const closeProject = () =>
+        closeMutation.mutate(project.id, {
+            onSuccess: () => {
+                setIsCloseConfirmOpen(false);
+                toast.success(tDiscussion("close.success"));
+                void queryClient.invalidateQueries({ queryKey: projectKeys.one(project.id) });
+            },
+            onError: () => toast.error(tDiscussion("close.error")),
+        });
     const time = getRelativeTime(project.createdAt);
     const posted = `${t("projects.singleProject.posted") || "Posted"}: ${time.days ?? ""} ${time.days ? (time.days > 1 ? t("projects.singleProject.days") : t("projects.singleProject.day")) : ""
         } ${time.hours}${t("projects.singleProject.hour") || "h"} ${t("projects.singleProject.ago") || "ago"}`;
@@ -139,6 +155,7 @@ export default function Discussion() {
                 <meta key="description" name="description" content={description} />
                 <meta key="og:title" property="og:title" content={project.title} />
                 <meta key="og:description" property="og:description" content={description} />
+                {project.invitedFreelancerId && <meta key="robots" name="robots" content="noindex, nofollow" />}
             </Head>
             <div className="w-[90%] max-w-[1200px] mx-auto pt-28 lg:pt-[130px]">
                 <Breadcrumbs customItems={breadcrumbs} />
@@ -155,6 +172,12 @@ export default function Discussion() {
                             ))}
                         </section>
 
+                        {project.invitedFreelancerId && (
+                            <p className="mt-6 rounded-20 border border-success/40 bg-success/10 p-4 text-sm text-text dark:text-text-dark">
+                                {tDiscussion("privateOffer")}
+                            </p>
+                        )}
+
                         {isOpen ? (
                             <Can roles={["freelancer"]}>
                                 <BottomActionBar
@@ -165,7 +188,7 @@ export default function Discussion() {
                             </Can>
                         ) : (
                             <p className="mt-8 rounded-20 border border-border bg-white p-4 text-sm text-text-muted dark:border-gray-700 dark:bg-bg-modalDark">
-                                {tDiscussion("notAccepting")}
+                                {tDiscussion(project.status === ProjectStatus.CLOSED ? "notAcceptingClosed" : "notAccepting")}
                             </p>
                         )}
 
@@ -179,6 +202,30 @@ export default function Discussion() {
                         )}
 
                         {isGuest && isOpen && <GuestBidsCard project={project} />}
+
+                        {canClose && (
+                            <div className="mt-6 flex justify-end">
+                                <button
+                                    type="button"
+                                    onClick={() => setIsCloseConfirmOpen(true)}
+                                    title={tDiscussion("close.hint")}
+                                    className="rounded-full border border-status-danger/40 px-6 py-2.5 text-sm font-medium text-status-danger transition-colors hover:bg-status-danger hover:text-white"
+                                >
+                                    {tDiscussion("close.button")}
+                                </button>
+                            </div>
+                        )}
+
+                        <ConfirmModal
+                            isOpen={isCloseConfirmOpen}
+                            title={tDiscussion("close.title")}
+                            description={tDiscussion("close.description")}
+                            confirmLabel={tDiscussion("close.button")}
+                            danger
+                            isLoading={closeMutation.isPending}
+                            onConfirm={closeProject}
+                            onClose={() => setIsCloseConfirmOpen(false)}
+                        />
                     </article>
 
                     {project.client && <ClientSidebar client={project.client} />}

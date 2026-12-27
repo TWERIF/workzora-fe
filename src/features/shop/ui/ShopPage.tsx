@@ -114,7 +114,7 @@ export const ShopPage = () => {
 
     return (
         <div className="min-h-screen bg-white dark:bg-bg-dark">
-            <main className="mx-auto w-full max-w-[1280px] px-4 py-24 sm:px-6">
+            <main className="mx-auto w-full max-w-[1280px] px-4 pt-32 pb-24 sm:px-6">
                 <Breadcrumbs />
                 <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_290px] lg:items-start">
                     <div className="flex min-w-0 flex-col gap-8">
@@ -228,7 +228,7 @@ export const ShopPage = () => {
                         ))}
                     </div>
 
-                    <aside className="flex flex-col gap-3 lg:sticky lg:top-24">
+                    <aside className="flex flex-col gap-3 lg:sticky lg:top-[112px]">
                         <section className="rounded-3xl bg-surface p-5 dark:bg-input-dark">
                             <div className="mb-3 flex items-center justify-between">
                                 <p className="font-medium text-text dark:text-text-dark">{t("cart.title")}</p>

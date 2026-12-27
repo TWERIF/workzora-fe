@@ -1,5 +1,4 @@
 import ArrowUpRightIcon from "@/shared/components/svg/Profile/ArrowUpRightIcon";
-import GiftIcon from "@/shared/components/svg/Profile/GiftIcon";
 import RocketIcon from "@/shared/components/svg/Profile/RocketIcon";
 import SettingsIcon from "@/shared/components/svg/Profile/SettingsIcon";
 import ShoppingBagIcon from "@/shared/components/svg/Profile/ShoppingBagIcon";
@@ -21,7 +20,6 @@ const cards: InfoCard[] = [
     { key: "advertising", icon: <Icon icon="hugeicons:megaphone-01" width={24} height={24} className="text-white" />, href: "/coming-soon" },
     { key: "settings", icon: <SettingsIcon />, href: "/profile/settings" },
     { key: "affiliate", icon: <Icon icon="ph:users-three" width={24} height={24} className="text-white" />, href: "/affiliate" },
-    { key: "bonuses", icon: <GiftIcon />, href: "/profile/achievements" },
 ];
 
 export const ProfileInfoCards = () => {

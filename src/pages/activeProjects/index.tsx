@@ -45,7 +45,7 @@ function ActiveProjectsContent() {
 
   return (
     <div className="min-h-[100dvh] bg-bg dark:bg-bg-dark">
-      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-8">
+      <div className="mx-auto max-w-6xl px-4 pt-32 pb-24 sm:px-8">
         <Breadcrumbs />
 
         <h1 className="mb-6 text-3xl font-bold text-text dark:text-text-dark">

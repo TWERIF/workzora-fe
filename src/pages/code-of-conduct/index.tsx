@@ -97,7 +97,7 @@ export default function CodeOfConduct({
         <div className="min-h-screen bg-bg text-text dark:bg-bg-dark dark:text-text-dark">
             <PageMeta page="codeOfConduct" />
             <header className="border-b border-border/60 bg-bg-header dark:border-white/10 dark:bg-bg-dark">
-                <div className="mx-auto max-w-5xl px-6 py-13 sm:px-15">
+                <div className="mx-auto max-w-5xl px-6 pb-13 pt-32 sm:px-15 lg:pt-[140px]">
                     <div className="h-1 w-14 rounded-full bg-gradient" aria-hidden="true" />
                     <h1 className="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">
                         {t("meta.title")}
@@ -129,7 +129,7 @@ export default function CodeOfConduct({
                     </nav>
                 </details>
 
-                <nav aria-label={t("toc.label")} className="sticky top-10 hidden w-64 shrink-0 lg:block">
+                <nav aria-label={t("toc.label")} className="sticky top-[128px] hidden w-64 shrink-0 lg:block">
                     <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted">
                         {t("toc.label")}
                     </p>
@@ -266,7 +266,7 @@ function Section({ id, sectionRefs, eyebrow, title, Icon, accent = "success", ch
             ref={(el: HTMLElement | null) => {
                 sectionRefs.current[id] = el;
             }}
-            className="scroll-mt-10 rounded-20 border border-border/60 bg-bg-header p-6 shadow-input dark:border-white/10 dark:bg-bg-modalDark dark:shadow-input-dark sm:p-8"
+            className="scroll-mt-[136px] rounded-20 border border-border/60 bg-bg-header p-6 shadow-input dark:border-white/10 dark:bg-bg-modalDark dark:shadow-input-dark sm:p-8"
         >
             <div className="flex items-start gap-4">
                 <span

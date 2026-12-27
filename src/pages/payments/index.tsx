@@ -11,7 +11,7 @@ export default function PaymentsHistoryPage() {
 
 
     return (
-        <main className="min-h-screen bg-bg dark:bg-bg-dark text-text dark:text-text-dark transition-colors duration-300 py-13 px-15 md:py-20">
+        <main className="min-h-screen bg-bg dark:bg-bg-dark text-text dark:text-text-dark transition-colors duration-300 pt-32 pb-13 px-15 md:pb-20 lg:pt-[140px]">
             <div className="max-w-5xl mx-auto space-y-8">
                 <div className="bg-bg-header dark:bg-bg-modalDark rounded-20 px-15 py-13 shadow-input dark:shadow-input-dark border border-border">
                     <h1 className="text-2xl md:text-3xl font-bold bg-gradient text-transparent bg-clip-text pb-1">

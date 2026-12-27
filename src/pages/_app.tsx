@@ -1,5 +1,6 @@
 import ReferralCapture from '@/features/affiliate/ui/ReferralCapture';
 import PreferredLocaleSync from "@/features/users/ui/PreferredLocaleSync";
+import NotificationSound from '@/features/notifications/ui/NotificationSound';
 import Hotjar from '@/features/analytics/ui/Hotjar';
 import VisitTracker from '@/features/analytics/ui/VisitTracker';
 import Footer from '@/shared/components/ui/Footer/Footer';
@@ -80,6 +81,7 @@ function App({ Component, pageProps }: AppProps<AppPageProps>) {
               <VisitTracker />
               <ReferralCapture />
               <PreferredLocaleSync />
+              <NotificationSound />
             </Layout>
           </I18nextProvider>
         </ThemeProvider>

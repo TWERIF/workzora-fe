@@ -13,6 +13,7 @@ export const toReviewCard = (review: ProjectReview): Review => ({
     date: formatReviewDate(review.createdAt),
     text: review.text,
     authorName: review.author?.name ?? "",
+    authorId: review.author?.id ?? review.authorId,
     authorAvatarUrl: review.author?.avatarUrl ?? undefined,
     aboutClient: review.authorRole === "freelancer",
     response: review.response ?? null,

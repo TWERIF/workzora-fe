@@ -1,4 +1,7 @@
+import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
+import placeHolderAvatar from "../../../../public/images/avatar_placeholder.png";
 import { useTranslation } from "react-i18next";
 import { RatingStars } from "./RatingStars";
 import "@/shared/i18n/publicProfile";
@@ -17,6 +20,7 @@ export interface Review {
     date: string;
     text: string;
     authorName: string;
+    authorId?: string;
     authorAvatarUrl?: string;
     criteria: ReviewCriteria;
     aboutClient?: boolean;
@@ -113,14 +117,25 @@ export const ReviewCard = ({ review, ownerName, canRespond, onRespond }: ReviewC
                 )}
 
                 <div className="flex items-center justify-between gap-4">
-                    <div className="flex min-w-0 items-center gap-3">
-                        <div className="size-[38px] shrink-0 overflow-hidden rounded-full bg-gradient">
-                            {review.authorAvatarUrl && (
-                                <img src={review.authorAvatarUrl} alt={review.authorName} className="h-full w-full object-cover" />
-                            )}
+                    {review.authorId ? (
+                        <Link
+                            href={`/public-profile/${review.authorId}`}
+                            title={t("profile.reviews.openAuthor")}
+                            className="group flex min-w-0 items-center gap-3"
+                        >
+                            <span className="relative size-[38px] shrink-0 overflow-hidden rounded-full bg-main-5">
+                                <Image src={review.authorAvatarUrl || placeHolderAvatar} alt={review.authorName} fill sizes="38px" className="object-cover" />
+                            </span>
+                            <span className="truncate text-sm font-medium text-text group-hover:text-primary group-hover:underline dark:text-text-dark">{review.authorName}</span>
+                        </Link>
+                    ) : (
+                        <div className="flex min-w-0 items-center gap-3">
+                            <span className="relative size-[38px] shrink-0 overflow-hidden rounded-full bg-main-5">
+                                <Image src={review.authorAvatarUrl || placeHolderAvatar} alt={review.authorName} fill sizes="38px" className="object-cover" />
+                            </span>
+                            <span className="truncate text-sm text-text dark:text-text-dark">{review.authorName}</span>
                         </div>
-                        <span className="truncate text-sm text-text dark:text-text-dark">{review.authorName}</span>
-                    </div>
+                    )}
                     {canRespond && !review.response && !isWriting && (
                         <button type="button" onClick={() => setIsWriting(true)} className="shrink-0 text-sm text-success hover:underline">
                             {t("profile.reviews.responseToReview")}

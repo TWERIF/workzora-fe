@@ -1,6 +1,6 @@
 import { retryUnlessNotFound } from "@/shared/utils/prefetch";
 import { queryOptions, useMutation, useQuery } from "@tanstack/react-query";
-import {
+import { closeProject,
   create,
   deleteProject,
   findAllProjects,
@@ -73,6 +73,10 @@ export const useProjects = (id?: string) => {
     mutationFn: (data: { id: string }) => toCompleted(data),
   });
 
+  const closeMutation = useMutation({
+    mutationFn: (projectId: string) => closeProject(projectId),
+  });
+
   const { data: topProjects } = useQuery({
     queryFn: getTopProjects,
     queryKey: projectKeys.topProjects,
@@ -94,7 +98,8 @@ export const useProjects = (id?: string) => {
     updateMutation,
     deleteMutation,
     toAwaitingPaymentMutation,
-    toCompletedMutation
+    toCompletedMutation,
+    closeMutation,
   };
 };
 

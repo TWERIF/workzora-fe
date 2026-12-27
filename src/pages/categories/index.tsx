@@ -49,7 +49,7 @@ export default function FindWorkPage() {
     const totalPages = data ? Math.max(1, Math.ceil(data.total / LIMIT)) : 1;
 
     return (
-        <div className="bg-bg dark:bg-bg-dark min-h-screen px-16 py-24 transition-colors duration-200">
+        <div className="bg-bg dark:bg-bg-dark min-h-screen px-16 pt-32 pb-24 transition-colors duration-200">
             <PageMeta page="categories" />
             <Breadcrumbs />
 

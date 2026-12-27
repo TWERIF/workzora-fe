@@ -1,11 +1,15 @@
 import { useAuth } from '@/features/auth/model/useAuth';
 import { Project, ProjectStatus } from '@/features/projects/model/types';
-import { useProjects } from '@/features/projects/model/useProjects';
+import { projectKeys, useProjects } from '@/features/projects/model/useProjects';
+import { useQueryClient } from '@tanstack/react-query';
+import { useRouter } from 'next/router';
 import React, { useState } from 'react';
+import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { Bid as BidType } from '../model/types';
 import { useProjectBids } from '../model/useBids';
-import { Bid } from './Bid';
+import { useCosmetics } from '@/features/shop/model/useShop';
+import { Bid, bidAuthorName } from './Bid';
 import { BidWinnerModal } from './BidWinnerModal';
 import "@/shared/i18n/discussion";
 
@@ -19,8 +23,11 @@ export const BidList: React.FC<BidListProps> = ({ project }) => {
     const { t } = useTranslation("discussion");
 
     const { toAwaitingPaymentMutation } = useProjects(project.id);
+    const queryClient = useQueryClient();
+    const router = useRouter();
 
     const [selectedBid, setSelectedBid] = useState<BidType | null>(null);
+    const { data: cosmeticsMap } = useCosmetics((bids.data ?? []).map((bid) => bid.userId));
 
     const isOwner = user?.id === project.client.id;
     const isProjectOpen = project.status === ProjectStatus.OPEN;
@@ -39,8 +46,15 @@ export const BidList: React.FC<BidListProps> = ({ project }) => {
             freelancerId: selectedBid.userId,
         }, {
             onSuccess: () => {
+                const name = bidAuthorName(selectedBid);
                 setSelectedBid(null);
-            }
+                void queryClient.invalidateQueries({ queryKey: projectKeys.one(project.id) });
+                toast.success(t("winnerModal.success", { name }), {
+                    description: t("winnerModal.successHint"),
+                    action: { label: t("winnerModal.goToChat"), onClick: () => void router.push(`/chats/${project.id}`) },
+                });
+            },
+            onError: () => toast.error(t("winnerModal.error")),
         });
     };
 
@@ -67,6 +81,7 @@ export const BidList: React.FC<BidListProps> = ({ project }) => {
                         onClick={() => handleBidClick(bid)}
                         isClickable={isOwner && isProjectOpen}
                         isInactive={isInactive}
+                        cosmetics={cosmeticsMap?.[bid.userId]}
                     />
                 );
             })}
@@ -76,6 +91,8 @@ export const BidList: React.FC<BidListProps> = ({ project }) => {
                 onClose={() => setSelectedBid(null)}
                 onConfirm={handleConfirmWinner}
                 isLoading={toAwaitingPaymentMutation.isPending}
+                freelancerName={selectedBid ? bidAuthorName(selectedBid) : ""}
+                freelancerUsername={selectedBid?.user?.username}
             />
         </div>
     );

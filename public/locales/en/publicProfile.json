@@ -47,6 +47,7 @@
     },
     "reviews": {
       "title": "Reviews",
+      "openAuthor": "Open the reviewer's profile",
       "responseToReview": "Response to review",
       "criteria": {
         "quality": "Quality",

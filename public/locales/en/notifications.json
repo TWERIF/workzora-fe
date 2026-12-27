@@ -25,6 +25,14 @@
       "title": "New proposals on your project",
       "text": "Freelancers are sending proposals for “{{project}}”."
     },
+    "newPost": {
+      "title": "New article on the WorkZora blog",
+      "text": "“{{title}}”. Click to read it."
+    },
+    "projectInvitation": {
+      "title": "You received a private offer",
+      "text": "A client offered you the project “{{project}}”. Open it and send your proposal."
+    },
     "freelancerSelected": {
       "title": "You were chosen for a project",
       "text": "The client chose you for “{{project}}”. Work starts once the payment is reserved."

@@ -53,7 +53,7 @@ export default function FAQPage() {
     const { t } = useTranslation("faq");
 
     return (
-        <main className="min-h-screen bg-bg dark:bg-bg-dark text-text dark:text-text-dark transition-colors duration-300 py-13 px-15 md:py-20">
+        <main className="min-h-screen bg-bg dark:bg-bg-dark text-text dark:text-text-dark transition-colors duration-300 pt-32 pb-13 px-15 md:pb-20 lg:pt-[140px]">
             <PageMeta page="faq" />
             <div className="max-w-3xl mx-auto space-y-12">
 

@@ -49,6 +49,7 @@
     },
     "reviews": {
       "title": "Відгуки",
+      "openAuthor": "Відкрити профіль автора відгуку",
       "responseToReview": "Відповісти на відгук",
       "criteria": {
         "quality": "Якість",

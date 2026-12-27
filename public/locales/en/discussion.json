@@ -3,6 +3,7 @@
   "bids": "bids",
   "closeForm": "Close form",
   "bidOnProject": "Bid on the project",
+  "privateOffer": "This is a private offer: only the client and the invited freelancer can see it.",
   "notAccepting": "This project no longer accepts proposals: a freelancer has been chosen.",
   "projectId": "Project ID: {{id}}",
   "status": {
@@ -28,12 +29,28 @@
   },
   "winnerModal": {
     "title": "Choose this freelancer as the performer?",
+    "titleWithName": "Choose {{name}} as the freelancer?",
+    "hint": "The project will wait for payment and other proposals become inactive.",
+    "success": "Freelancer chosen: {{name}}",
+    "successHint": "We notified the freelancer. Reserve the budget in the project chat to start the work.",
+    "goToChat": "Open chat",
+    "error": "Could not choose the freelancer, please try again",
     "yes": "Yes",
     "no": "No"
   },
   "bid": {
     "rates_one": "{{count}} rating",
-    "rates_other": "{{count}} ratings"
+    "rates_other": "{{count}} ratings",
+    "term_one": "Delivery: {{count}} day",
+    "term_other": "Delivery: {{count}} days",
+    "tooltips": {
+      "profile": "Open the freelancer's profile",
+      "payment": "Paid through the WorkZora safe deal in USDT",
+      "rating": "Average rating from reviews",
+      "price": "The price the freelancer offers",
+      "term": "Days the freelancer needs to deliver",
+      "choose": "Click to choose this freelancer"
+    }
   },
   "proposals_one": "{{count}} proposal",
   "proposals_other": "{{count}} proposals",
@@ -47,5 +64,14 @@
     "title": "Project not found",
     "subtitle": "It may have been removed or the link is incorrect.",
     "back": "Browse projects"
-  }
+  },
+  "close": {
+    "button": "Close project",
+    "hint": "Unpublish the project, no new proposals will be accepted",
+    "title": "Close the project?",
+    "description": "The project disappears from the search and stops accepting proposals. Only a project without reserved funds can be closed.",
+    "success": "The project was closed",
+    "error": "Could not close the project"
+  },
+  "notAcceptingClosed": "The client closed this project, it no longer accepts proposals."
 }
