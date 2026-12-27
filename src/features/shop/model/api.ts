@@ -31,7 +31,13 @@ export interface Cosmetics {
 
 export const getShop = async () => (await $api.get<ShopItem[]>("/rewards/shop")).data;
 
-export const buyItems = async (itemIds: string[]) => (await $api.post<ShopItem[]>("/rewards/shop/buy", { itemIds })).data;
+export interface PurchaseResult {
+    orderId: string;
+    total: number;
+    items: ShopItem[];
+}
+
+export const buyItems = async (itemIds: string[]) => (await $api.post<PurchaseResult>("/rewards/shop/buy", { itemIds })).data;
 
 export const equipItem = async (data: { itemId: string; equipped: boolean }) =>
     (await $api.patch<ShopItem[]>("/rewards/shop/equip", data)).data;

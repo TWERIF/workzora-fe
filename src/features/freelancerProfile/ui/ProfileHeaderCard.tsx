@@ -70,7 +70,11 @@ export const ProfileHeaderCard = ({ user, isPro = false, isTop10 = false }: Prof
                 cosmetics?.background ? "pt-[136px] sm:pt-[136px]" : ""
             }`}
         >
-            {cosmetics?.background && <ProfileCover background={cosmetics.background} className="absolute inset-x-0 top-0 h-[112px]" />}
+            {cosmetics?.background && (
+                <div className="absolute inset-x-0 top-0 h-[112px]">
+                    <ProfileCover background={cosmetics.background} className="size-full" />
+                </div>
+            )}
             <AvatarFrame frame={cosmetics?.frame} className="size-[153px] shrink-0">
                 <div className="relative size-[153px] overflow-hidden rounded-full">
                     <Image src={avatar} alt={fullName} fill sizes="153px" className="object-cover" />
