@@ -1,7 +1,7 @@
 import { Eye, FileText, Flame, Star, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
-import { Project } from "../model/types";
+import { Project, ProjectStatus } from "../model/types";
 import "@/shared/i18n/findWork";
 
 const formatDate = (date: Date | string) => {
@@ -13,18 +13,24 @@ const formatDate = (date: Date | string) => {
 export default function ProjectCard({ project }: { project: Project }) {
     const { t } = useTranslation("findWork");
     const tags = project.tags?.length ? project.tags : project.categories?.map((c) => c.title) ?? [];
+    const isOpen = !project.status || project.status === ProjectStatus.OPEN;
 
     return (
         <article className="relative rounded-20 border border-border bg-bg-header px-15 py-13 transition-colors duration-200 hover:border-primary dark:border-border/20 dark:bg-bg-modalDark">
-            {(project.isFeatured || project.isUrgent) && (
+            {(!isOpen || project.isFeatured || project.isUrgent) && (
                 <div className="mb-2 flex flex-wrap gap-1.5">
+                    {!isOpen && (
+                        <span className="rounded-md bg-main-5 px-2 py-0.5 text-[11px] font-medium text-text-light dark:bg-white/10 dark:text-text-muted">
+                            {t(`findWork.status.${project.status}`)}
+                        </span>
+                    )}
                     {project.isFeatured && (
                         <span className="flex items-center gap-1 rounded-md bg-status-warningSoft px-2 py-0.5 text-[11px] font-medium text-status-warning">
                             <Star size={12} fill="currentColor" />
                             {t("findWork.featured")}
                         </span>
                     )}
-                    {project.isUrgent && (
+                    {isOpen && project.isUrgent && (
                         <span className="flex items-center gap-1 rounded-md bg-primary-10 px-2 py-0.5 text-[11px] font-medium text-primary">
                             <Flame size={12} />
                             {t("findWork.asap")}

@@ -3,7 +3,7 @@ import { useProjectBids } from "@/features/bids/model/useBids";
 import BidForm from "@/features/bids/ui/BidForm";
 import { BidList } from "@/features/bids/ui/BidList";
 import CategoryThumb from "@/features/categories/ui/CategoryThumb";
-import { Project } from "@/features/projects/model/types";
+import { Project, ProjectStatus } from "@/features/projects/model/types";
 import { projectQueries, useProjects } from "@/features/projects/model/useProjects";
 import ProjectTextBlock from "@/features/translation/ui/ProjectTextBlock";
 import { detectContentLocale, LOCALES } from "@/shared/components/seo/site";
@@ -106,6 +106,7 @@ export default function Discussion() {
     const { user, isLoading: isAuthLoading } = useAuth();
     const { project, isLoadingProjectData } = useProjects(id);
     const isGuest = !isAuthLoading && !user;
+    const { t: tDiscussion } = useTranslation("discussion");
 
     if (isLoadingProjectData) return <Loader />;
 
@@ -126,6 +127,7 @@ export default function Discussion() {
     ];
 
     const description = stripHtml(project.description).slice(0, 160);
+    const isOpen = project.status === ProjectStatus.OPEN;
     const time = getRelativeTime(project.createdAt);
     const posted = `${t("projects.singleProject.posted") || "Posted"}: ${time.days ?? ""} ${time.days ? (time.days > 1 ? t("projects.singleProject.days") : t("projects.singleProject.day")) : ""
         } ${time.hours}${t("projects.singleProject.hour") || "h"} ${t("projects.singleProject.ago") || "ago"}`;
@@ -153,15 +155,21 @@ export default function Discussion() {
                             ))}
                         </section>
 
-                        <Can roles={["freelancer"]}>
-                            <BottomActionBar
-                                project={project}
-                                isFormOpen={isBidFormOpen}
-                                onToggleForm={() => setIsBidFormOpen((prev) => !prev)}
-                            />
-                        </Can>
+                        {isOpen ? (
+                            <Can roles={["freelancer"]}>
+                                <BottomActionBar
+                                    project={project}
+                                    isFormOpen={isBidFormOpen}
+                                    onToggleForm={() => setIsBidFormOpen((prev) => !prev)}
+                                />
+                            </Can>
+                        ) : (
+                            <p className="mt-8 rounded-20 border border-border bg-white p-4 text-sm text-text-muted dark:border-gray-700 dark:bg-bg-modalDark">
+                                {tDiscussion("notAccepting")}
+                            </p>
+                        )}
 
-                        {user && (
+                        {user && isOpen && (
                             <BidForm
                                 projectId={project.id}
                                 projectPrice={project.price}
@@ -170,7 +178,7 @@ export default function Discussion() {
                             />
                         )}
 
-                        {isGuest && <GuestBidsCard project={project} />}
+                        {isGuest && isOpen && <GuestBidsCard project={project} />}
                     </article>
 
                     {project.client && <ClientSidebar client={project.client} />}

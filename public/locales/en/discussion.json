@@ -3,6 +3,7 @@
   "bids": "bids",
   "closeForm": "Close form",
   "bidOnProject": "Bid on the project",
+  "notAccepting": "This project no longer accepts proposals: a freelancer has been chosen.",
   "projectId": "Project ID: {{id}}",
   "status": {
     "open": "Open",

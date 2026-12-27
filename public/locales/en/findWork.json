@@ -20,6 +20,13 @@
     "clearAll": "Clear all filters",
     "featured": "Featured project",
     "asap": "ASAP",
+    "status": {
+      "open": "Open",
+      "awaiting_payment": "Freelancer chosen",
+      "in_progress": "In progress",
+      "completed": "Completed",
+      "closed": "Closed"
+    },
     "topTitle": "Top projects"
   }
 }
