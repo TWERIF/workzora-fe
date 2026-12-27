@@ -34,7 +34,10 @@ function ActiveProjectCard({ project }: { project: ClientProject }) {
                 </div>
                 <Price value={project.price} />
             </div>
-            <p className="mt-3 line-clamp-2 break-words text-sm leading-6 text-main-50">{project.description}</p>
+            <div
+                className="mt-3 line-clamp-3 break-words text-sm leading-6 text-main-50 [&_a]:text-primary [&_em]:italic [&_h2]:font-semibold [&_h3]:font-semibold [&_li]:my-0 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-0 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5"
+                dangerouslySetInnerHTML={{ __html: project.description }}
+            />
             {tags.length > 0 && (
                 <ul className="mt-3 flex flex-wrap gap-2">
                     {tags.slice(0, 5).map((tag) => (
