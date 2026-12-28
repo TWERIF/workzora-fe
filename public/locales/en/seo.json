@@ -51,6 +51,10 @@
     "title": "Code of conduct",
     "description": "How clients and freelancers work together on Workzora."
   },
+  "sanctionsPolicy": {
+    "title": "Violations and Sanctions Rules",
+    "description": "Which sanctions WorkZora applies for rule violations, interim measures during a review and how to appeal a sanction."
+  },
   "copyrightPolicy": {
     "title": "Copyright policy",
     "description": "Copyright rules for content on Workzora."

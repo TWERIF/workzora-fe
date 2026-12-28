@@ -20,6 +20,7 @@ const STATIC_PATHS = [
     "/privacy-policy",
     "/terms-and-conditions",
     "/code-of-conduct",
+    "/sanctions-policy",
     "/copyright-policy",
 ];
 

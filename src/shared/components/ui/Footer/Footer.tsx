@@ -32,6 +32,7 @@ export default function Footer() {
       `/terms-and-conditions`,
       `/copyright-policy`,
       `/code-of-conduct`,
+      `/sanctions-policy`,
       `/fees`,
     ],
   };
