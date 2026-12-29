@@ -6,6 +6,8 @@ import CategoryThumb from "@/features/categories/ui/CategoryThumb";
 import { Project, ProjectStatus } from "@/features/projects/model/types";
 import { projectKeys, projectQueries, useProjects } from "@/features/projects/model/useProjects";
 import ConfirmModal from "@/shared/components/ui/ConfirmModal";
+import ProjectTermEditor from "@/features/projects/ui/ProjectTermEditor";
+import ProjectAttachments from "@/features/projects/ui/ProjectAttachments";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import ProjectTextBlock from "@/features/translation/ui/ProjectTextBlock";
@@ -166,6 +168,8 @@ export default function Discussion() {
                             <ProjectTextBlock project={project} meta={<ProjectMeta project={project} postedText={posted} />} />
                         </section>
 
+                        <ProjectAttachments attachments={project.attachments} />
+
                         <section className="flex flex-wrap gap-2 mt-8">
                             {project.categories.map((item) => (
                                 <CategoryThumb key={item.id} title={item.title} />
@@ -196,12 +200,15 @@ export default function Discussion() {
                             <BidForm
                                 projectId={project.id}
                                 projectPrice={project.price}
+                                projectTime={project.time}
                                 isOpen={isBidFormOpen}
                                 onClose={() => setIsBidFormOpen(false)}
                             />
                         )}
 
                         {isGuest && isOpen && <GuestBidsCard project={project} />}
+
+                        {isOwner && isOpen && <ProjectTermEditor project={project} />}
 
                         {canClose && (
                             <div className="mt-6 flex justify-end">

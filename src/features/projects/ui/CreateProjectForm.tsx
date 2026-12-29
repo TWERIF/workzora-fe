@@ -21,6 +21,8 @@ import ChevronDownIcon from "@/shared/components/svg/ChevronDownIcon";
 import UsFlagIcon from "@/shared/components/svg/UsFlagIcon";
 import { fieldClass, groupFieldClass, labelClass } from "../model/fieldStyles";
 import ProjectBriefChecklist from "./ProjectBriefChecklist";
+import ProjectAttachmentsField from "./ProjectAttachmentsField";
+import type { ProjectAttachment } from "../model/types";
 import "@/shared/i18n/createProject";
 
 interface Currency {
@@ -57,6 +59,7 @@ export default function CreateProjectForm() {
     const invitedName = invited ? `${invited.firstName ?? ""} ${invited.lastName ?? ""}`.trim() || invited.username : "";
 
     const [currencyCode, setCurrencyCode] = useState(USD.code);
+    const [attachments, setAttachments] = useState<ProjectAttachment[]>([]);
     const currency = CURRENCIES.find((item) => item.code === currencyCode) ?? USD;
 
     const form = useForm({
@@ -65,6 +68,7 @@ export default function CreateProjectForm() {
             description: "",
             price: 0,
             categories: [] as string[],
+            time: 7,
             isUrgent: false as boolean,
         } satisfies FormValues,
 
@@ -79,11 +83,12 @@ export default function CreateProjectForm() {
             }
 
             try {
-                const created = await createMutation.mutateAsync({ ...result.data, invitedFreelancerId: invited ? invitedId : undefined });
+                const created = await createMutation.mutateAsync({ ...result.data, attachments, invitedFreelancerId: invited ? invitedId : undefined });
 
                 toast.success(t(invited ? "toast.success_offer" : "toast.success_created"));
 
                 form.reset();
+                setAttachments([]);
                 if (invited && created?.id) void router.push(`/activeProjects/discussion/${created.id}`);
             } catch {
                 toast.error(t("toast.error_creating"));
@@ -224,6 +229,45 @@ export default function CreateProjectForm() {
                     </div>
 
                     <form.Field
+                        name="time"
+                        validators={{
+                            onChange: ({ value }) => {
+                                const res = schema.shape.time.safeParse(value);
+                                return res.success ? undefined : tError(res.error.issues[0]?.message);
+                            },
+                        }}
+                        children={(field) => {
+                            const error = field.state.meta.errors[0];
+                            return (
+                                <div className="sm:max-w-[50%] sm:pr-1.5">
+                                    <label htmlFor={field.name} className={labelClass}>
+                                        {t("form.time_label")}
+                                    </label>
+                                    <div className={groupFieldClass(Boolean(error))}>
+                                        <input
+                                            id={field.name}
+                                            type="text"
+                                            inputMode="numeric"
+                                            value={field.state.value === 0 ? "" : field.state.value}
+                                            onBlur={field.handleBlur}
+                                            onChange={(e) => {
+                                                const onlyDigits = e.target.value.replace(/\D/g, "").slice(0, 3);
+                                                field.handleChange(onlyDigits ? parseInt(onlyDigits, 10) : 0);
+                                            }}
+                                            aria-invalid={Boolean(error)}
+                                            className="min-w-0 flex-1 bg-transparent px-4 text-sm outline-none"
+                                        />
+                                        <span className="flex shrink-0 items-center border-l border-inherit px-4 text-sm text-text-muted">
+                                            {t("form.time_unit")}
+                                        </span>
+                                    </div>
+                                    {error ? <FieldError message={error} /> : <p className="mt-2 text-xs text-text-muted">{t("form.time_hint")}</p>}
+                                </div>
+                            );
+                        }}
+                    />
+
+                    <form.Field
                         name="categories"
                         validators={{
                             onChange: ({ value }) => {
@@ -266,6 +310,8 @@ export default function CreateProjectForm() {
                             );
                         }}
                     />
+
+                    <ProjectAttachmentsField value={attachments} onChange={setAttachments} />
 
                     <form.Field
                         name="isUrgent"

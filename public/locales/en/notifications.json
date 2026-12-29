@@ -29,6 +29,10 @@
       "title": "New article on the WorkZora blog",
       "text": "“{{title}}”. Click to read it."
     },
+    "proActivated": {
+      "title": "WorkZora Pro is active",
+      "text": "Pro is active for 30 days. Thank you for being with us!"
+    },
     "projectInvitation": {
       "title": "You received a private offer",
       "text": "A client offered you the project “{{project}}”. Open it and send your proposal."

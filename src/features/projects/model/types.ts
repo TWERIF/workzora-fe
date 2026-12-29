@@ -6,6 +6,13 @@ export interface Category {
   description: string;
 }
 
+export interface ProjectAttachment {
+  url: string;
+  name: string;
+  size: number;
+  type: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -28,6 +35,7 @@ export interface Project {
   isUrgent?: boolean;
   isFeatured?: boolean;
   invitedFreelancerId?: string | null;
+  attachments?: ProjectAttachment[];
 }
 
 export interface MyProjectsPage {
@@ -51,6 +59,8 @@ export interface CreateProjectDto {
   price: number;
   isUrgent?: boolean;
   invitedFreelancerId?: string;
+  time?: number;
+  attachments?: ProjectAttachment[];
 }
 
 export interface FindProjectsParams {

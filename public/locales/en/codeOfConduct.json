@@ -51,6 +51,8 @@
         "temporary account suspension",
         "permanent account ban with no right to restoration in cases of serious or repeated violations"
       ],
+      "rulesLead": "Sanction levels, durations and appeals are described in the ",
+      "rulesLink": "Violations and Sanctions Rules",
       "note": "The measure applied depends on the nature, severity, and recurrence of the violation."
     },
     "report": {

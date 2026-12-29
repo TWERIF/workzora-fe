@@ -38,6 +38,8 @@ export type TransactionType =
     | "bonus_admin"
     | "balance_admin"
     | "shop_purchase"
+    | "pro_subscription"
+    | "pro_refund"
     | "shop_refund";
 
 export type TransactionKind = "balance" | "bonus" | "affiliate";

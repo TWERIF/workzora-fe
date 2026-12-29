@@ -24,7 +24,7 @@ export default function ProHero() {
             {t("hero.description")}
           </p>
 
-          <ButtonGradient text={t("hero.cta")} />
+          <ButtonGradient text={t("hero.cta")} onClick={() => document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" })} />
         </div>
 
         <div className="relative mx-auto flex w-full max-w-[520px] items-center justify-center">

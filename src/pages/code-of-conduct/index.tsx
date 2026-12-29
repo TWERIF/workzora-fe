@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
+import Link from "next/link";
 import PageMeta from "@/shared/components/seo/PageMeta";
 import "@/shared/i18n/codeOfConduct";
 
@@ -212,6 +213,12 @@ export default function CodeOfConduct({
                         <p className="text-text/90 dark:text-text-dark/90">{t("sections.sanctions.lead")}</p>
                         <BulletList items={toArray(t("sections.sanctions.items", { returnObjects: true }))} />
                         <p className="mt-4 text-sm text-muted">{t("sections.sanctions.note")}</p>
+                        <p className="mt-3 text-sm text-muted">
+                            {t("sections.sanctions.rulesLead")}
+                            <Link href="/sanctions-policy" className="font-medium text-success hover:underline">
+                                {t("sections.sanctions.rulesLink")}
+                            </Link>
+                        </p>
                     </Section>
 
                     <Section

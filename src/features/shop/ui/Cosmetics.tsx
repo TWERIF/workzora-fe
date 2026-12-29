@@ -14,9 +14,9 @@ const HIGHLIGHT_STYLES: Record<string, string> = {
     highlight_purple: "text-[#C026D3]",
 };
 
-const GLOW_STYLES: Record<string, string> = {
-    glow_purple: "text-white [text-shadow:0_0_6px_#C026D3,0_0_14px_#C026D3]",
-    glow_red: "text-white [text-shadow:0_0_6px_#EF4444,0_0_14px_#EF4444]",
+const GLOW_STYLES: Record<string, { color: string; shadow: string }> = {
+    glow_purple: { color: "text-[#C026D3] dark:text-white", shadow: "[text-shadow:0_0_6px_#C026D3,0_0_14px_#C026D3]" },
+    glow_red: { color: "text-[#EF4444] dark:text-white", shadow: "[text-shadow:0_0_6px_#EF4444,0_0_14px_#EF4444]" },
 };
 
 export const AvatarFrame = ({ frame, children, className = "" }: { frame?: EquippedItem; children: ReactNode; className?: string }) => (
@@ -51,7 +51,8 @@ export const RoleTag = ({ role }: { role?: EquippedItem }) => {
 
 export const StyledName = ({ cosmetics, children, className = "" }: { cosmetics?: Cosmetics; children: ReactNode; className?: string }) => {
     const highlight = cosmetics?.name_highlight ? HIGHLIGHT_STYLES[cosmetics.name_highlight.code] ?? "" : "";
-    const glow = cosmetics?.name_glow ? GLOW_STYLES[cosmetics.name_glow.code] ?? "" : "";
+    const glowStyle = cosmetics?.name_glow ? GLOW_STYLES[cosmetics.name_glow.code] : undefined;
+    const glow = glowStyle ? (highlight ? glowStyle.shadow : `${glowStyle.color} ${glowStyle.shadow}`) : "";
     return <span className={`${className} ${highlight} ${glow}`.trim()}>{children}</span>;
 };
 
