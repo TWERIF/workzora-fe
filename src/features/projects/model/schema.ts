@@ -8,6 +8,7 @@ export const schema = z.object({
         .array(z.string())
         .min(1, "createProject.validation.select_at_least_one_category")
         .max(3, "createProject.validation.max_3_categories"),
+    time: z.coerce.number().int().min(1, "createProject.validation.time_range").max(365, "createProject.validation.time_range"),
     isUrgent: z.boolean(),
 });
 

@@ -8,6 +8,9 @@
     "heading": "Create Project",
     "title_label": "Project title*",
     "title_placeholder": "Example: CRM System Development",
+    "time_label": "Delivery time*",
+    "time_unit": "days",
+    "time_hint": "How many days the freelancer has for the work. You can change it until a freelancer is chosen.",
     "price_label": "Budget*",
     "price_hint": "Enter the maximum amount you are willing to pay.",
     "currency_label": "Currency",
@@ -41,5 +44,15 @@
     "banner": "Private offer for",
     "hint": "The project will not appear in the public search; only this freelancer can see and accept it.",
     "makePublic": "Publish for everyone"
+  },
+  "attachments": {
+    "label": "Files and images",
+    "add": "Add files",
+    "uploading": "Uploading...",
+    "hint": "Up to {{max}} files, 20 MB each: images, PDF, Office documents, TXT, ZIP, RAR.",
+    "remove": "Remove file",
+    "tooMany": "You can add up to {{max}} files",
+    "tooBig": "The file “{{name}}” is larger than 20 MB",
+    "uploadError": "Could not upload “{{name}}”"
   }
 }

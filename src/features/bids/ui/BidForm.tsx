@@ -11,6 +11,7 @@ import { useCreateBid, useUpdateBid } from "../model/useBids";
 interface BidFormProps {
     projectId: string;
     projectPrice: number;
+    projectTime?: number | null;
     isOpen: boolean;
     onClose: () => void;
     initialData?: {
@@ -22,7 +23,7 @@ interface BidFormProps {
     onSuccess?: () => void;
 }
 
-export default function BidForm({ projectId, projectPrice, isOpen, onClose, initialData, onSuccess }: BidFormProps) {
+export default function BidForm({ projectId, projectPrice, projectTime, isOpen, onClose, initialData, onSuccess }: BidFormProps) {
     const { t } = useTranslation("common");
 
     const createMutation = useCreateBid();
@@ -34,7 +35,7 @@ export default function BidForm({ projectId, projectPrice, isOpen, onClose, init
     const form = useForm({
         defaultValues: {
             price: initialData?.price || projectPrice,
-            time: initialData?.time || 1,
+            time: initialData?.time || projectTime || 1,
             description: initialData?.description || "",
         } satisfies BidFormValues,
 

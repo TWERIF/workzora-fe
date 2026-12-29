@@ -1,5 +1,12 @@
-import ButtonGradient from "@/shared/components/ui/Button/ButtonGradient";
+import { isAxiosError } from "axios";
+import { useRouter } from "next/router";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
+import { useAuth } from "@/features/auth/model/useAuth";
+import ButtonGradient from "@/shared/components/ui/Button/ButtonGradient";
+import ConfirmModal from "@/shared/components/ui/ConfirmModal";
+import { useProStatus, useSubscribePro } from "../model/usePro";
 import CheckIcon from "./icons/pro/CheckIcon";
 import "@/shared/i18n/pro";
 
@@ -56,10 +63,41 @@ function PlanFeatureRow({
 }
 
 export default function ProPricing() {
-  const { t } = useTranslation("pro");
+  const { t, i18n } = useTranslation("pro");
+  const router = useRouter();
+  const { user } = useAuth();
+  const { data: status } = useProStatus(Boolean(user));
+  const subscribe = useSubscribePro();
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+  const activeUntil = status?.isPro && status.proUntil ? new Date(status.proUntil).toLocaleDateString(i18n.language === "uk" ? "uk-UA" : "en-US") : null;
+
+  const openConfirm = () => {
+    if (!user) {
+      void router.push(`/login?next=${encodeURIComponent("/pro#pricing")}`);
+      return;
+    }
+    setIsConfirmOpen(true);
+  };
+
+  const confirm = () =>
+    subscribe.mutate(undefined, {
+      onSuccess: () => {
+        setIsConfirmOpen(false);
+        toast.success(t("purchase.success"));
+      },
+      onError: (error) => {
+        setIsConfirmOpen(false);
+        const code = isAxiosError(error) ? (error.response?.data as { code?: string } | undefined)?.code : undefined;
+        if (code === "INSUFFICIENT_BALANCE") {
+          toast.error(t("purchase.insufficient"), { action: { label: t("purchase.topUp"), onClick: () => void router.push("/payment-data") } });
+          return;
+        }
+        toast.error(t("purchase.error"));
+      },
+    });
 
   return (
-    <section className="mx-auto max-w-[1600px] px-4 pb-16 pt-4 md:px-10 md:pb-24">
+    <section id="pricing" className="mx-auto max-w-[1600px] scroll-mt-[136px] px-4 pb-16 pt-4 md:px-10 md:pb-24">
       <h2 className="text-center text-[26px] font-bold text-text dark:text-text-dark md:text-[36px]">
         {t("pricing.title")}
       </h2>
@@ -126,8 +164,26 @@ export default function ProPricing() {
           </ul>
 
           <div className="mt-8">
-            <ButtonGradient text={t("pricing.cta")} className="w-full" />
+            {activeUntil && (
+              <p className="mb-3 text-center text-sm font-medium text-success">{t("purchase.activeUntil", { date: activeUntil })}</p>
+            )}
+            <ButtonGradient
+              text={activeUntil ? t("purchase.extend") : t("pricing.cta")}
+              className="w-full"
+              onClick={openConfirm}
+              disabled={subscribe.isPending}
+            />
+            <p className="mt-3 text-center text-xs text-text-light dark:text-text-muted">{t("purchase.note")}</p>
           </div>
+          <ConfirmModal
+            isOpen={isConfirmOpen}
+            title={t("purchase.confirmTitle")}
+            description={t("purchase.confirmDescription")}
+            confirmLabel={t("purchase.confirm")}
+            isLoading={subscribe.isPending}
+            onConfirm={confirm}
+            onClose={() => setIsConfirmOpen(false)}
+          />
         </div>
       </div>
     </section>

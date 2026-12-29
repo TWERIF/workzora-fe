@@ -17,7 +17,12 @@ export const ProjectMeta = ({ project, postedText }: { project: Project; postedT
             </span>
             <span>•</span>
             <span className="lowercase">{postedText}</span>
-            <span>•</span>
+            {Boolean(project.time) && (
+                <>
+                    <span>•</span>
+                    <span>{t("term.inline", { count: Number(project.time) })}</span>
+                </>
+            )}
         </div>
     );
 };

@@ -260,6 +260,7 @@
       "specify_budget": "Specify the budget",
       "select_at_least_one_category": "Select at least one category",
       "max_3_categories": "You can select up to 3 categories",
+      "time_range": "Enter a term from 1 to 365 days",
       "max_budget": "The budget should not exceed $20,000"
     },
     "toast": {

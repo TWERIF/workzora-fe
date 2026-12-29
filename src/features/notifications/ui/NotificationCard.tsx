@@ -25,6 +25,7 @@ const KNOWN_KEYS = new Set([
     "referralJoined",
     "newPost",
     "projectInvitation",
+    "proActivated",
 ]);
 
 const TIME_STEPS: [Intl.RelativeTimeFormatUnit, number][] = [

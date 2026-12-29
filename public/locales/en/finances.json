@@ -140,6 +140,8 @@
       "bonus_admin": "Correction by support",
       "balance_admin": "Correction by support",
       "shop_purchase": "Store purchase",
+      "pro_subscription": "Pro subscription",
+      "pro_refund": "Pro refund",
       "shop_refund": "Store refund"
     },
     "error": "Failed to load history. Try refreshing the page.",

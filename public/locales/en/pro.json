@@ -75,5 +75,17 @@
       "visibilityTools": "Visibility tools",
       "priorityAccess": "Priority access to new features"
     }
+  },
+  "purchase": {
+    "activeUntil": "Pro is active until {{date}}",
+    "extend": "Extend for 30 days",
+    "note": "Paid from your main balance. $5 for 30 days, no automatic renewal.",
+    "confirmTitle": "Get WorkZora Pro?",
+    "confirmDescription": "$5 will be charged from your main balance. Pro lasts 30 days; if it is already active, the period is extended.",
+    "confirm": "Pay $5",
+    "success": "Pro is activated",
+    "insufficient": "Not enough funds on your balance",
+    "topUp": "Top up",
+    "error": "Could not activate Pro"
   }
 }

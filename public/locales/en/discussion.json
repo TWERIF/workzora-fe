@@ -73,5 +73,24 @@
     "success": "The project was closed",
     "error": "Could not close the project"
   },
-  "notAcceptingClosed": "The client closed this project, it no longer accepts proposals."
+  "notAcceptingClosed": "The client closed this project, it no longer accepts proposals.",
+  "term": {
+    "label": "Delivery time",
+    "unit": "days",
+    "notSet": "not set",
+    "change": "Change",
+    "hint": "You can change the term until a freelancer is chosen",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "The term was updated",
+    "error": "Could not change the term",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "inline_one": "term {{count}} day",
+    "inline_other": "term {{count}} days"
+  },
+  "attachments": {
+    "title": "Attachments",
+    "download": "Open or download"
+  }
 }

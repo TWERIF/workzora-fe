@@ -27,7 +27,7 @@ export const ProBanner = ({ title, description, cta, href, onUpgrade }: ProBanne
             </div>
 
             <ButtonPill
-                href={href}
+                href={href ?? (onUpgrade ? undefined : "/pro#pricing")}
                 onClick={onUpgrade}
                 text={cta ?? t("pro.cta")}
                 icon={

@@ -1,5 +1,5 @@
 import { $api } from "@/shared/components/http";
-import { CreateProjectDto, FindProjectsParams, MyProjectsPage, PaginatedProjects, Project } from "./types";
+import { ProjectAttachment, CreateProjectDto, FindProjectsParams, MyProjectsPage, PaginatedProjects, Project } from "./types";
 
 export const getTopProjects = async (): Promise<Project[]> => {
   const res = await $api.get<Project[]>("/projects/topProjects");
@@ -7,6 +7,14 @@ export const getTopProjects = async (): Promise<Project[]> => {
 };
 export const update = async (id: string, body: Partial<Project>) => {
   const res = await $api.patch(`/projects/${id}`, body);
+  return res.data;
+};
+export const uploadProjectAttachment = async (file: File) => {
+  const formData = new FormData();
+  formData.append("file", file);
+  const res = await $api.post<ProjectAttachment>("/projects/attachments", formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
   return res.data;
 };
 export const create = async (body: CreateProjectDto) => {
