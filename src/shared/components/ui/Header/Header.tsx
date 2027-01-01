@@ -5,8 +5,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import IconHeaderClose from "../../svg/IconHeaderClose";
 import { IconPerson } from "../../svg/IconPerson";
-import Logo from "../../svg/Logo";
-import LogoRegWhite from "../../svg/LogoRegWhite";
+import LogoNewYear from "../../svg/LogoNewYear";
 import LangButtonNew from "../Button/LangButtonNew";
 import ThemeButton from "../Button/ThemeButton";
 import LinkHeader from "../Link/LinkHeader";
@@ -150,12 +149,7 @@ export default function Header() {
 
   const logo = (
     <Link href="/" className="flex-shrink-0" aria-label="WorkZora">
-      <span className="dark:hidden">
-        <Logo />
-      </span>
-      <span className="hidden dark:block">
-        <LogoRegWhite />
-      </span>
+      <LogoNewYear />
     </Link>
   );
 

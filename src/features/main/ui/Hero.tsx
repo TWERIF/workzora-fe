@@ -6,6 +6,8 @@ import { useTranslation } from "react-i18next";
 import "@/shared/i18n/main";
 import DeferredImage from "@/shared/components/ui/DeferredImage";
 
+const SHOW_STATS = false;
+
 interface HeroProps {
   handleReg: () => void;
 }
@@ -77,6 +79,7 @@ export default function Hero({ handleReg }: HeroProps) {
         </div>
       </div>
 
+      {SHOW_STATS && (
       <div className="relative mt-16 bg-[#3E3E3E]">
         <div className="container mx-auto md:px-16 sm:px-8 px-4 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-white">
           {stats.map((stat) => (
@@ -87,6 +90,7 @@ export default function Hero({ handleReg }: HeroProps) {
           ))}
         </div>
       </div>
+      )}
     </section>
   );
 }
